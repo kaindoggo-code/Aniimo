@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniimo Mechanics Lab — Secrets, Caps, Comparator &amp; Custom Charts</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <h1 class="brand-title">Aniimo Mechanics Lab</h1>
+        <p class="brand-sub">Hidden Terms, Held Items, +15 Pacts, Bucket Comparator &amp; 2&times; Chart Studio</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Workspace Sections">
+      <button type="button" class="tab-btn active" data-tab="charts">Custom Charts</button>
+      <button type="button" class="tab-btn" data-tab="items">Held Items &amp; Secrets</button>
+      <button type="button" class="tab-btn" data-tab="pacts">Bonded Pacts (+15)</button>
+      <button type="button" class="tab-btn" data-tab="compare">Build Comparator</button>
+      <button type="button" class="tab-btn" data-tab="teams">Team Builder (4-Slot)</button>
+      <button type="button" class="tab-btn" data-tab="mechanics">Hidden Terms, Skills &amp; Log</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" id="btn-export-json">Export JSON</button>
+      <button type="button" class="btn btn-sm" id="btn-import-json">Import JSON</button>
+      <button type="button" class="btn btn-sm btn-danger" id="btn-reset-data">Reset</button>
+      <input type="file" id="import-json-input" accept=".json" aria-label="Import JSON workspace" title="Import JSON workspace" hidden />
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: CUSTOM CHARTS STUDIO -->
+    <section id="tab-charts" class="tab-panel active">
+      <div class="toolbar">
+        <div class="filter-pills" id="chart-preset-pills"></div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm" id="btn-new-chart">+ New Blank Chart</button>
+          <button type="button" class="btn btn-sm btn-violet" id="btn-save-chart">Save as Custom Preset</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-download-studio-png">Download PNG (2&times;)</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <div class="canvas-frame">
+            <canvas id="studio-canvas"></canvas>
+          </div>
+          <p class="card-sub chart-tip">
+            Tip: Switch between <strong>Horizontal Bar</strong> (zero label truncation) and <strong>Vertical Bar</strong> (wrapped labels), or inspect the <strong>Multiplier Trap</strong>, <strong>Explosive Gloves</strong>, and <strong>Hidden Role Scaling</strong> presets.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Chart Editor</h2>
+          <p class="card-sub">Edits redraw the 2&times; canvas live.</p>
+
+          <div class="form-grid mb-12">
+            <div class="field full-span">
+              <label for="chart-title-input">Chart Title</label>
+              <input class="input" id="chart-title-input" type="text" placeholder="Chart Title" />
+            </div>
+            <div class="field full-span">
+              <label for="chart-subtitle-input">Subtitle</label>
+              <input class="input" id="chart-subtitle-input" type="text" placeholder="Chart Subtitle" />
+            </div>
+            <div class="field">
+              <label for="chart-type-select">Chart Type</label>
+              <select class="select" id="chart-type-select" title="Chart Type">
+                <option value="horizontalBar">Horizontal Bar</option>
+                <option value="verticalBar">Vertical Bar (Wrapped)</option>
+                <option value="line">Line / Scaling Curve</option>
+                <option value="groupedBar">Grouped Bar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="chart-unit-input">Unit Suffix</label>
+              <input class="input" id="chart-unit-input" type="text" placeholder="%, x, EP" />
+            </div>
+            <div class="field">
+              <label for="chart-sort-select">Sort Bars</label>
+              <select class="select" id="chart-sort-select" title="Sort Bars">
+                <option value="desc">Highest First</option>
+                <option value="asc">Lowest First</option>
+                <option value="none">Manual Order</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="chart-rows-section">
+            <div class="toolbar mb-8">
+              <strong class="label-sm">Data Rows</strong>
+              <button type="button" class="btn btn-sm" id="btn-add-chart-row">+ Add Row</button>
+            </div>
+            <div class="rows-editor" id="chart-rows-editor"></div>
+          </div>
+
+          <div id="chart-series-notice" class="tier-box is-hidden">
+            <div class="tier-line">
+              <span class="tier-tag">Multi-Series Preset:</span>
+              This preset renders multi-series curves or grouped bars. Click below to clone it into editable bar rows, or create a new blank chart.
+            </div>
+            <button type="button" class="btn btn-sm mt-8" id="btn-clone-to-rows">Convert to Editable Bar Rows</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HELD ITEMS & SECRETS -->
+    <section id="tab-items" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-pills" id="item-bucket-filters"></div>
+        <div class="flex-row-center">
+          <input class="input search-input" id="item-search" type="search" aria-label="Search held items" placeholder="Search items, secrets, stats..." />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-add-item">+ Record Held Item</button>
+        </div>
+      </div>
+
+      <div class="card collapsible-form" id="add-item-form-card">
+        <h2 class="card-title">Record New Held Item / Secret Finding</h2>
+        <form id="add-item-form" class="form-grid mt-10" autocomplete="off">
+          <div class="field"><label for="item-name-input">Name</label><input class="input" id="item-name-input" name="name" required placeholder="e.g. Prism Core" /></div>
+          <div class="field"><label for="item-role-input">Role</label><input class="input" id="item-role-input" name="role" placeholder="e.g. Burst DPS" /></div>
+          <div class="field">
+            <label for="item-bucket-select">Bucket</label>
+            <select class="select" id="item-bucket-select" name="bucket" title="Item Bucket">
+              <option>Additive</option>
+              <option>Multiplicative</option>
+              <option>Crit Scaling</option>
+              <option>CDR</option>
+              <option>Break</option>
+              <option>Defensive</option>
+              <option>Summon / Clone</option>
+              <option>Energy / Utility</option>
+            </select>
+          </div>
+          <div class="field"><label for="item-cap-num-input">Max Cap % (numeric)</label><input class="input" id="item-cap-num-input" name="maxCapPct" type="number" step="0.1" placeholder="40" /></div>
+          <div class="field"><label for="item-cap-label-input">Max Cap Label</label><input class="input" id="item-cap-label-input" name="maxCapLabel" placeholder="+40% Total Amp" /></div>
+          <div class="field"><label for="item-base-stat-input">Base Stat</label><input class="input" id="item-base-stat-input" name="baseStat" placeholder="+20% Legendary at +15" /></div>
+          <div class="field full-span"><label for="item-core-input">Core Effect</label><input class="input" id="item-core-input" name="coreEffect" placeholder="Describe core passive effect" required /></div>
+          <div class="field full-span"><label for="item-t1-input">Tier 1 (+10)</label><input class="input" id="item-t1-input" name="tier1Plus10" placeholder="Effect unlocked at +10" /></div>
+          <div class="field full-span"><label for="item-t2-input">Tier 2 (+15)</label><input class="input" id="item-t2-input" name="tier2Plus15" placeholder="Effect unlocked at +15" /></div>
+          <div class="field full-span"><label for="item-tooltip-input">Tooltip Claim (Deceptive Wording)</label><input class="input" id="item-tooltip-input" name="tooltipClaim" placeholder="What the in-game tooltip implies" /></div>
+          <div class="field full-span"><label for="item-engine-input">Engine Reality (Raw Script Rule)</label><input class="input" id="item-engine-input" name="engineReality" placeholder="Actual bucket, exclusions, or hidden condition" /></div>
+          <div class="field full-span"><label for="item-secrets-input">Hidden Secret / Caveat (one per line)</label><textarea class="textarea" id="item-secrets-input" name="hiddenSecrets" rows="2" placeholder="Hidden caveats or bucket notes"></textarea></div>
+          <div class="full-span flex-row">
+            <button type="submit" class="btn btn-primary btn-sm">Save Held Item</button>
+            <button type="button" class="btn btn-sm" id="btn-cancel-add-item">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cards-grid" id="held-items-grid"></div>
+    </section>
+
+    <!-- TAB 3: BONDED PACTS (+15) -->
+    <section id="tab-pacts" class="tab-panel">
+      <div class="card mb-16">
+        <div class="flex-row-between">
+          <div>
+            <h2 class="card-title">Bonded Held Items (+15 Contracts)</h2>
+            <p class="card-sub mb-0" id="pact-rules-summary"></p>
+          </div>
+          <div class="flex-row">
+            <span class="badge badge-multiplicative">Requires Legendary +15</span>
+            <span class="badge badge-additive">Cost: 10 &times; Marks of the Strong</span>
+            <span class="badge badge-sky">23 Recorded (of 49 Families)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="pact-role-filters">
+          <button type="button" class="pill active" data-pact-filter="all">All Pacts</button>
+          <button type="button" class="pill" data-pact-filter="featured">My Squad (Glynsera &amp; Sherro)</button>
+          <button type="button" class="pill" data-pact-filter="DPS">DPS Pacts</button>
+          <button type="button" class="pill" data-pact-filter="Break">Break Pacts</button>
+        </div>
+        <div class="flex-row-center">
+          <input class="input search-input" id="pact-search" type="search" aria-label="Search pacts" placeholder="Search family, skill, effect..." />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-add-pact">+ Record Pact</button>
+        </div>
+      </div>
+
+      <div class="card collapsible-form" id="add-pact-form-card">
+        <h2 class="card-title">Record New +15 Pact</h2>
+        <form id="add-pact-form" class="form-grid mt-10" autocomplete="off">
+          <div class="field"><label for="pact-family-input">Aniimo Family</label><input class="input" id="pact-family-input" name="family" required placeholder="e.g. Glynsera" /></div>
+          <div class="field">
+            <label for="pact-role-select">Role</label>
+            <select class="select" id="pact-role-select" name="role" title="Pact Role">
+              <option value="DPS">DPS</option>
+              <option value="Break">Break</option>
+            </select>
+          </div>
+          <div class="field"><label for="pact-item-input">Recommended Held Item</label><input class="input" id="pact-item-input" name="recommendedItem" placeholder="Ferocious Fang" /></div>
+          <div class="field"><label for="pact-skill-input">Signature Skill</label><input class="input" id="pact-skill-input" name="signatureSkill" placeholder="Frost Tail Strike" /></div>
+          <div class="field full-span"><label for="pact-effect-input">Pact Effect</label><input class="input" id="pact-effect-input" name="effect" placeholder="Signature skill modification at +15" required /></div>
+          <div class="field full-span"><label for="pact-notes-input">Theorycrafting Notes</label><input class="input" id="pact-notes-input" name="notes" placeholder="Optional synergy or rotation notes" /></div>
+          <div class="full-span flex-row">
+            <button type="submit" class="btn btn-primary btn-sm">Save Pact</button>
+            <button type="button" class="btn btn-sm" id="btn-cancel-add-pact">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cards-grid" id="pacts-grid"></div>
+    </section>
+
+    <!-- TAB 4: BUILD & BUCKET COMPARATOR -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-pills" id="compare-matchup-pills"></div>
+      </div>
+
+      <div class="verdict-banner" id="compare-verdict-banner"></div>
+
+      <div class="compare-grid" id="compare-builds-container"></div>
+
+      <div class="compare-grid">
+        <div class="card">
+          <div class="toolbar mb-10">
+            <div>
+              <h2 class="card-title">Bucket Multipliers (%)</h2>
+              <p class="card-sub mb-0">100% = 1.0&times; baseline across Additive, Final, Trait/Skill &amp; Crit</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-download-compare-mult-png">Download PNG (2&times;)</button>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="compare-mult-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar mb-10">
+            <div>
+              <h2 class="card-title">Hit Output (Damage)</h2>
+              <p class="card-sub mb-0">Non-Crit, Expected, and Crit Hit Damage on their own scale</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-download-compare-dmg-png">Download PNG (2&times;)</button>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="compare-dmg-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <div class="toolbar mb-12">
+          <div>
+            <h2 class="card-title">All +15 Held Items Ranked (for Build A)</h2>
+            <p class="card-sub mb-0">Everything goes to +15 — this ranks every slot option against Build A&apos;s exact role, Team Amp%, Held EP, Target HP%, and Crit% while flagging 0% traps.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Held Item (+15)</th>
+                <th>Bucket</th>
+                <th>Expected DMG</th>
+                <th>Gain vs Empty</th>
+                <th>Utility / &gt;15 / Traps</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="compare-rank-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TEAM BUILDER (4-SLOT) -->
+    <section id="tab-teams" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-pills" id="team-mode-pills">
+          <button type="button" class="pill active" data-team-mode="overworld">Overworld (4-Slot Full Swap)</button>
+          <button type="button" class="pill" data-team-mode="egg-heist">PvE Chaos Egg Heist / Interlink (1 Main + 3 Core Assists)</button>
+        </div>
+        <div class="flex-row-center is-hidden" id="eh-bini-wrap">
+          <label class="label-sm" for="eh-bini-select">BINI #9 Gear:</label>
+          <select class="select" id="eh-bini-select" title="BINI #9 Gear Tier">
+            <option value="epic">Purple Epic (Lv.3 Amp / -70% DR / 100 Dur)</option>
+            <option value="legendary">Gold Legendary (Lv.4 Amp / -90% DR / 120 Dur)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="team-preset-pills"></div>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-team-to-compare">Simulate Active Slot in Comparator &rarr;</button>
+      </div>
+
+      <div class="verdict-banner" id="team-summary-banner"></div>
+
+      <div class="team-grid" id="team-slots-grid"></div>
+
+      <div class="compare-grid">
+        <div class="card">
+          <h2 class="card-title">Combined Team Buckets &amp; Buffs</h2>
+          <p class="card-sub">Elemental Boosts, RES Shred (folds into Elemental Type), Crit Cap (300%), &amp; Active On-Field REGEN</p>
+          <div id="team-buckets-box" class="tier-box"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Team Synergies &amp; Conflicts Scanner</h2>
+          <p class="card-sub">Auto-detects 3-Movement Resonance, Basic-Tag Hijacks, Puddle Loops, Terrain Griefing, &amp; Dead Stats</p>
+          <div id="team-scanner-box" class="tier-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: HIDDEN TERMS, CAPS, SKILLS & LOG -->
+    <section id="tab-mechanics" class="tab-panel">
+      <div class="stack-gap">
+        <div class="card">
+          <h2 class="card-title">RO-Style Hidden Terms &amp; Role Scaling Exceptions</h2>
+          <p class="card-sub">Tooltip traps, silent stat overrides, and separated damage buckets uncovered through community testing.</p>
+          <div class="cards-grid" id="hidden-terms-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar mb-12">
+            <div>
+              <h2 class="card-title">Full Caps &amp; Breakpoints Table</h2>
+              <p class="card-sub mb-0">RV Park, Held Item Tiers, &gt;15 Potential Doubling, and Engine Hard Caps</p>
+            </div>
+            <input class="input search-input" id="caps-search" type="search" aria-label="Filter caps table" placeholder="Filter caps table..." />
+          </div>
+          <div class="table-wrap">
+            <table id="caps-table">
+              <thead>
+                <tr>
+                  <th>Source / System</th>
+                  <th>Hard Cap / Max Value</th>
+                  <th>Bucket / Type</th>
+                  <th>Condition / Hidden Rule</th>
+                </tr>
+              </thead>
+              <tbody id="caps-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Hidden Combat &amp; Odds Formulas</h2>
+          <div class="cards-grid mt-12" id="formulas-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 class="card-title">Recorded Aniimo &amp; Skill Dissections</h2>
+              <p class="card-sub mb-0">Your Nova Umbrals, hidden exception templates, and skill scaling notes</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-add-skill">+ Record Skill Note</button>
+          </div>
+
+          <div class="card collapsible-form card-elevated" id="add-skill-form-card">
+            <form id="add-skill-form" class="form-grid" autocomplete="off">
+              <div class="field"><label for="skill-aniimo-input">Aniimo</label><input class="input" id="skill-aniimo-input" name="aniimo" required placeholder="e.g. Somniwing" /></div>
+              <div class="field"><label for="skill-name-input">Skill Name</label><input class="input" id="skill-name-input" name="name" placeholder="e.g. Dream Pulse" required /></div>
+              <div class="field"><label for="skill-cat-input">Category</label><input class="input" id="skill-cat-input" name="category" placeholder="Active / Passive" /></div>
+              <div class="field"><label for="skill-scale-input">Scaling Stat</label><input class="input" id="skill-scale-input" name="scaling" placeholder="REGEN / ATK / Level" /></div>
+              <div class="field"><label for="skill-might-input">Might</label><input class="input" id="skill-might-input" name="might" placeholder="60" /></div>
+              <div class="field"><label for="skill-ep-input">EP / CD</label><input class="input" id="skill-ep-input" name="epCost" placeholder="15 EP / 1s" /></div>
+              <div class="field full-span"><label for="skill-desc-input">Tooltip vs Real Behavior</label><textarea class="textarea" id="skill-desc-input" name="description" rows="2" placeholder="Observed behavior vs tooltip text" required></textarea></div>
+              <div class="full-span flex-row">
+                <button type="submit" class="btn btn-primary btn-sm">Save Skill</button>
+                <button type="button" class="btn btn-sm" id="btn-cancel-add-skill">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="cards-grid mb-14" id="roster-grid"></div>
+          <div class="cards-grid" id="skills-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Tenacity &amp; RNG Attempt Budgeter</h2>
+          <p class="card-sub">For actual RNG grinds (not +15 upgrades): any chance &gt; 0% hits eventually with tenacity—check expected attempts, 50%/90%/99% budgets, and true 0% walls.</p>
+          <div class="filter-pills mb-12" id="tenacity-presets">
+            <button type="button" class="pill active" data-onein="3000" data-attempts="3000">1/3,000 Wild Umbral</button>
+            <button type="button" class="pill" data-pct="2" data-attempts="5">2% ChillBeanz +1 Pot (Daily 5)</button>
+            <button type="button" class="pill" data-pct="0.03" data-attempts="3333">0.03% Rare Card / Drop</button>
+            <button type="button" class="pill" data-onein="20000" data-attempts="5000">1/20,000 Wild Sparkling</button>
+            <button type="button" class="pill" data-pct="3.5" data-attempts="100">3.5% Chaos Prismana Egg</button>
+            <button type="button" class="pill" data-pct="17.5" data-attempts="250">17.5% Prismatic Chest</button>
+            <button type="button" class="pill" data-pct="0.7" data-attempts="300">0.7% RV 7 Orange Order</button>
+            <button type="button" class="pill" data-pct="0.384" data-attempts="500">0.384% RO +0&rarr;+9</button>
+            <button type="button" class="pill" data-pct="0" data-attempts="1000">0% True Wall (Form-Change Umbral)</button>
+          </div>
+          <div class="form-grid mb-12">
+            <div class="field"><label for="tenacity-pct-input">Chance per Attempt (%)</label><input class="input" id="tenacity-pct-input" type="number" step="any" min="0" max="100" value="0.033333" /></div>
+            <div class="field"><label for="tenacity-onein-input">Or 1 in N</label><input class="input" id="tenacity-onein-input" type="number" step="1" min="0" value="3000" /></div>
+            <div class="field"><label for="tenacity-attempts-input">Planned Attempts / Runs</label><input class="input" id="tenacity-attempts-input" type="number" step="1" min="1" value="3000" /></div>
+          </div>
+          <div id="tenacity-output" class="tier-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 class="card-title">In-Game &ldquo;To Test&rdquo; Dummy Checklist</h2>
+              <p class="card-sub mb-0">Unverified RO-style hypotheses to poke on training dummies or Chaos runs &mdash; mark tested, jot what happened, or push findings into your Log.</p>
+            </div>
+            <div class="flex-row">
+              <span class="badge badge-additive" id="totest-progress-badge">0 / 12 Tested</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-add-test">+ Add Test</button>
+            </div>
+          </div>
+
+          <div class="card collapsible-form card-elevated" id="add-test-form-card">
+            <form id="add-test-form" class="form-grid" autocomplete="off">
+              <div class="field"><label for="test-title-input">Hypothesis / Title</label><input class="input" id="test-title-input" name="title" required placeholder="e.g. Rookey vs Irisalis clones" /></div>
+              <div class="field"><label for="test-setup-input">Squad &amp; Items to Bring</label><input class="input" id="test-setup-input" name="setup" required placeholder="e.g. Rookey + Irisalis +15 Pact" /></div>
+              <div class="field full-span"><label for="test-question-input">What to Observe</label><input class="input" id="test-question-input" name="question" required placeholder="Exact bounce count, damage number, or EP gain" /></div>
+              <div class="full-span flex-row">
+                <button type="submit" class="btn btn-primary btn-sm">Add to Queue</button>
+                <button type="button" class="btn btn-sm" id="btn-cancel-add-test">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="cards-grid mt-12" id="to-test-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Personal Research &amp; Testing Log</h2>
+          <p class="card-sub">Record dummy test numbers, weird tooltip bugs, and Egg Heist drops (persisted locally in your browser).</p>
+          <form id="add-note-form" class="note-form-row" autocomplete="off">
+            <input class="input note-title-input" id="note-title-input" type="text" aria-label="Research note topic" placeholder="Topic (e.g. Somniwing REGEN test)" required />
+            <input class="input note-body-input" id="note-body-input" type="text" aria-label="Research note details" placeholder="Observed numbers / secret mechanic..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Add Log Entry</button>
+          </form>
+          <div id="research-notes-list" class="stack-gap stack-gap-sm"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/held-items.js"></script>
+  <script src="data/pacts.js"></script>
+  <script src="data/skills-and-roster.js"></script>
+  <script src="data/mechanics.js"></script>
+  <script src="data/charts.js"></script>
+  <script src="data/teams.js"></script>
+  <script src="calc.js"></script>
+  <script src="chart-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
