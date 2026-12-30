@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniimo Dual-Element &amp; STAB Calculator</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2f;
+      --card: #1a233d;
+      --border: #2a375e;
+      --text: #eef2ff;
+      --muted: #98a6cc;
+      --accent: #7c8cff;
+      --accent-2: #38bdf8;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --good: #34d399;
+      --strong: #60a5fa;
+      --hl-bg: rgba(124, 140, 255, 0.12);
+      --hl-ring: rgba(124, 140, 255, 0.45);
+    }
+    body.theme-rat {
+      --bg: #17111c;
+      --panel: #23192a;
+      --card: #2e2137;
+      --border: #513b5e;
+      --text: #fdf4ea;
+      --muted: #cbb7d4;
+      --accent: #fbbf24;
+      --accent-2: #f472b6;
+      --danger: #fb7185;
+      --warn: #fcd34d;
+      --good: #4ade80;
+      --strong: #7dd3fc;
+      --hl-bg: rgba(251, 191, 36, 0.14);
+      --hl-ring: rgba(244, 114, 182, 0.55);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #1b2547 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    body.theme-rat {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.13) 0%, transparent 42%),
+        radial-gradient(rgba(253, 244, 234, 0.045) 1.5px, transparent 1.5px);
+      background-size: auto, auto, 24px 24px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    body.theme-rat header,
+    body.theme-rat .controls,
+    body.theme-rat .card {
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(9, 4, 14, 0.45), inset 0 1px 0 rgba(255, 232, 205, 0.06);
+    }
+    .title-group { display: flex; align-items: center; gap: 14px; }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #091022; font-size: 18px;
+      flex-shrink: 0;
+    }
+    body.theme-rat .badge-mark { display: none; }
+    .rat-mascot-btn {
+      display: none;
+      background: linear-gradient(145deg, #3a2946, #271b31);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .rat-mascot-btn:hover { transform: scale(1.06) rotate(-2deg); border-color: var(--accent-2); }
+    .rat-mascot-btn.booped { animation: rat-boop 0.36s ease; }
+    body.theme-rat .rat-mascot-btn { display: grid; place-items: center; }
+    .rat-svg { width: 62px; height: 62px; display: block; }
+    .rat-squeak {
+      display: none;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px dashed rgba(251, 191, 36, 0.42);
+      border-radius: 999px;
+      padding: 2px 10px;
+      width: fit-content;
+    }
+    body.theme-rat .rat-squeak { display: inline-block; }
+    @keyframes rat-boop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.14, 0.88) rotate(-3deg); }
+      70% { transform: scale(0.95, 1.07) rotate(2deg); }
+      100% { transform: scale(1); }
+    }
+    h1 { margin: 0; font-size: 19px; letter-spacing: 0.2px; }
+    .sub { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.3fr);
+      gap: 10px;
+      align-items: end;
+    }
+    .field { display: grid; gap: 5px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="search"], select {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    input[type="search"]::placeholder { color: var(--muted); font-weight: 400; }
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .presets-label { color: var(--muted); font-size: 12px; font-weight: 600; margin-right: 2px; }
+    button.pill {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button.pill:hover { color: var(--text); border-color: var(--accent); }
+    button.pill.active {
+      background: var(--accent);
+      color: #091022;
+      border-color: var(--accent);
+    }
+    .picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .select-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .select-pair select { width: auto; min-width: 124px; }
+    .hl-label { margin-left: 8px; color: var(--muted); font-size: 13px; }
+    .summary-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 15.5px; }
+    .card .hint { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; }
+    .bars { display: grid; gap: 9px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 124px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+    .bar-row.hl {
+      background: var(--hl-bg, rgba(124, 140, 255, 0.12));
+      outline: 1px solid var(--hl-ring, rgba(124, 140, 255, 0.45));
+    }
+    .el-name { font-weight: 600; font-size: 13px; }
+    .track {
+      height: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .fill { height: 100%; transition: width 0.2s ease; border-radius: 5px 0 0 5px; }
+    .baseline {
+      position: absolute; top: 0; bottom: 0;
+      left: 39.06%;
+      border-left: 1.5px dashed rgba(255,255,255,0.45);
+      pointer-events: none;
+    }
+    .val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .val .subval { color: var(--muted); font-weight: 400; }
+    .c-2weak { color: var(--danger); font-weight: 700; }
+    .c-weak { color: var(--warn); font-weight: 700; }
+    .c-res { color: var(--good); font-weight: 700; }
+    .c-2res { color: var(--strong); font-weight: 700; }
+    .c-neu { color: var(--muted); }
+    .offense-list { display: grid; gap: 10px; }
+    .off-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .off-title { font-weight: 700; margin-bottom: 6px; font-size: 13px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .tag.se { border-color: rgba(52, 211, 153, 0.5); color: var(--good); }
+    .tag.nv { border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
+    .matrix-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+    th, td { border: 1px solid var(--border); padding: 6px 5px; white-space: nowrap; }
+    th { background: var(--card); color: var(--text); font-weight: 700; }
+    td.row-hd { background: var(--card); text-align: left; font-weight: 700; padding-left: 8px; }
+    td.m-se { background: rgba(52, 211, 153, 0.16); color: var(--good); font-weight: 700; }
+    td.m-res { background: rgba(248, 113, 113, 0.14); color: var(--danger); }
+    td.m-neu { color: var(--muted); }
+    .footer { color: var(--muted); font-size: 12px; text-align: center; padding-bottom: 8px; }
+    @media (max-width: 680px) {
+      body { padding: 12px; }
+      header, .controls, .card { padding: 14px; }
+      .search-row { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 64px 1fr 104px; gap: 8px; }
+      .el-name, .val { font-size: 12px; }
+      .hl-label { margin-left: 0; }
+    }
+  </style>
+</head>
+<body class="theme-rat">
+  <div class="wrap">
+    <header>
+      <div class="title-group">
+        <div class="badge-mark">A</div>
+        <button id="rat-mascot-btn" class="rat-mascot-btn" type="button" title="Boop the chonky rat for wisdom">
+          <svg class="rat-svg" viewBox="0 0 80 80" aria-hidden="true">
+            <!-- Swishy tail -->
+            <path d="M60 58 C74 58, 76 42, 66 38" fill="none" stroke="#f9a8d4" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Fluffy ears -->
+            <circle cx="24" cy="21" r="11" fill="#8b7a99"/>
+            <circle cx="24" cy="22" r="6.8" fill="#f9a8d4"/>
+            <circle cx="54" cy="21" r="11" fill="#8b7a99"/>
+            <circle cx="54" cy="22" r="6.8" fill="#f9a8d4"/>
+            <!-- Chonky furry body -->
+            <ellipse cx="40" cy="48" rx="26" ry="23" fill="#9c8aa9"/>
+            <!-- Soft round belly -->
+            <ellipse cx="40" cy="54" rx="18" ry="15" fill="#e7dce9"/>
+            <!-- Cheek fluff tufts -->
+            <ellipse cx="22" cy="39" rx="7" ry="5" fill="#b4a3c2"/>
+            <ellipse cx="58" cy="39" rx="7" ry="5" fill="#b4a3c2"/>
+            <!-- Shiny eyes -->
+            <circle cx="31" cy="34" r="3.4" fill="#1b1124"/>
+            <circle cx="32.1" cy="32.9" r="1.2" fill="#ffffff"/>
+            <circle cx="49" cy="34" r="3.4" fill="#1b1124"/>
+            <circle cx="50.1" cy="32.9" r="1.2" fill="#ffffff"/>
+            <!-- Rosy cheeks & boop nose -->
+            <ellipse cx="25" cy="40" rx="3.8" ry="2.2" fill="#f472b6" opacity="0.55"/>
+            <ellipse cx="55" cy="40" rx="3.8" ry="2.2" fill="#f472b6" opacity="0.55"/>
+            <ellipse cx="40" cy="39" rx="3.3" ry="2.4" fill="#f472b6"/>
+            <path d="M36 42.5 Q40 46 44 42.5" fill="none" stroke="#4c3556" stroke-width="2" stroke-linecap="round"/>
+            <!-- Whiskers -->
+            <path d="M23 39 L10 36 M23 42 L9 43 M57 39 L70 36 M57 42 L71 43" stroke="#dfd3e6" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Wedge of cheese held by paws -->
+            <polygon points="32,57 50,51 48,66" fill="#fbbf24" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/>
+            <circle cx="41" cy="58" r="2" fill="#d97706"/>
+            <circle cx="46" cy="61" r="1.4" fill="#d97706"/>
+            <!-- Stubby paws -->
+            <ellipse cx="31" cy="59" rx="4.5" ry="3.3" fill="#f9a8d4"/>
+            <ellipse cx="49" cy="59" rx="4.5" ry="3.3" fill="#f9a8d4"/>
+          </svg>
+        </button>
+        <div>
+          <h1>Aniimo Dual-Element &amp; STAB Calculator</h1>
+          <p class="sub">Search by Aniimo name, form, or family &bull; Dual-type multiplier stacking (0.39x to 2.56x), 1.1x STAB &amp; full 9x9 chart</p>
+          <div id="rat-squeak" class="rat-squeak">&#x1F400; Fat Rat Edition: boop the chonk for squeak wisdom!</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="pill active" type="button" title="Toggle Fat Rat Furry theme">&#x1F9C0; Fat Rat Theme</button>
+        <div id="grass-pill" class="chip"></div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <div class="field">
+          <label for="aniimo-search">Search Aniimo Name, Form, Family, or Element</label>
+          <input id="aniimo-search" type="search" title="Search Aniimo by name, form, family, or element" placeholder="Type e.g. Stellarys, Sherro, Prismana, Hypnyto, Dark..." />
+        </div>
+        <div class="field">
+          <label for="aniimo-select" id="select-count-label">Aniimo &amp; Form (Sorted by Family)</label>
+          <select id="aniimo-select" title="Select Aniimo and form sorted by evolutionary family"></select>
+        </div>
+      </div>
+
+      <div class="presets-row">
+        <span class="presets-label">Quick Pins:</span>
+        <div id="presets" class="presets-row"></div>
+      </div>
+
+      <div class="picker-row">
+        <div class="select-pair">
+          <label for="el1"><strong>Elements:</strong></label>
+          <select id="el1" title="Primary Element"></select>
+          <span>+</span>
+          <select id="el2" title="Secondary Element"></select>
+          <label for="hl-atk" class="hl-label">Highlight Attacker:</label>
+          <select id="hl-atk" title="Highlight Attacking Element"></select>
+        </div>
+        <div class="summary-chips" id="summary"></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Incoming Damage Taken (Defensive Multipliers)</h2>
+        <p class="hint">Dual elements multiply together (e.g., 1.0x &times; 1.6x = 1.6x Weak; 1.6x &times; 0.625x = 1.0x Canceled). Dashed line = 1.0x neutral.</p>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="card">
+        <h2>Offensive STAB (1.1x) &amp; Skill Coverage</h2>
+        <p class="hint">Skills matching either of your elements gain <strong>1.1x STAB</strong> and let you benefit from both elements' squad buffs/shreds.</p>
+        <div class="offense-list" id="offense"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Full 9&times;9 Aniimo Type Chart (Attacking Row &rarr; Defending Column)</h2>
+      <p class="hint">Note: Dark vs. Dark deals neutral <strong>1.0x</strong> (every other element resists itself at <strong>0.625x</strong>).</p>
+      <div class="matrix-wrap" id="matrix"></div>
+    </section>
+
+    <div class="footer">Aniimo Mechanics Lab &bull; Chonky Rat Fursona Edition &#x1F43E; &bull; Standalone Offline Utility</div>
+  </div>
+
+  <script>
+    const ELEMENTS = ["Fire", "Water", "Grass", "Lightning", "Ice", "Earth", "Wind", "Light", "Dark"];
+
+    // DEF_CHART[defender][attacker] = incoming damage multiplier
+    const DEF_CHART = {
+      Fire:      { Fire: 0.625, Water: 1.6,   Grass: 0.625, Lightning: 1,     Ice: 0.625, Earth: 1.6,   Wind: 1,     Light: 1,     Dark: 1 },
+      Water:     { Fire: 0.625, Water: 0.625, Grass: 1.6,   Lightning: 1.6,   Ice: 1.6,   Earth: 0.625, Wind: 1,     Light: 1,     Dark: 0.625 },
+      Grass:     { Fire: 1.6,   Water: 0.625, Grass: 0.625, Lightning: 1,     Ice: 1,     Earth: 0.625, Wind: 1.6,   Light: 1,     Dark: 1.6 },
+      Lightning: { Fire: 1,     Water: 1,     Grass: 1,     Lightning: 0.625, Ice: 1.6,   Earth: 1,     Wind: 0.625, Light: 0.625, Dark: 1.6 },
+      Ice:       { Fire: 1.6,   Water: 0.625, Grass: 1,     Lightning: 0.625, Ice: 0.625, Earth: 1.6,   Wind: 1,     Light: 1,     Dark: 1 },
+      Earth:     { Fire: 0.625, Water: 1.6,   Grass: 1.6,   Lightning: 0.625, Ice: 0.625, Earth: 0.625, Wind: 1,     Light: 1,     Dark: 1 },
+      Wind:      { Fire: 1,     Water: 1,     Grass: 1,     Lightning: 1.6,   Ice: 1,     Earth: 1,     Wind: 0.625, Light: 1.6,   Dark: 0.625 },
+      Light:     { Fire: 0.625, Water: 0.625, Grass: 0.625, Lightning: 1,     Ice: 1,     Earth: 1,     Wind: 1,     Light: 0.625, Dark: 1.6 },
+      Dark:      { Fire: 1,     Water: 1,     Grass: 1,     Lightning: 1,     Ice: 1,     Earth: 0.625, Wind: 1.6,   Light: 1.6,   Dark: 1 }
+    };
+
+    // Verified species & form entries grouped by evolutionary family
+    const ANIIMO_FORMS = [
+      { id: "bailite-basic", family: "Cozite / Bailite", name: "Bailite", form: "Basic / Prismana", e1: "Earth", e2: "None" },
+      { id: "cozite-basic", family: "Cozite / Bailite", name: "Cozite", form: "Basic", e1: "Earth", e2: "None" },
+
+      { id: "bouldus-basic", family: "Baleetle / Waleetle / Bouldus", name: "Bouldus", form: "Basic", e1: "Earth", e2: "None" },
+      { id: "waleetle-basic", family: "Baleetle / Waleetle / Bouldus", name: "Waleetle", form: "Basic / Prismana", e1: "Earth", e2: "Dark" },
+      { id: "waleetle-snow", family: "Baleetle / Waleetle / Bouldus", name: "Waleetle", form: "Snowfield (Umbral)", e1: "Earth", e2: "Ice" },
+
+      { id: "besauce-basic", family: "Besauce", name: "Besauce", form: "Basic", e1: "Lightning", e2: "None" },
+
+      { id: "blazen-basic", family: "Bolty / Blazen / Hoptail", name: "Blazen", form: "Basic / Prismana", e1: "Lightning", e2: "Dark" },
+      { id: "hoptail-s1", family: "Bolty / Blazen / Hoptail", name: "Hoptail", form: "S1 Keepsake", e1: "Wind", e2: "Lightning" },
+
+      { id: "bonesky-basic", family: "Bonesky / Fenrier / Glynsera", name: "Bonesky", form: "Basic / Nighttime", e1: "Ice", e2: "Dark" },
+      { id: "fenrier-basic", family: "Bonesky / Fenrier / Glynsera", name: "Fenrier", form: "Basic / Nighttime", e1: "Ice", e2: "Dark" },
+      { id: "glynsera-basic", family: "Bonesky / Fenrier / Glynsera", name: "Glynsera", form: "Basic / Umbral", e1: "Ice", e2: "None" },
+      { id: "glynsera-night", family: "Bonesky / Fenrier / Glynsera", name: "Glynsera", form: "Nighttime", e1: "Ice", e2: "Dark" },
+
+      { id: "bubbeep-basic", family: "Bubbeep / Glameep", name: "Bubbeep", form: "Basic", e1: "Grass", e2: "Water" },
+      { id: "glameep-basic", family: "Bubbeep / Glameep", name: "Glameep", form: "Basic", e1: "Grass", e2: "None" },
+      { id: "glameep-prismana", family: "Bubbeep / Glameep", name: "Glameep", form: "Prismana", e1: "Grass", e2: "Dark" },
+      { id: "glameep-tempest", family: "Bubbeep / Glameep", name: "Glameep", form: "Tempest", e1: "Grass", e2: "Wind" },
+
+      { id: "budclaw-earth", family: "Budclaw / Shrubclaw / Geoclaw", name: "Budclaw", form: "Mudflat / Beach / Bay", e1: "Earth", e2: "None" },
+      { id: "shrubclaw-earth", family: "Budclaw / Shrubclaw / Geoclaw", name: "Shrubclaw", form: "Mudflat / Beach / Bay", e1: "Earth", e2: "None" },
+      { id: "geoclaw-basic", family: "Budclaw / Shrubclaw / Geoclaw", name: "Geoclaw", form: "Snowfield / Ice", e1: "Ice", e2: "None" },
+
+      { id: "budsquire-basic", family: "Budsquire / Thornblade / Melloblum", name: "Budsquire", form: "Basic / Towerwood", e1: "Grass", e2: "None" },
+      { id: "melloblum-basic", family: "Budsquire / Thornblade / Melloblum", name: "Melloblum", form: "Basic / Prismana", e1: "Grass", e2: "Light" },
+      { id: "thornblade-tower", family: "Budsquire / Thornblade / Melloblum", name: "Thornblade", form: "Towerwood", e1: "Grass", e2: "None" },
+      { id: "thornblade-pris", family: "Budsquire / Thornblade / Melloblum", name: "Thornblade", form: "Prismana", e1: "Grass", e2: "Water" },
+
+      { id: "luminelle-basic", family: "Bulbly / Veilfloat / Luminelle", name: "Luminelle", form: "Basic", e1: "Lightning", e2: "None" },
+      { id: "luminelle-rain", family: "Bulbly / Veilfloat / Luminelle", name: "Luminelle", form: "Rainfall", e1: "Lightning", e2: "Water" },
+      { id: "luminelle-pris", family: "Bulbly / Veilfloat / Luminelle", name: "Luminelle", form: "Prismana", e1: "Lightning", e2: "Light" },
+
+      { id: "celestis-basic", family: "Celestis / Stellarys", name: "Celestis", form: "Basic", e1: "Dark", e2: "None" },
+      { id: "stellarys-basic", family: "Celestis / Stellarys", name: "Stellarys", form: "Basic", e1: "Dark", e2: "None" },
+      { id: "stellarys-rain", family: "Celestis / Stellarys", name: "Stellarys", form: "Rainfall", e1: "Dark", e2: "Water" },
+      { id: "stellarys-prismana", family: "Celestis / Stellarys", name: "Stellarys", form: "Prismana", e1: "Dark", e2: "Ice" },
+
+      { id: "conchkid-s2", family: "Cheekie / Wavwal / Conchkid (S2)", name: "Conchkid", form: "S2 Keepsake", e1: "Ice", e2: "None" },
+      { id: "wavwal-s2", family: "Cheekie / Wavwal / Conchkid (S2)", name: "Wavwal", form: "Basic / Prismana (S2)", e1: "Ice", e2: "None" },
+
+      { id: "chirpi-high", family: "Chirpi / Tromber / Cornet / Tubster", name: "Chirpi", form: "Highland", e1: "Wind", e2: "Grass" },
+      { id: "cornet-high", family: "Chirpi / Tromber / Cornet / Tubster", name: "Cornet", form: "Highland", e1: "Wind", e2: "Grass" },
+      { id: "cornet-pris", family: "Chirpi / Tromber / Cornet / Tubster", name: "Cornet", form: "Prismana", e1: "Wind", e2: "Lightning" },
+      { id: "tromber-high", family: "Chirpi / Tromber / Cornet / Tubster", name: "Tromber", form: "Highland", e1: "Wind", e2: "Grass" },
+      { id: "tubster-high", family: "Chirpi / Tromber / Cornet / Tubster", name: "Tubster", form: "Highland", e1: "Wind", e2: "Grass" },
+
+      { id: "coinwisp-snow", family: "Coinwisp / Pouchwisp", name: "Coinwisp", form: "Snowfield", e1: "Dark", e2: "Ice" },
+      { id: "pouchwisp-pris", family: "Coinwisp / Pouchwisp", name: "Pouchwisp", form: "Basic / Prismana", e1: "Dark", e2: "None" },
+      { id: "pouchwisp-coral", family: "Coinwisp / Pouchwisp", name: "Pouchwisp", form: "Coraldune", e1: "Earth", e2: "Dark" },
+      { id: "pouchwisp-snow", family: "Coinwisp / Pouchwisp", name: "Pouchwisp", form: "Snowfield", e1: "Dark", e2: "Ice" },
+
+      { id: "cubbo-basic", family: "Cubbo / Grizbo", name: "Cubbo", form: "Basic", e1: "Earth", e2: "None" },
+      { id: "grizbo-basic", family: "Cubbo / Grizbo", name: "Grizbo", form: "Basic / Prismana", e1: "Earth", e2: "Dark" },
+
+      { id: "dewlop-water", family: "Dewlop / Dewple", name: "Dewlop", form: "Waterfall", e1: "Water", e2: "None" },
+      { id: "dewlop-snow", family: "Dewlop / Dewple", name: "Dewlop", form: "Snowfield", e1: "Water", e2: "Ice" },
+      { id: "dewple-water", family: "Dewlop / Dewple", name: "Dewple", form: "Waterfall", e1: "Water", e2: "None" },
+      { id: "dewple-snow", family: "Dewlop / Dewple", name: "Dewple", form: "Snowfield", e1: "Water", e2: "Ice" },
+      { id: "dewple-coast", family: "Dewlop / Dewple", name: "Dewple", form: "Coastal", e1: "Water", e2: "Dark" },
+
+      { id: "fragrancier-basic", family: "Dewy / Fragrancier", name: "Fragrancier", form: "Basic", e1: "Dark", e2: "None" },
+
+      { id: "eko-coastal", family: "Eko / Eklue / Ekrim", name: "Eko", form: "Coastal / Sailor", e1: "Wind", e2: "Water" },
+      { id: "eklue-coastal", family: "Eko / Eklue / Ekrim", name: "Eklue", form: "Coastal / Sailor", e1: "Wind", e2: "Water" },
+      { id: "eklue-snow", family: "Eko / Eklue / Ekrim", name: "Eklue", form: "Snowfield", e1: "Wind", e2: "Ice" },
+      { id: "eklue-prismana", family: "Eko / Eklue / Ekrim", name: "Eklue", form: "Prismana", e1: "Wind", e2: "Dark" },
+      { id: "ekrim-basic", family: "Eko / Eklue / Ekrim", name: "Ekrim", form: "Basic", e1: "Dark", e2: "None" },
+      { id: "ekrim-prismana", family: "Eko / Eklue / Ekrim", name: "Ekrim", form: "Prismana", e1: "Dark", e2: "Fire" },
+
+      { id: "emberpup-basic", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Emberpup", form: "Basic / Highland", e1: "Fire", e2: "Earth" },
+      { id: "emberpup-timber", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Emberpup", form: "Timberline", e1: "Fire", e2: "None" },
+      { id: "flameruff-basic", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Flameruff", form: "Basic / Highland", e1: "Fire", e2: "Earth" },
+      { id: "scorchhowl-timber", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Scorchhowl", form: "Timberline / Prismana", e1: "Fire", e2: "None" },
+      { id: "scorchhowl-high", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Scorchhowl", form: "Highland", e1: "Fire", e2: "Earth" },
+      { id: "scorchhowl-tstorm", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Scorchhowl", form: "Thunderstorm", e1: "Fire", e2: "Lightning" },
+      { id: "inferlupa-basic", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Inferlupa", form: "Basic", e1: "Fire", e2: "None" },
+      { id: "inferlupa-pris", family: "Emberpup / Flameruff / Scorchhowl / Inferlupa", name: "Inferlupa", form: "Prismana", e1: "Dark", e2: "Fire" },
+
+      { id: "erlath-basic", family: "Fahloo / Erlath", name: "Erlath", form: "Basic", e1: "Water", e2: "None" },
+      { id: "fahloo-basic", family: "Fahloo / Erlath", name: "Fahloo", form: "Basic", e1: "Water", e2: "None" },
+
+      { id: "fenmane-basic", family: "Fentuft / Fenmane", name: "Fenmane", form: "Basic", e1: "Lightning", e2: "None" },
+      { id: "fenmane-pris", family: "Fentuft / Fenmane", name: "Fenmane", form: "Prismana", e1: "Lightning", e2: "Light" },
+
+      { id: "flutternym-flower", family: "Flutternym / Gracewing / Somniwing", name: "Flutternym", form: "Flowerfield", e1: "Wind", e2: "Grass" },
+      { id: "flutternym-night", family: "Flutternym / Gracewing / Somniwing", name: "Flutternym", form: "Nighttime", e1: "Wind", e2: "Dark" },
+      { id: "gracewing-flower", family: "Flutternym / Gracewing / Somniwing", name: "Gracewing", form: "Flowerfield", e1: "Wind", e2: "Grass" },
+      { id: "gracewing-night", family: "Flutternym / Gracewing / Somniwing", name: "Gracewing", form: "Nighttime", e1: "Wind", e2: "Dark" },
+      { id: "gracewing-timber", family: "Flutternym / Gracewing / Somniwing", name: "Gracewing", form: "Timberline", e1: "Wind", e2: "Earth" },
+      { id: "somniwing-prismana", family: "Flutternym / Gracewing / Somniwing", name: "Somniwing", form: "Prismana", e1: "Wind", e2: "Grass" },
+
+      { id: "helion-basic", family: "Helion / Soleon", name: "Helion", form: "Basic", e1: "Light", e2: "None" },
+      { id: "soleon-basic", family: "Helion / Soleon", name: "Soleon", form: "Basic", e1: "Light", e2: "None" },
+
+      { id: "helmut-basic", family: "Helmut / Pawney / Rookey / Infergon", name: "Helmut", form: "Basic / Snowfield", e1: "Dark", e2: "Ice" },
+      { id: "pawney-basic", family: "Helmut / Pawney / Rookey / Infergon", name: "Pawney", form: "Basic / Snowfield", e1: "Dark", e2: "Ice" },
+      { id: "rookey-basic", family: "Helmut / Pawney / Rookey / Infergon", name: "Rookey", form: "Basic / Snowfield", e1: "Dark", e2: "Ice" },
+      { id: "infergon-basic", family: "Helmut / Pawney / Rookey / Infergon", name: "Infergon", form: "Basic", e1: "Fire", e2: "None" },
+      { id: "infergon-pris", family: "Helmut / Pawney / Rookey / Infergon", name: "Infergon", form: "Prismana", e1: "Fire", e2: "Dark" },
+
+      { id: "hexxin-basic", family: "Hummin / Hexxin / Tuckin", name: "Hexxin", form: "Basic / Mountain / Prismana", e1: "Dark", e2: "Grass" },
+      { id: "hummin-basic", family: "Hummin / Hexxin / Tuckin", name: "Hummin", form: "Basic", e1: "Grass", e2: "None" },
+      { id: "tuckin-basic", family: "Hummin / Hexxin / Tuckin", name: "Tuckin", form: "Basic", e1: "Earth", e2: "Grass" },
+
+      { id: "hypnowl-basic", family: "Hypnowl / Mesmerowl / Hypnyto", name: "Hypnowl", form: "Basic", e1: "Wind", e2: "None" },
+      { id: "mesmerowl-basic", family: "Hypnowl / Mesmerowl / Hypnyto", name: "Mesmerowl", form: "Basic", e1: "Wind", e2: "None" },
+      { id: "hypnyto-prismana", family: "Hypnowl / Mesmerowl / Hypnyto", name: "Hypnyto (eepyKITTEH)", form: "Basic / Prismana", e1: "Wind", e2: "Light" },
+
+      { id: "iris-basic", family: "Iris / Irisal / Irisalis", name: "Iris", form: "All Regional / Prismana", e1: "Grass", e2: "None" },
+      { id: "irisal-basic", family: "Iris / Irisal / Irisalis", name: "Irisal", form: "All Regional / Prismana", e1: "Grass", e2: "None" },
+      { id: "irisalis-pris", family: "Iris / Irisal / Irisalis", name: "Irisalis", form: "Prismana (S1)", e1: "Grass", e2: "None" },
+
+      { id: "jaguaraun-s1", family: "Jaguaraun (S1)", name: "Jaguaraun", form: "S1 / Umbral", e1: "Lightning", e2: "None" },
+
+      { id: "jargoyle-s2", family: "Jarley / Jargoyle / Jartillary (S2)", name: "Jargoyle", form: "Basic (S2)", e1: "Earth", e2: "None" },
+      { id: "jartillary-s2", family: "Jarley / Jargoyle / Jartillary (S2)", name: "Jartillary", form: "Basic (S2)", e1: "Earth", e2: "None" },
+      { id: "jartillary-pris", family: "Jarley / Jargoyle / Jartillary (S2)", name: "Jartillary", form: "Prismana (S2)", e1: "Earth", e2: "Dark" },
+
+      { id: "jeburst-basic", family: "Jeglid / Jeburst", name: "Jeburst", form: "Basic", e1: "Water", e2: "None" },
+      { id: "jeburst-pris", family: "Jeglid / Jeburst", name: "Jeburst", form: "Prismana", e1: "Water", e2: "Dark" },
+
+      { id: "lilipole-basic", family: "Lilipole / Scrubbit", name: "Lilipole", form: "Basic", e1: "Water", e2: "None" },
+      { id: "scrubbit-basic", family: "Lilipole / Scrubbit", name: "Scrubbit", form: "Basic / Prismana", e1: "Water", e2: "Light" },
+      { id: "scrubbit-rain", family: "Lilipole / Scrubbit", name: "Scrubbit", form: "Rainfall", e1: "Water", e2: "None" },
+
+      { id: "lunara-basic", family: "Lunara / Fennelun", name: "Lunara", form: "Basic", e1: "Light", e2: "None" },
+      { id: "fennelun-basic", family: "Lunara / Fennelun", name: "Fennelun", form: "Basic", e1: "Light", e2: "None" },
+
+      { id: "frostwingel-s2", family: "Malangel / Malevsera / Frostwingel (S2)", name: "Frostwingel", form: "Basic (S2)", e1: "Ice", e2: "None" },
+      { id: "frostwingel-pris", family: "Malangel / Malevsera / Frostwingel (S2)", name: "Frostwingel", form: "Prismana (S2)", e1: "Ice", e2: "Light" },
+      { id: "malevsera-s2", family: "Malangel / Malevsera / Frostwingel (S2)", name: "Malevsera", form: "Basic (S2)", e1: "Ice", e2: "None" },
+      { id: "malevsera-pris", family: "Malangel / Malevsera / Frostwingel (S2)", name: "Malevsera", form: "Prismana (S2)", e1: "Ice", e2: "Light" },
+
+      { id: "dreaple-basic", family: "Nimbi / Turbo / Dreaple", name: "Dreaple", form: "Basic", e1: "Dark", e2: "None" },
+      { id: "turbo-basic", family: "Nimbi / Turbo / Dreaple", name: "Turbo", form: "Basic (Wind)", e1: "Wind", e2: "None" },
+      { id: "turbo-prismana", family: "Nimbi / Turbo / Dreaple", name: "Turbo", form: "Prismana", e1: "Wind", e2: "Dark" },
+
+      { id: "geodeback-basic", family: "Pebbling / Lavazar / Magmarex / Geodeback / Minespine", name: "Geodeback", form: "Basic", e1: "Earth", e2: "None" },
+      { id: "magmarex-basic", family: "Pebbling / Lavazar / Magmarex / Geodeback / Minespine", name: "Magmarex", form: "Basic", e1: "Earth", e2: "Dark" },
+      { id: "minespine-basic", family: "Pebbling / Lavazar / Magmarex / Geodeback / Minespine", name: "Minespine", form: "Basic", e1: "Earth", e2: "None" },
+      { id: "pebbling-basic", family: "Pebbling / Lavazar / Magmarex / Geodeback / Minespine", name: "Pebbling", form: "Basic", e1: "Earth", e2: "None" },
+
+      { id: "dazmand-s1", family: "Pomegg / Pomawk / Dazmand", name: "Dazmand", form: "S1 Keepsake", e1: "Lightning", e2: "None" },
+      { id: "pomegg-basic", family: "Pomegg / Pomawk / Dazmand", name: "Pomegg", form: "Highland / Flowerfield", e1: "Grass", e2: "None" },
+      { id: "pomawk-basic", family: "Pomegg / Pomawk / Dazmand", name: "Pomawk", form: "Highland / Flowerfield", e1: "Grass", e2: "None" },
+
+      { id: "gachapus-coast", family: "Popapus / Gachapus", name: "Gachapus", form: "Basic / Coastal", e1: "Water", e2: "None" },
+      { id: "gachapus-pris", family: "Popapus / Gachapus", name: "Gachapus", form: "Prismana", e1: "Water", e2: "Dark" },
+      { id: "popapus-basic", family: "Popapus / Gachapus", name: "Popapus", form: "Basic / Coastal", e1: "Water", e2: "None" },
+
+      { id: "jabster-rain", family: "Prawnch / Jabster", name: "Jabster", form: "Rainfall", e1: "Ice", e2: "Water" },
+      { id: "jabster-dark", family: "Prawnch / Jabster", name: "Jabster", form: "Nighttime", e1: "Ice", e2: "Dark" },
+
+      { id: "royalby-basic", family: "Puffby / Buffby / Royalby", name: "Royalby", form: "Basic / Prismana", e1: "Wind", e2: "Light" },
+
+      { id: "coraliz-grotto", family: "Reefish / Coraliz", name: "Coraliz", form: "Grotto", e1: "Earth", e2: "Dark" },
+      { id: "coraliz-rain", family: "Reefish / Coraliz", name: "Coraliz", form: "Rainfall", e1: "Earth", e2: "None" },
+      { id: "reefish-grotto", family: "Reefish / Coraliz", name: "Reefish", form: "Grotto", e1: "Earth", e2: "Dark" },
+      { id: "reefish-rain", family: "Reefish / Coraliz", name: "Reefish", form: "Rainfall", e1: "Earth", e2: "None" },
+
+      { id: "crocobask-basic", family: "Salabask / Crocobask", name: "Crocobask", form: "Basic", e1: "Grass", e2: "Water" },
+      { id: "salabask-basic", family: "Salabask / Crocobask", name: "Salabask", form: "Basic", e1: "Grass", e2: "Water" },
+
+      { id: "saws-basic", family: "Saws / Whirlbite", name: "Saws", form: "Basic", e1: "Water", e2: "None" },
+      { id: "whirlbite-basic", family: "Saws / Whirlbite", name: "Whirlbite", form: "Basic", e1: "Water", e2: "None" },
+      { id: "whirlbite-pris", family: "Saws / Whirlbite", name: "Whirlbite", form: "Prismana", e1: "Water", e2: "Dark" },
+
+      { id: "shelly-basic", family: "Shelly / Sheldon / Sherro", name: "Shelly", form: "Basic", e1: "Water", e2: "None" },
+      { id: "sheldon-basic", family: "Shelly / Sheldon / Sherro", name: "Sheldon", form: "Basic", e1: "Water", e2: "None" },
+      { id: "sherro-basic", family: "Shelly / Sheldon / Sherro", name: "Sherro", form: "Basic", e1: "Water", e2: "None" },
+      { id: "sherro-tstorm", family: "Shelly / Sheldon / Sherro", name: "Sherro", form: "Thunderstorm (Umbral)", e1: "Water", e2: "Lightning" },
+      { id: "sherro-prismana", family: "Shelly / Sheldon / Sherro", name: "Sherro", form: "Prismana", e1: "Water", e2: "Light" },
+
+      { id: "glacy-flower", family: "Skippy / Pranky / Glacy / Leafy", name: "Glacy", form: "Flowerfield / Snowfield", e1: "Water", e2: "Ice" },
+      { id: "glacy-prismana", family: "Skippy / Pranky / Glacy / Leafy", name: "Glacy", form: "Prismana", e1: "Water", e2: "Light" },
+      { id: "leafy-basic", family: "Skippy / Pranky / Glacy / Leafy", name: "Leafy", form: "Basic", e1: "Grass", e2: "Water" },
+      { id: "pranky-basic", family: "Skippy / Pranky / Glacy / Leafy", name: "Pranky", form: "Basic / Snowfield", e1: "Water", e2: "Ice" },
+      { id: "skippy-basic", family: "Skippy / Pranky / Glacy / Leafy", name: "Skippy", form: "Basic / Snowfield", e1: "Water", e2: "Ice" },
+
+      { id: "sparkelf-s1", family: "Sparkelf (S1)", name: "Sparkelf", form: "S1 Keepsake", e1: "Fire", e2: "None" },
+
+      { id: "flamerion-basic", family: "Sparki / Flamerion", name: "Flamerion", form: "Basic", e1: "Fire", e2: "None" },
+
+      { id: "streap-s2", family: "Stroop / Streap / Stromp (S2)", name: "Streap", form: "Basic / Prismana (S2)", e1: "Fire", e2: "None" },
+      { id: "stromp-pris", family: "Stroop / Streap / Stromp (S2)", name: "Stromp", form: "Prismana (S2)", e1: "Lightning", e2: "Fire" },
+      { id: "squashel-pris", family: "Squarrel / Squashel", name: "Squashel", form: "Prismana (S2)", e1: "Fire", e2: "None" },
+
+      { id: "sugarslime-basic", family: "Sugarfish / Sugarslime / Sugartini", name: "Sugarslime", form: "Basic", e1: "Ice", e2: "None" },
+      { id: "sugartini-basic", family: "Sugarfish / Sugarslime / Sugartini", name: "Sugartini", form: "Basic / Prismana", e1: "Ice", e2: "Water" },
+
+      { id: "panpanta-basic", family: "Susuta / Popota / Piopiota / Panpanta", name: "Panpanta", form: "Basic / Nighttime / Prismana", e1: "Water", e2: "None" },
+      { id: "piopiota-basic", family: "Susuta / Popota / Piopiota / Panpanta", name: "Piopiota", form: "Basic / Nighttime", e1: "Water", e2: "Dark" },
+      { id: "popota-basic", family: "Susuta / Popota / Piopiota / Panpanta", name: "Popota", form: "Basic / Nighttime", e1: "Water", e2: "None" },
+      { id: "susuta-basic", family: "Susuta / Popota / Piopiota / Panpanta", name: "Susuta", form: "Basic / Nighttime", e1: "Water", e2: "None" },
+
+      { id: "tempestra-s2", family: "Tempecho / Tempelody / Tempestra (S2)", name: "Tempestra", form: "S2 / Prismana", e1: "Water", e2: "None" },
+      { id: "tempecho-s2", family: "Tempecho / Tempelody / Tempestra (S2)", name: "Tempecho", form: "Basic / Coraldune (S2)", e1: "Water", e2: "None" },
+      { id: "tempelody-s2", family: "Tempecho / Tempelody / Tempestra (S2)", name: "Tempelody", form: "Basic / Coraldune (S2)", e1: "Water", e2: "None" },
+
+      { id: "stashix-s2", family: "Tressix / Stashix (S2)", name: "Stashix", form: "Basic / Nighttime", e1: "Earth", e2: "Dark" },
+      { id: "stashix-pris", family: "Tressix / Stashix (S2)", name: "Stashix", form: "Prismana (S2)", e1: "Fire", e2: "Earth" },
+      { id: "tressix-s2", family: "Tressix / Stashix (S2)", name: "Tressix", form: "Basic / Nighttime", e1: "Earth", e2: "Dark" },
+
+      { id: "ignitis-forest", family: "Wisptis / Ignitis / Fulmintis", name: "Ignitis", form: "Forest", e1: "Dark", e2: "Grass" },
+      { id: "ignitis-prismana", family: "Wisptis / Ignitis / Fulmintis", name: "Ignitis", form: "Highland / Prismana", e1: "Dark", e2: "Fire" },
+      { id: "wisptis-forest", family: "Wisptis / Ignitis / Fulmintis", name: "Wisptis", form: "Forest", e1: "Dark", e2: "Grass" },
+      { id: "fulmintis-s1", family: "Wisptis / Ignitis / Fulmintis", name: "Fulmintis", form: "S1 Keepsake", e1: "Lightning", e2: "None" }
+    ];
+
+    const QUICK_PINS = [
+      { id: "blazen-basic", label: "Prismana Blazen" },
+      { id: "frostwingel-pris", label: "Prismana Frostwingel" },
+      { id: "stellarys-rain", label: "Rainfall Stellarys" },
+      { id: "stellarys-prismana", label: "Prismana Stellarys" },
+      { id: "sherro-tstorm", label: "Thunderstorm Sherro" },
+      { id: "hypnyto-prismana", label: "eepyKITTEH Hypnyto" }
+    ];
+
+    let state = { e1: "Dark", e2: "Water", highlight: "Grass", selectedId: "stellarys-rain", query: "" };
+
+    const searchInput = document.getElementById("aniimo-search");
+    const aniimoSel = document.getElementById("aniimo-select");
+    const selectCountLabel = document.getElementById("select-count-label");
+    const el1Sel = document.getElementById("el1");
+    const el2Sel = document.getElementById("el2");
+    const hlSel = document.getElementById("hl-atk");
+    const presetsEl = document.getElementById("presets");
+    const summaryEl = document.getElementById("summary");
+    const grassPillEl = document.getElementById("grass-pill");
+    const barsEl = document.getElementById("bars");
+    const offEl = document.getElementById("offense");
+    const matrixEl = document.getElementById("matrix");
+
+    function fmtMult(v) {
+      if (Math.abs(v - 0.390625) < 0.01) return "0.39x";
+      if (Math.abs(v - 0.625) < 0.01) return "0.625x";
+      if (Math.abs(v - 1) < 0.01) return "1.0x";
+      if (Math.abs(v - 1.6) < 0.01) return "1.6x";
+      if (Math.abs(v - 2.56) < 0.01) return "2.56x";
+      return v.toFixed(2) + "x";
+    }
+
+    function applyEntry(entry) {
+      if (!entry) return;
+      state.selectedId = entry.id;
+      state.e1 = entry.e1;
+      state.e2 = entry.e2;
+      render();
+    }
+
+    function renderSelectOptions() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = ANIIMO_FORMS.filter(item => {
+        if (!q) return true;
+        const hay = `${item.family} ${item.name} ${item.form} ${item.e1} ${item.e2 === "None" ? "" : item.e2}`.toLowerCase();
+        return q.split(/\s+/).every(tok => hay.includes(tok));
+      });
+
+      selectCountLabel.textContent = q
+        ? `Aniimo & Form (${filtered.length} match${filtered.length === 1 ? "" : "es"}, sorted by Family)`
+        : `Aniimo & Form (${ANIIMO_FORMS.length} forms, sorted by Family)`;
+
+      if (filtered.length === 0) {
+        aniimoSel.innerHTML = `<option value="">No matching Aniimo — clear search</option>`;
+        return;
+      }
+
+      const byFamily = new Map();
+      for (const item of filtered) {
+        if (!byFamily.has(item.family)) byFamily.set(item.family, []);
+        byFamily.get(item.family).push(item);
+      }
+
+      const sortedFamilies = Array.from(byFamily.keys()).sort((a, b) => a.localeCompare(b));
+      aniimoSel.innerHTML = sortedFamilies.map(fam => {
+        const opts = byFamily.get(fam).map(item => {
+          const elTag = item.e2 === "None" ? item.e1 : `${item.e1} + ${item.e2}`;
+          return `<option value="${item.id}">${item.name} — ${item.form} (${elTag})</option>`;
+        }).join("");
+        return `<optgroup label="Family: ${fam}">${opts}</optgroup>`;
+      }).join("");
+
+      const hasCurrent = filtered.some(x => x.id === state.selectedId);
+      if (hasCurrent) {
+        aniimoSel.value = state.selectedId;
+      } else if (q) {
+        aniimoSel.value = filtered[0].id;
+      } else {
+        aniimoSel.value = "";
+      }
+    }
+
+    function init() {
+      el1Sel.innerHTML = ELEMENTS.map(e => `<option value="${e}">${e}</option>`).join("");
+      el2Sel.innerHTML = `<option value="None">Single Element</option>` + ELEMENTS.map(e => `<option value="${e}">${e}</option>`).join("");
+      hlSel.innerHTML = `<option value="None">None</option>` + ELEMENTS.map(e => `<option value="${e}">${e}</option>`).join("");
+
+      searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        renderSelectOptions();
+        if (state.query.trim()) {
+          const match = ANIIMO_FORMS.find(x => x.id === aniimoSel.value);
+          if (match) applyEntry(match);
+        }
+      });
+
+      aniimoSel.addEventListener("change", () => {
+        const entry = ANIIMO_FORMS.find(x => x.id === aniimoSel.value);
+        if (entry) applyEntry(entry);
+      });
+
+      el1Sel.addEventListener("change", () => {
+        state.selectedId = "";
+        state.e1 = el1Sel.value;
+        if (state.e2 === state.e1) state.e2 = "None";
+        render();
+      });
+      el2Sel.addEventListener("change", () => {
+        state.selectedId = "";
+        state.e2 = el2Sel.value === state.e1 ? "None" : el2Sel.value;
+        render();
+      });
+      hlSel.addEventListener("change", () => { state.highlight = hlSel.value; render(); });
+
+      renderMatrix();
+      renderSelectOptions();
+      render();
+    }
+
+    function renderMatrix() {
+      let html = `<table><thead><tr><th>ATK \\ DEF</th>${ELEMENTS.map(d => `<th>${d}</th>`).join("")}</tr></thead><tbody>`;
+      for (const atk of ELEMENTS) {
+        html += `<tr><td class="row-hd">${atk}</td>`;
+        for (const def of ELEMENTS) {
+          const m = DEF_CHART[def][atk];
+          const cls = m > 1.05 ? "m-se" : m < 0.95 ? "m-res" : "m-neu";
+          html += `<td class="${cls}">${fmtMult(m)}</td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody></table>`;
+      matrixEl.innerHTML = html;
+    }
+
+    function render() {
+      el1Sel.value = state.e1;
+      el2Sel.value = state.e2;
+      hlSel.value = state.highlight;
+      if (state.selectedId && Array.from(aniimoSel.options).some(o => o.value === state.selectedId)) {
+        aniimoSel.value = state.selectedId;
+      }
+
+      presetsEl.innerHTML = QUICK_PINS.map(p => {
+        const active = state.selectedId === p.id;
+        return `<button type="button" class="pill ${active ? "active" : ""}" data-p="${p.id}">${p.label}</button>`;
+      }).join("");
+      presetsEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const entry = ANIIMO_FORMS.find(x => x.id === btn.dataset.p);
+          if (entry) {
+            state.query = "";
+            searchInput.value = "";
+            renderSelectOptions();
+            applyEntry(entry);
+          }
+        });
+      });
+
+      const isDual = state.e2 !== "None";
+      const activeEls = isDual ? [state.e1, state.e2] : [state.e1];
+      const hlTarget = state.highlight !== "None" ? state.highlight : "Grass";
+      const hlMult = DEF_CHART[state.e1][hlTarget] * (isDual ? DEF_CHART[state.e2][hlTarget] : 1);
+      const hlText = hlMult > 1.05 ? `${fmtMult(hlMult)} WEAK` : hlMult < 0.95 ? `${fmtMult(hlMult)} RESIST` : "1.0x Neutral";
+      const hlClass = hlMult > 1.05 ? "c-weak" : hlMult < 0.95 ? "c-res" : "c-neu";
+
+      grassPillEl.innerHTML = `vs ${hlTarget}: <span class="${hlClass}">${hlText}</span>`;
+
+      let weakCount = 0, resCount = 0;
+      ELEMENTS.forEach(atk => {
+        const m = DEF_CHART[state.e1][atk] * (isDual ? DEF_CHART[state.e2][atk] : 1);
+        if (m > 1.05) weakCount++;
+        else if (m < 0.95) resCount++;
+      });
+
+      summaryEl.innerHTML = `
+        <span class="chip">STAB 1.1x: <strong>${activeEls.join(" &amp; ")}</strong></span>
+        <span class="chip"><span class="c-weak">${weakCount} Weaknesses</span> &bull; <span class="c-res">${resCount} Resistances</span></span>
+      `;
+
+      barsEl.innerHTML = ELEMENTS.map(atk => {
+        const m1 = DEF_CHART[state.e1][atk];
+        const m2 = isDual ? DEF_CHART[state.e2][atk] : 1;
+        const total = m1 * m2;
+        const pct = Math.min(100, (total / 2.56) * 100);
+
+        let bg = "var(--muted)", cls = "c-neu", tag = "Neutral";
+        if (total >= 2.5) { bg = "var(--danger)"; cls = "c-2weak"; tag = "2x Weak"; }
+        else if (total > 1.05) { bg = "var(--warn)"; cls = "c-weak"; tag = "Weak"; }
+        else if (total <= 0.45) { bg = "var(--strong)"; cls = "c-2res"; tag = "2x Resist"; }
+        else if (total < 0.95) { bg = "var(--good)"; cls = "c-res"; tag = "Resist"; }
+        else if (isDual && m1 !== 1 && m2 !== 1) { tag = "Canceled"; }
+
+        const detail = isDual ? `${fmtMult(m1)} &times; ${fmtMult(m2)}` : tag;
+        const hl = atk === state.highlight ? "hl" : "";
+
+        return `
+          <div class="bar-row ${hl}">
+            <div class="el-name">${atk}</div>
+            <div class="track">
+              <div class="fill" style="width:${pct.toFixed(1)}%; background:${bg}; opacity:0.9;"></div>
+              <div class="baseline"></div>
+            </div>
+            <div class="val ${cls}">${fmtMult(total)} <span class="subval">(${detail})</span></div>
+          </div>
+        `;
+      }).join("");
+
+      offEl.innerHTML = activeEls.map(atkEl => {
+        const se = ELEMENTS.filter(d => DEF_CHART[d][atkEl] > 1.05);
+        const res = ELEMENTS.filter(d => DEF_CHART[d][atkEl] < 0.95);
+        return `
+          <div class="off-box">
+            <div class="off-title">${atkEl} Skills &rarr; +10% STAB (1.1x) + Passive Buff/Shred Eligibility</div>
+            <div class="tag-row">
+              ${se.map(x => `<span class="tag se">1.6x vs ${x}</span>`).join("")}
+              ${res.map(x => `<span class="tag nv">0.625x vs ${x}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const RAT_QUIPS = [
+      "🧀 Fat Rat Edition: boop the chonk for squeak wisdom!",
+      "🐾 *squeak!* Big round belly, bigger type math brain.",
+      "🧀 Cheese secured! Dual weaknesses stack to 2.56x—watch out!",
+      "🐀 Cozy plush paws say: Dark + Ice cancels Grass to 1.0x!",
+      "🐾 *happy chonk wiggle* 1.1x STAB applies to BOTH elements!",
+      "🧀 Feed the chonky rat 1.6x matchups and get free squad shreds."
+    ];
+    let ratQuipIdx = 0;
+
+    function initRatTheme() {
+      const btn = document.getElementById("theme-toggle");
+      const mascot = document.getElementById("rat-mascot-btn");
+      const squeak = document.getElementById("rat-squeak");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const isRat = document.body.classList.toggle("theme-rat");
+          btn.classList.toggle("active", isRat);
+          btn.textContent = isRat ? "\uD83E\uDDC0 Fat Rat Theme" : "\uD83C\uDF19 Clean Dark";
+        });
+      }
+      if (mascot && squeak) {
+        mascot.addEventListener("click", () => {
+          ratQuipIdx = (ratQuipIdx + 1) % RAT_QUIPS.length;
+          squeak.textContent = RAT_QUIPS[ratQuipIdx];
+          mascot.classList.remove("booped");
+          void mascot.offsetWidth;
+          mascot.classList.add("booped");
+        });
+      }
+    }
+
+    initRatTheme();
+    init();
+  </script>
+</body>
+</html>

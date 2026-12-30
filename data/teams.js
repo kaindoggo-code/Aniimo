@@ -469,6 +469,96 @@
       tags: ["Ice", "JumpBlocker", "EPOrbs"],
       teamBuffs: {},
       keyMechanic: "Sugary Gravity slows 50% and BLOCKS jumping for 2s before center pull; Sugary Downpour & Tackle drop Sweet Blobs (+5.6-8.4 EP)."
+    },
+    {
+      id: "tempestra",
+      name: "Tempestra (S2)",
+      element: "Water",
+      role: "DPS",
+      tags: ["Water", "TimeStop", "BreakPause", "TrueDmgBank", "FixedCrit20"],
+      teamBuffs: {},
+      keyMechanic: "Trait Tidal Rhythm fixes Crit Rate at 20% (+40% Crit DMG); Hold the Note Ult (200) stops time 2s, pauses Break timer & guaranteed-crits; On the Record deals 35% recorded skill/Ult DMG as True DMG."
+    },
+    {
+      id: "conchkid",
+      name: "Conchkid (S2)",
+      element: "Ice",
+      role: "SupportAtk",
+      tags: ["Ice", "ShieldBuffer", "Momentum"],
+      teamBuffs: { teamAmpPct: 35, elemBoostElement: "Ice", elemBoostPct: 42 },
+      keyMechanic: "0-EP Sound the Charge grants 20%-35% Team Amp (ATK-scaled) + 28% Ice w/ 2 Momentum; Winter's Howl Ult gives +28% Ice (+14% extra to shielded allies); Victory Cry shields on 10 ally HP losses."
+    },
+    {
+      id: "malevsera",
+      name: "Malevsera (S2)",
+      element: "Ice",
+      role: "Break",
+      tags: ["Ice", "SelfHPLoss", "AntiHeal", "Execute"],
+      teamBuffs: {},
+      keyMechanic: "Unmasked (+20% Ice) drains 10% current HP/cast >50% HP (shields first), maxing Vicious Streak (+50% BREAK Eff @ 50% HP) & feeding Conchkid Victory Cry; Fiend's Verdict executes <10% HP."
+    },
+    {
+      id: "wavwal",
+      name: "Wavwal (S2)",
+      element: "Ice",
+      role: "Support",
+      tags: ["Ice", "Shielder", "EPBattery"],
+      teamBuffs: { epRecoveryPct: 36 },
+      keyMechanic: "Weather the Storm grants 15% Max HP team shield + 16-24 EP; Cold Current grants +24%-36% Energy Regen to shielded Ice allies; Cold Snap adds 10% shield + 24 EP."
+    },
+    {
+      id: "frostwingel",
+      name: "Frostwingel (S2)",
+      element: "Ice",
+      role: "DPS",
+      tags: ["Ice", "DebuffStacker", "SelfShield"],
+      teamBuffs: {},
+      keyMechanic: "Glacial Ward stacks Frostmark on Basics (max 30) & detonates for 10% ATK shield (8s), triggering Conchkid Momentum; Icicle Barrage adds +25% Ice Boost."
+    },
+    {
+      id: "tempelody",
+      name: "Tempelody (S2)",
+      element: "Water",
+      role: "Support",
+      tags: ["Water", "PuddleMaker", "HealBounce", "EPBattery"],
+      teamBuffs: { epRecoveryPct: 30 },
+      keyMechanic: "Tidal Echo gains Wavenotes on Water crits -> spends 2/hit x 3 = +43.2 EP per cast! For Old Times' Sake adds +20%-30% Energy Recharge; Breaking Wave (Coraldune) drops puddles."
+    },
+    {
+      id: "jargoyle",
+      name: "Jargoyle (S2)",
+      element: "Earth",
+      role: "SupportAtk",
+      tags: ["Earth", "AlternatingSkill", "ProjectileWall"],
+      teamBuffs: { elemBoostElement: "Earth", elemBoostPct: 54.6 },
+      keyMechanic: "Shard by Shard gains Pottery Shards on alternating party skills (6 shards = up to +54.6% Earth Boost via 0-EP Every Piece Counts); Got You Covered destroys projectiles & adds +35% Earth."
+    },
+    {
+      id: "jartillary",
+      name: "Jartillary (S2)",
+      element: "Earth",
+      role: "DPS",
+      tags: ["Earth", "FormSwitch", "ResShred"],
+      teamBuffs: { resShredElement: "Earth", resShredPct: 15 },
+      keyMechanic: "Flexible Assembly grants +25% DMG Amp (10s) every [Suppression] <-> [Bombardment] switch; Shards of Fury shreds -15% Earth RES; Overcharged Pot Cannon (185 Might)."
+    },
+    {
+      id: "streap",
+      name: "Streap (S2)",
+      element: "Fire",
+      role: "DPS",
+      tags: ["Fire", "DebuffConsumer", "FireDoT"],
+      teamBuffs: { elemBoostElement: "Fire", elemBoostPct: 28 },
+      keyMechanic: "Steam Furnace gains Thermal Pressure from ANY teammate's Fire Debuff (max 20) -> 0-EP Flaming Trail converts 20 stacks into +44.8% party Fire DoT; Ult adds +28% Fire."
+    },
+    {
+      id: "stashix",
+      name: "Stashix (S2)",
+      element: "Earth",
+      role: "Break",
+      tags: ["Earth", "AlternatingSkill", "MinionSummon"],
+      teamBuffs: { breakEffPct: 40 },
+      keyMechanic: "Gold Rush drops Kim coins on alternating skills (+40% BREAK Eff @ 5); All Hands on Deck Ult summons 3 Tressix minions; You've Been Warned cuts enemy DMG dealt by 40%."
     }
   ];
 
@@ -706,6 +796,84 @@
         { unitId: "hexxin", itemId: "gargantuan-horn" },
         { unitId: "gracewing", itemId: "auspicious-bell" }
       ]
+    },
+    {
+      id: "team-s2-tempestra-break-pause",
+      name: "19. [S2] Tempestra Break-Pause & Tidal Echo EP",
+      subtitle: "Tempestra (2s Time Stop + 35% True DMG) + Tempelody (+43.2 EP/cast) + Gachapus + Eklue",
+      bustedReasoning: "Season 2 Keepsake exploit: Tempestra's Hold the Note (200 Ult) freezes time for 2s and PAUSES the 2.5x Break state timer while extending On the Record (35% of all skill/Ult damage dealt as True DMG). Avoid Crit-Rate items on Tempestra because Tidal Rhythm locks her Crit Rate at 20% (+40% Crit DMG), and pair her guaranteed-crit Slow the Tempo + Gachapus Bubble Barrage crits with Tempelody's Tidal Echo (+43.2 EP per skill cast) + Breaking Wave puddles!",
+      activeSlot: 0,
+      slots: [
+        { unitId: "tempestra", itemId: "omenbone-flute" },
+        { unitId: "tempelody", itemId: "marching-flask" },
+        { unitId: "gachapus", itemId: "fission-needles" },
+        { unitId: "eklue", itemId: "vanguards-whistle" }
+      ]
+    },
+    {
+      id: "team-s2-shielded-ice-self-harm",
+      name: "20. [S2] Self-Harm Shielded-Ice (Malevsera + Conchkid + Wavwal)",
+      subtitle: "Malevsera 10% HP Drain -> Conchkid Victory Cry & +42% Shielded Ice + Wavwal +36% EP",
+      bustedReasoning: "Cross-kit self-harm loop: Malevsera's Unmasked (+20% Ice) drains 10% current HP per skill cast above 50% HP—simultaneously maxing Vicious Streak (+50% BREAK Eff @ 50% HP) AND triggering Conchkid's Victory Cry (8% Shield + Fervor on 10 ally HP losses). Wavwal's Weather the Storm gives a 15% team shield so Conchkid's Winter's Howl grants the full +42% Ice Boost (shielded bonus) while Wavwal's Cold Current gives +36% Energy Regen to shielded Ice allies!",
+      activeSlot: 0,
+      slots: [
+        { unitId: "malevsera", itemId: "gargantuan-horn" },
+        { unitId: "conchkid", itemId: "ferocious-fang" },
+        { unitId: "wavwal", itemId: "spirited-feather" },
+        { unitId: "frostwingel", itemId: "omenbone-flute" }
+      ]
+    },
+    {
+      id: "team-s2-earth-alternating-factory",
+      name: "21. [S2] Alternating-Skill Earth & 3-Minion Factory",
+      subtitle: "Jargoyle (+54.6% Earth) + Jartillary (+25% Form Swap) + Stashix (+40% BREAK) + Coraliz",
+      bustedReasoning: "Double-dips on alternating skills: Every time you rotate different skills, Jargoyle's Shard by Shard gains Pottery Shards (+54.6% Earth Boost via 0-EP Every Piece Counts) AND Stashix's Gold Rush drops Kim coins (+40% BREAK Eff + 3 Tressix minions via Ult + -40% enemy DMG). Jartillary switches [Suppression] <-> [Bombardment] for +25% Amp & -15% Earth RES while Coraliz refunds up to 36 EP off Earth hits.",
+      activeSlot: 1,
+      slots: [
+        { unitId: "jargoyle", itemId: "ferocious-fang" },
+        { unitId: "jartillary", itemId: "omenbone-flute" },
+        { unitId: "stashix", itemId: "gargantuan-horn" },
+        { unitId: "coraliz", itemId: "auspicious-bell" }
+      ]
+    },
+    {
+      id: "team-s2-fire-furnace-dot",
+      name: "22. [S2] 20-Stack Steam Furnace Fire DoT Loop",
+      subtitle: "Streap (+44.8% Party Fire DoT) + Infergon (12 Fire) + Flamerion (REGEN) + Sparkelf",
+      bustedReasoning: "Streap's Steam Furnace gains Thermal Pressure whenever ANY teammate applies Fire Debuff (max 20 stacks). Infergon's +15 Pact (12 Fire stacks) and Flamerion's 12-stack Ult cap Streap's 20 stacks instantly so 0-EP Flaming Trail converts them into +44.8% party Fire DoT (20s) on top of Scorching Rush (+28% Fire) and Sparkelf (+48% Fire / +100% vs shields).",
+      activeSlot: 0,
+      slots: [
+        { unitId: "streap", itemId: "omenbone-flute" },
+        { unitId: "infergon", itemId: "ferocious-fang" },
+        { unitId: "flamerion", itemId: "spirited-feather" },
+        { unitId: "sparkelf", itemId: "auspicious-bell" }
+      ]
+    },
+    {
+      id: "team-box-eepy-laser-cage",
+      name: "23. [My Box] eepyKITTEH Laser Cage (Overworld)",
+      subtitle: "Prismana Hypnyto (Explosive Gloves) + Prismana Eklue + Somniwing + Panpanta",
+      bustedReasoning: "Built directly from your confirmed 30-slot box: every Hypnyto skill costs only 20 EP while eepyKITTEH carries a 414 REGEN Crown + 933 ATK Crown, letting Explosive Gloves +15 stay high-EP (beating Fang & Dice in calc.js). Gale Bind locks bosses for 12s inside Dazzling Prismglare's 0.3s beam edges while Eklue (-21% Crit RES / -35% Wind RES + Whistle), Somniwing (Sleep +25% DMG taken & +36% EP regen), and Panpanta (0.5s Splash Shield echo) multiply every tick.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "hypnyto", itemId: "explosive-gloves" },
+        { unitId: "eklue", itemId: "vanguards-whistle" },
+        { unitId: "somniwing", itemId: "auspicious-bell" },
+        { unitId: "panpanta", itemId: "gargantuan-horn" }
+      ]
+    },
+    {
+      id: "team-box-double-clone-loop",
+      name: "24. [My Box] Prismana Stellarys + Irisalis Clone Loop",
+      subtitle: "Irisalis (Floral Feather) + Prismana Stellarys + Somniwing (REGEN) + Prismana Eklue",
+      bustedReasoning: "Once evolution/alpha icons confirmed 2936 is Prismana Stellarys (#006) alongside Irisalis (3760), your box owns BOTH clone engines: Irisalis (+15 Pact extra clones + Floral Rainbow Feather +5 EP/Ult battery) swaps with Prismana Stellarys (+15% Shooting Stars + Shadow Magic clones) while Somniwing (+36% EP + Sleep) and Eklue (-21% Crit RES) amplify every clone crit.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "irisalis", itemId: "floral-rainbow-feather" },
+        { unitId: "stellarys", itemId: "supreme-elixir" },
+        { unitId: "somniwing", itemId: "spirited-feather" },
+        { unitId: "eklue", itemId: "vanguards-whistle" }
+      ]
     }
   ];
 
@@ -917,6 +1085,54 @@
       blockedUlt: "Sugary Downpour is a 100-Ult — blocked in Slots 2-4.",
       isPartnerFit: true,
       isHealer: false
+    },
+    conchkid: {
+      coreSkill: "Sound the Charge (0 EP, 18s CD)",
+      coreEffect: "ATK-scaled +20%-35% Team Damage Amp (20s); consumes 2 Momentum for +16%-28% Ice Boost.",
+      partnerBuffs: { teamAmpPct: 35, elemBoostElement: "Ice", elemBoostPct: 28 },
+      blockedUlt: "Winter's Howl (+42% shielded Ice Boost) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    wavwal: {
+      coreSkill: "Cold Snap (15 EP) / Cold Current Trait",
+      coreEffect: "Wave Surge shield (10% HP) + 16-24 EP; Cold Current gives +24%-36% EP Regen to shielded Ice allies.",
+      partnerBuffs: { epRecoveryPct: 36 },
+      blockedUlt: "Weather the Storm (15% team shield) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    tempelody: {
+      coreSkill: "Call and Response (0 EP, 18s CD)",
+      coreEffect: "3-bounce 2% team heal (3 Marching Flask rolls) + Tidal Echo (+43.2 EP on Water crits).",
+      partnerBuffs: {},
+      blockedUlt: "For Old Times' Sake (Music Hall +30% Energy Recharge) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: true
+    },
+    jargoyle: {
+      coreSkill: "Every Piece Counts (0 EP, 30s CD)",
+      coreEffect: "Consumes up to 6 Pottery Shards for up to +54.6% Earth Boost (20s).",
+      partnerBuffs: { elemBoostElement: "Earth", elemBoostPct: 54.6 },
+      blockedUlt: "Got You Covered (+35% Earth + projectile destroy) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    streap: {
+      coreSkill: "Flaming Trail (0 EP, 20s CD)",
+      coreEffect: "Pulls enemies & consumes 20 Thermal Pressure for +44.8% party Fire DoT (20s).",
+      partnerBuffs: {},
+      blockedUlt: "Scorching Rush (+28% Fire) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    hypnyto: {
+      coreSkill: "Slot 1 Main Carry Only (Refracted Feather Array + Dazzling Prismglare)",
+      coreEffect: "Needs Basic Attacks + Featherblade/Gleamwing Chase weaving on-field to form 0.3s Laser Arrays.",
+      partnerBuffs: {},
+      blockedUlt: "Keep eepyKITTEH in Slot 1; Slots 2-4 won't stay out to drop 3 Refracting Feathers.",
+      isPartnerFit: false,
+      isHealer: false
     }
   };
 
@@ -997,6 +1213,45 @@
         { unitId: "turbo", itemId: "spirited-feather" },
         { unitId: "somniwing", itemId: "spirited-feather" },
         { unitId: "glacy", itemId: "miraculous-fleece" }
+      ]
+    },
+    {
+      id: "eh-s2-tempestra-conchkid",
+      name: "EH-7. [S2] Tempestra Break-Pause & 0-EP Core Squad",
+      subtitle: "Slot 1 Tempestra (Omenbone) + Conchkid (0-EP Amp+Ice) + Tempelody + Eklue",
+      bustedReasoning: "Egg Heist optimized for Season 2: Tempestra stays Slot 1 so Hold the Note (200 Ult, 0 BINI #9 durability) pauses Sanctum Break timers while On the Record banks 35% True DMG. Conchkid's Sound the Charge (+35% Team Amp + +28% Ice), Tempelody's Call and Response (0-EP 3-bounce heal), and Eklue's Detect Weakness (-21% Crit RES) are ALL 0-EP Gold-Border Core Skills cycling 20% faster with Spirited Feathers!",
+      activeSlot: 0,
+      slots: [
+        { unitId: "tempestra", itemId: "omenbone-flute" },
+        { unitId: "conchkid", itemId: "spirited-feather" },
+        { unitId: "tempelody", itemId: "spirited-feather" },
+        { unitId: "eklue", itemId: "spirited-feather" }
+      ]
+    },
+    {
+      id: "eh-s2-malevsera-ice-drain",
+      name: "EH-8. [S2] Malevsera Self-Drain & Shielded-Ice Heist",
+      subtitle: "Slot 1 Malevsera + Conchkid (0-EP Amp+Ice) + Wavwal (+36% EP) + Glacy",
+      bustedReasoning: "Malevsera weaves Unmasked HP drain (+20% Ice + +50% Vicious Streak BREAK Eff) and <10% executes on Sanctum mobs while Conchkid's 0-EP Sound the Charge (+35% Team Amp + +28% Ice) and Wavwal's Cold Current (+36% Energy Regen for shielded Ice allies) fire from Partner Slots 2 & 3 at 20% CDR.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "malevsera", itemId: "omenbone-flute" },
+        { unitId: "conchkid", itemId: "spirited-feather" },
+        { unitId: "wavwal", itemId: "spirited-feather" },
+        { unitId: "glacy", itemId: "miraculous-fleece" }
+      ]
+    },
+    {
+      id: "eh-box-eepy-heist",
+      name: "EH-9. [My Box] eepyKITTEH Sanctum Carry",
+      subtitle: "Slot 1 Prismana Hypnyto (Gloves/Feather) + Eklue + Panpanta + Somniwing Cores",
+      bustedReasoning: "Built for your Lv.70 eepyKITTEH + confirmed box partners: Slot 1 weaves 0-durability Basic Attacks to plant 3 Feathers (+18% Crit) before dropping 20-EP Dazzling Prismglare + Gale Bind (Explosive Gloves +15, or Spirited Feather +15 if REGEN Pot > 15 for 20% CDR + on-field EP). Slots 2-4 fire Eklue (-21% Crit RES Core), Panpanta (11% HP shield + 0.5s laser-tick echo), and Somniwing (+36% EP + projectile wall) at 20% faster cooldowns.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "hypnyto", itemId: "explosive-gloves" },
+        { unitId: "eklue", itemId: "spirited-feather" },
+        { unitId: "panpanta", itemId: "spirited-feather" },
+        { unitId: "somniwing", itemId: "spirited-feather" }
       ]
     }
   ];

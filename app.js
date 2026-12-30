@@ -105,6 +105,18 @@
           date: "2026-12-10",
           title: "Anti-Meta: Somniwing REGEN Scaling vs Tag Hijacks",
           body: "Somniwing + Spirited Feather +15 boosts EffATK 960 -> 1005.5 + 20% CDR (while Omenbone Flute hits 2132.5). Also: Gachapus Bubble Barrage (140 Might) & Overcharged Jaguaraun Thunder Rush Claw count as Basic Attack Damage -> Fission Needles (+50% 2x) applies!"
+        },
+        {
+          id: "seed-note-6",
+          date: "2026-12-11",
+          title: "Live Video Confirmed: Gachapus Bubble Barrage + Fission Needles",
+          body: "Verified in gahapustest.mp4 vs Lv.64 Tressix: Bubble Barrage triggers Fission Needles 2x procs (620 -> 1240 / 1860 crit, 1002 -> 2003 / 3004 crit, 1416 -> 2832 broken) and refills EP orbs (4 -> 7) mid-channel without contracting the item. Rigged Draw is locked out while channeling Bubble Barrage; Jaguaraun Overcharged Thunder Rush Claw remains unverified live."
+        },
+        {
+          id: "seed-note-7",
+          date: "2026-12-11",
+          title: "Season 2 (Echoes of the Singing Sea): 17 Species & 55 Skills Live",
+          body: "AniimoTools (/db/skills/ & /creatures/) confirmed 69 S2 forms = 17 new species + regional/Prismana variants (55 unique skills). Key loops: Tempestra (fixed 20% Crit Rate + 2s Time Stop / Break-timer pause + 35% True DMG), Malevsera 10% self-HP drain feeding Conchkid Victory Cry + Wavwal Cold Current (+36% EP & +42% shielded Ice), Tempelody Tidal Echo (+43.2 EP/cast), and Jargoyle/Stashix alternating-skill factory."
         }
       ],
       buildA: defaultBuildState("umbral-glynsera", "ferocious-fang"),
@@ -625,9 +637,13 @@
           <div class="field" style="grid-column:span 2;">
             <label for="b-${key}-roster">Roster Quick-Fill</label>
             <select class="select b-roster" id="b-${key}-roster">
-              ${roster
-                .map((r) => `<option value="${escapeHtml(r.id)}" ${state.rosterId === r.id ? "selected" : ""}>${escapeHtml(r.name)}</option>`)
-                .join("")}
+              ${(() => {
+                const presets = roster.filter((r) => r.group !== "vilefox-box");
+                const synced = roster.filter((r) => r.group === "vilefox-box");
+                const opt = (r) => `<option value="${escapeHtml(r.id)}" ${state.rosterId === r.id ? "selected" : ""}>${escapeHtml(r.name)}</option>`;
+                if (!synced.length) return presets.map(opt).join("");
+                return `<optgroup label="Templates & Presets">${presets.map(opt).join("")}</optgroup><optgroup label="Vilefox Synced Box (Aniimo Companion)">${synced.map(opt).join("")}</optgroup>`;
+              })()}
             </select>
           </div>
           <div class="field">

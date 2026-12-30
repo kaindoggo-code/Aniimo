@@ -296,9 +296,10 @@
       condition: "Applies to basic attacks only (not active skills/Ultimates).",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "50% chance for basic attacks to deal 2x damage and +30% Amp at full EP.",
-      engineReality: "Does 0% for active skill spam (Frost Tail Strike, Flowing Water Slash) unless weaving basics—e.g. Stellarys, Fenmane, or Thornblade Pact skipping to 3rd basic hit.",
+      engineReality: "Does 0% for active skill spam (Frost Tail Strike, Flowing Water Slash) unless weaving basics—e.g. Stellarys, Fenmane, or Thornblade Pact skipping to 3rd basic hit. Live video confirmed (2026-12-11, gahapustest.mp4): Gachapus Bubble Barrage DOES trigger 2x procs (620 -> 1240 / 1860, 1002 -> 2003 / 3004, 1416 -> 2832) and climbs EP orbs (4 -> 7) during channel; Jaguaraun Overcharged Thunder Rush Claw remains unverified live.",
       hiddenSecrets: [
-        "Comparator models active skill scaling; basic-attack weavers gain an extra ~1.5x expected basic-hit multiplier from the 50% double-damage proc."
+        "Comparator models active skill scaling; basic-attack weavers gain an extra ~1.5x expected basic-hit multiplier from the 50% double-damage proc.",
+        "Verified live on Gachapus Bubble Barrage (note: Rigged Draw is locked out mid-channel, so rig [Jackpot] with ATK Basics first)."
       ]
     },
     {
@@ -306,12 +307,12 @@
       name: "Riftbreaker Goggles",
       role: "Crit-Break Specialist (Season 1 Pt 2)",
       bucket: "Break",
-      maxCapPct: 30,
-      maxCapLabel: "+30% BREAK DMG / +20% Crit Rate / Break Amp",
-      baseStat: "BREAK (+10% BREAK; +20% Crit Rate on [BREAK] at +15)",
-      coreEffect: "Landing a Crit restores 30% of BREAK dealt to your own BREAK bar (or deals +30% extra BREAK DMG if already full).",
-      tier1Plus10: "Enhanced Break & Crit synergy (Alpha Jabster / S1 Pt 2 pool).",
-      tier2Plus15: "When equipped by a [BREAK] Aniimo, increases Crit Rate by +20% and boosts Final Damage taken by targets put into Break State.",
+      maxCapPct: 25,
+      maxCapLabel: "+25% BREAK Restore/DMG / +20% Crit Rate / Break Amp",
+      baseStat: "BREAK (+20.0% BREAK at +15 Legendary)",
+      coreEffect: "Landing a Crit restores 25% of BREAK damage dealt to your own BREAK bar (or deals +25% additional BREAK DMG if already full; verified live +15 tooltip).",
+      tier1Plus10: "When equipped by a [BREAK] Aniimo, increases Crit Rate by +20% (verified live +15 tooltip).",
+      tier2Plus15: "When putting a target into [Break State], increases Final Damage taken.",
       condition: "Best on high-crit [BREAK] role Aniimo; stacks with 250% Break Stun vulnerability.",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Restores Break on crits and boosts Break vulnerability.",
@@ -350,7 +351,7 @@
       baseStat: "Damage Amp (+20% Legendary at +15)",
       coreEffect: "Using the same skill consecutively increases damage dealt by +5% per stack (max 5 stacks = +25%).",
       tier1Plus10: "Grants an additional +15% Damage Amp after casting the same skill 3 times consecutively.",
-      tier2Plus15: "Max-stack bonus grants extra Crit Rate for sustained single-skill spam.",
+      tier2Plus15: "Grants an additional +30% Crit Rate at max stacks (5 consecutive casts; verified live +15 tooltip).",
       condition: "Resets if you weave a different skill; rewards 1s-CD spam (e.g. Frost Tail Strike).",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Increases damage when casting the same skill repeatedly.",
@@ -366,9 +367,9 @@
       bucket: "Break",
       maxCapPct: 30,
       maxCapLabel: "+30% Next BREAK DMG / 50% +10 EP",
-      baseStat: "BREAK (+10% BREAK Legendary)",
+      baseStat: "BREAK (+20.0% BREAK at +15 Legendary)",
       coreEffect: "Taking damage grants a Counter Mark increasing the next BREAK damage dealt by +30%.",
-      tier1Plus10: "Grants Combat Power / counter-scaling enhancements.",
+      tier1Plus10: "BREAK +2 (verified live +15 tooltip).",
       tier2Plus15: "50% chance to instantly gain +10 EP when consuming a Counter Mark to deal damage.",
       condition: "Requires taking a hit to generate Counter Mark; pairs with Minespine +15 Pact (shockwave on hit).",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
@@ -442,10 +443,10 @@
       bucket: "Defensive",
       maxCapPct: 6,
       maxCapLabel: "4%-6% Max HP Shield -> Team Heal",
-      baseStat: "HP (+10% Max HP Legendary)",
-      coreEffect: "Grants a 4%-6% Max HP shield after taking damage a set number of times.",
-      tier1Plus10: "Improves shield strength and trigger cadence.",
-      tier2Plus15: "Converts remaining unbroken shield into team-wide healing when the shield duration expires.",
+      baseStat: "HP (+20.0% Max HP at +15 Legendary)",
+      coreEffect: "Grants a shield equal to 4% of max HP for 5s after taking damage 10 times (verified live +15 tooltip).",
+      tier1Plus10: "Increases the shield to 6% of max HP.",
+      tier2Plus15: "Converts 100% of the remaining shield into healing for the whole team if the shield remains unbroken when its duration ends.",
       condition: "Requires taking damage without breaking the shield completely.",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Grants a shield after taking hits and heals teammates if unbroken.",
@@ -461,10 +462,10 @@
       bucket: "Defensive",
       maxCapPct: 2,
       maxCapLabel: "2% Max HP Passive Lightning Aura (3m)",
-      baseStat: "HP (+10% Max HP Legendary)",
-      coreEffect: "Continuously deals passive Lightning damage equal to 2% of Max HP to enemies within 3 meters.",
-      tier1Plus10: "Adds Damage Reduction utility.",
-      tier2Plus15: "Adds Damage Reduction and target taunt after casting skills.",
+      baseStat: "HP (+20.0% Max HP at +15 Legendary)",
+      coreEffect: "Continuously deals passive Lightning damage equal to 2% of max HP to enemies within 3m (verified live +15 tooltip).",
+      tier1Plus10: "HP +2 (verified live +15 tooltip).",
+      tier2Plus15: "After casting a skill, gains 10% DMG reduction for 5s and taunts all targets within 10m.",
       condition: "Scales off Max HP and requires staying within 3m melee range.",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Deals 2% Max HP Lightning AoE around you and taunts at +15.",
@@ -509,6 +510,102 @@
       engineReality: "Negligible solo healing, but pairs directly with Leafy (Turf creator) and provides constant HP recovery ticks.",
       hiddenSecrets: [
         "Leafy's Cyclone of Leaves & Vitality Blooms generate Turf on demand for 12s-20s."
+      ]
+    },
+    {
+      id: "ring-of-tidal-surge",
+      name: "Ring of Tidal Surge",
+      role: "Support/REGEN +10% ATK & Active +2 ATK/BRK Pot (S2 Alpha Stashix)",
+      bucket: "Energy / Utility",
+      maxCapPct: 10,
+      maxCapLabel: "+10% Carrier ATK + Active +2 ATK/BREAK Pot (+15)",
+      baseStat: "REGEN (+3% Rare / +5% Epic / +10% Legendary)",
+      coreEffect: "A deployed Support or REGEN Aniimo carrying this item gains +10% ATK.",
+      tier1Plus10: "The carrying Support or REGEN Aniimo gains +2 points in ALL SIX Potential stats (HP, ATK, P.DEF, M.DEF, REGEN, BREAK).",
+      tier2Plus15: "Increases the ACTIVE on-field Aniimo's ATK Potential and BREAK Potential by +2 points (non-stacking across multiple copies).",
+      condition: "Drops from Alpha Stashix (Sunset Shoals Coast, paired with Vanguard's Whistle) & Whisperwake chests; carrier must be Support or REGEN role.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "Boosts Support/REGEN carrier ATK by 10% and feeds +2 ATK & BREAK Potential to your active Aniimo at +15.",
+      engineReality: "Season 2 off-field damage & breakpoint amplifier: boosts ATK-scaled supports (Conchkid, Jargoyle, Streap, Eklue, Tromber) while feeding +2 ATK/BREAK Potential to your active carry (unconfirmed in game).",
+      hiddenSecrets: [
+        "Farms simultaneously with Vanguard's Whistle at Alpha Stashix in Sunset Shoals (30 Primegy/stamina claim).",
+        "+15's +2 active ATK/BREAK Potential can push a 14-Potential carry past the >15 Potential Doubling threshold without occupying the carry's own Held Item slot (unconfirmed in game)."
+      ]
+    },
+    {
+      id: "oceans-call",
+      name: "Ocean's Call",
+      role: "Water Guaranteed-Crit Chain & +20% Final DMG (S2 Tempestra)",
+      bucket: "Multiplicative",
+      maxCapPct: 20,
+      maxCapLabel: "Next Skill Auto-Crit + +20% Guaranteed-Crit Final DMG",
+      baseStat: "Crit Damage (+20% Legendary)",
+      coreEffect: "When casting a Water skill that is guaranteed to crit, the caster's next skill is also guaranteed to crit (cannot chain-trigger repeatedly).",
+      tier1Plus10: "Triggering the Core Effect immediately restores +10 EP.",
+      tier2Plus15: "Increases Final Damage dealt by guaranteed-crit skills by +20% and reduces Core Skill cooldown by 3s.",
+      condition: "Purchased for 30 Echoes of the Sea in Conch Companionship Event Shop (also in Alpha Jartillary / S2 drop pool); requires guaranteed-crit Water trigger.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "Chains a second guaranteed crit off guaranteed-crit Water skills and boosts guaranteed-crit Final Damage by +20% at +15.",
+      engineReality: "Built specifically to bypass Tempestra's fixed 20% Crit Rate trait (Tidal Rhythm): Slow the Tempo (4 Notes) and Hold the Note (200 Ult) force guaranteed crits, chaining auto-crit onto A Solo to Remember / Cue the Waves with +20% Final DMG (unconfirmed in game).",
+      hiddenSecrets: [
+        "Best purchased directly for 30 Echoes of the Sea in the Conch Companionship shop rather than relying on chest/Alpha RNG."
+      ]
+    },
+    {
+      id: "waveguard-shield",
+      name: "Waveguard Shield",
+      role: "Shielded-Ice Boost & -30% Slow Spike (S2 Alpha Jartillary)",
+      bucket: "Elemental Buff",
+      maxCapPct: 8,
+      maxCapLabel: "+8% Base Ice Boost + 3 Triggered Ice Stacks (+15)",
+      baseStat: "Ice Elemental Boost (+2% Rare / +4% Epic / +8% Legendary)",
+      coreEffect: "While shielded, dealing or taking damage has a 15% chance (1s ICD per target) to fire a 20-Might Ice Spike and reduce target Move Speed & Basic Attack Speed by 30% for 10s.",
+      tier1Plus10: "Increases Ice Spike trigger chance from 15% to 30%.",
+      tier2Plus15: "Grants up to 3 stacks of extra Ice Elemental Boost when triggered.",
+      condition: "Drops from Alpha Jartillary (Tidehaze Isle) & Whisperwake chests; requires an active shield on the wearer.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "Boosts Ice damage and fires slowing Ice Spikes while shielded.",
+      engineReality: "Synergizes directly with Season 2 shielded-Ice kits: Frostwingel (Glacial Ward 10% ATK shield), Malevsera (7% post-Umbral shield), Wavwal (15% team shield), and Conchkid (Victory Cry shield) (unconfirmed in game).",
+      hiddenSecrets: [
+        "Drops from Alpha Jartillary on Tidehaze Isle; keeps full uptime whenever Wavwal or Frostwingel shields stay active."
+      ]
+    },
+    {
+      id: "ambushers-cloak",
+      name: "Ambusher's Cloak",
+      role: "Back-Attack / Stealth Crit DPS",
+      bucket: "Additive",
+      maxCapPct: 45,
+      maxCapLabel: "+25% Back-Attack Amp (+20% Base) / +15% Crit / +30% Crit DMG",
+      baseStat: "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+      coreEffect: "Damage Amp +25% for attacks in stealth or from behind.",
+      tier1Plus10: "Back attacks gain +15% Crit Rate.",
+      tier2Plus15: "Increases Crit Damage by +30% for 5s after landing a successful back attack. Refreshes duration on repeated triggers.",
+      condition: "Attacking from stealth or behind the target.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "+25% Damage Amp from stealth/behind, +15% Crit Rate (+10), and +30% Crit DMG for 5s (+15).",
+      engineReality: "Synced from Aniimo Companion (aniimotools.dev). Combines Additive Damage Amp with Crit Rate and Crit DMG (subject to global 300% Crit DMG cap; exact bucket split unconfirmed in game).",
+      hiddenSecrets: [
+        "Global Crit Damage is hard-capped at 300% (3.0x); keep total Crit DMG buffs below the cap on back-attack setups."
+      ]
+    },
+    {
+      id: "pearl-of-the-sea",
+      name: "Pearl of the Sea",
+      role: "Water Terrain DPS / REGEN Support",
+      bucket: "Elemental Buff",
+      maxCapPct: 15,
+      maxCapLabel: "+15% Water DMG / -20% Water RES / +15% REGEN",
+      baseStat: "REGEN (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+      coreEffect: "Increases Movement Speed by +25% and REGEN by +15% while in water terrain. Lasts 2s after leaving.",
+      tier1Plus10: "While in a water field, increases Water damage dealt by +15%.",
+      tier2Plus15: "Reduces Water resistance by 20% for 3s when attacking targets in water terrain.",
+      condition: "Standing or attacking targets inside water terrain / puddles.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "+25% Move Speed and +15% REGEN in water, +15% Water DMG (+10), and -20% Water RES shred (+15).",
+      engineReality: "Synced from Aniimo Companion (aniimotools.dev). Water RES shred folds into the elemental multiplier bucket alongside Sherro/Tempestra puddle synergy (unconfirmed in game).",
+      hiddenSecrets: [
+        "Pair with puddle-creators (Panpanta, Erlath, Sherro) to keep the Water terrain uptime active away from shorelines."
       ]
     }
   ];

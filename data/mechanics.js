@@ -10,9 +10,9 @@
     },
     {
       source: "RV Park Timer & Orders",
-      hardCap: "3 hr duration / 5 free refreshes/day",
+      hardCap: "3 hr duration / 5 free refreshes/day (RV Cap 25 in S2)",
       bucket: "Utility",
-      condition: "Requires 10s sit to claim; sitting on another chair overwrites (no cross-player stacking). 0.7% orange-order gem rate at RV 7."
+      condition: "Requires 10s sit to claim; sitting on another chair overwrites (no cross-player stacking). 0.7% orange-order gem rate at RV 7; Season 2 expands RV levels to 23-25 ahead of Starfrost Ode."
     },
     {
       source: "Held Item Enhancement",
@@ -225,11 +225,11 @@
       affectedUnits: "Tromber, Luminelle, Eklue, Melloblum, Panpiota"
     },
     {
-      term: "Break Effective ATK",
+      term: "Break Effective ATK & Live ATK -> BREAK Proof",
       category: "Hidden Comparison",
-      tooltipTrap: "Players assume ATK and BREAK blend together on Break-role Aniimo.",
-      realMechanic: "Break Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK. BREAK adds to ATK rather than replacing it (unconfirmed in game).*",
-      affectedUnits: "All Break-role Aniimo (Hexxin, Magmarex, Minespine, Helgon, Blazen, Pomawk, Shrubclaw)"
+      tooltipTrap: "Training UI only puts thumbs-up icons on BREAK and REGEN for Breakers, leading players to dump ATK.",
+      realMechanic: "Live Raid Proof (2026-12-20): Triple-Crown Lv.70 Blazen (617 ATK [20] / 962 BREAK [20] / 395 REGEN [20], CP 3856) hit 1,384,400 BREAK Value (#1 Best Strike) + 12,718 Avg DPS alongside 2P Prismana Malevsera (14,090 DPS / 963,371 BREAK Value), confirming ATK directly drives Break output & Breaker DPS. Modeled Break Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK (exact formula coefficients unconfirmed in game).*",
+      affectedUnits: "All Break-role Aniimo (Blazen, Malevsera, Inferlupa, Ekrim, Hexxin, Magmarex, Minespine, Helgon, Pomawk, Shrubclaw)"
     },
     {
       term: "Unlisted STAB (+10%)",
@@ -256,7 +256,7 @@
       term: "Basic-Attack Tag Inheritance & Clone Cancel",
       category: "Hidden Kit Quirk",
       tooltipTrap: "Active skills look unaffected by Basic Attack items, and fast casting looks like free DPS.",
-      realMechanic: "Bubble Barrage (Gachapus) and Overcharged Thunder Rush Claw (Jaguaraun) count as Basic Attack Damage (inheriting Fission Needles / Secret Fragrance Mark). Conversely, casting abilities too quickly on Stellarys deletes active clones.",
+      realMechanic: "Bubble Barrage (Gachapus — verified live in gahapustest.mp4: Fission Needles 2x spikes 620->1240/1860, 1002->2003/3004, 1416->2832 & EP orb recovery 4->7 during channel; Rigged Draw locked out mid-channel) and Overcharged Thunder Rush Claw (Jaguaraun — unverified live) count as Basic Attack Damage. Conversely, casting actives too fast on Stellarys deletes active clones.",
       affectedUnits: "Gachapus, Popapus, Jaguaraun, Stellarys"
     },
     {
@@ -337,11 +337,32 @@
       affectedUnits: "All Slots 2-4 Egg Heist & Holo-Battle Interlink Partners"
     },
     {
-      term: "BINI #9 0-Durability Rule, Lv.60 Normalization & 3 Dig Stances",
+      term: "BINI #9 0-Durability, S2 Core Attributes & Crystal Mine Cavern",
       category: "Egg Heist Gear & AI",
-      tooltipTrap: "Players burn Amplifier durability spamming skills or stack pure BREAK / flat ATK Held Items in Sanctum runs.",
-      realMechanic: "BINI #9 Purple Epic (Lv.3 Amp / -70% DR, 100 Dur) & Gold Legendary (Lv.4 Amp / -90% DR, 120 Dur) only lose Amplifier durability on active skills—Basic Attacks, Clones & Ultimates drain 0 durability. Lv.60 normalization turns off flat Held Item stats while auto-scaling unique passives to Legendary. Sanctum mobs have inflated Break resistance, and untwined egg-digging runs Command Mode (Attack/Kill, Catch, Defensive/Passive Follow).",
-      affectedUnits: "All Operation: Egg Heist loadouts & BINI #9 modules"
+      tooltipTrap: "Players burn Amplifier durability spamming skills, attack immune Umbral Malevsera guards, or manually hatch trash Ruins Eggs.",
+      realMechanic: "Basic Attacks, Clones & Ultimates drain 0 Amplifier durability; Lv.60 normalization disables flat Held Item stats while scaling passives to Legendary. S2 Epic/Legendary gear rolls random Core Attributes (DPS / BREAK / Heal) with Skill/DPS/Survival chips, Ruins Eggs instant-sell for Prismana Shell Shards, Crystal Mine Cavern starts flooded (recedes via timer or Tidal Pearls at Altars), Umbral Malevsera guard is damage-immune (halts only while kept on-screen in line-of-sight), and Umbral Turbo (<50% HP) spawns slowing Nimbi.",
+      affectedUnits: "All Operation: Egg Heist S2 loadouts, Crystal Mine Cavern & BINI #9 modules"
+    },
+    {
+      term: "[Season 2] Tempestra Fixed 20% Crit Rate Trap & Break-Timer Pause",
+      category: "Season 2 Hidden Trait",
+      tooltipTrap: "Players stack Auspicious Bell or Breathbinder Sash Crit Rate on Tempestra because she's a Water Keepsake DPS.",
+      realMechanic: "Tidal Rhythm fixes Tempestra's Crit Rate at 20% (+40% bonus Crit DMG), potentially wasting Crit Rate gear/buffs—only Slow the Tempo (4 Notes) and Hold the Note (200 Ult, 2s Time Stop + Break-state timer pause) bypass it with guaranteed crits while On the Record deals 35% True DMG.",
+      affectedUnits: "Tempestra (S2 Keepsake)"
+    },
+    {
+      term: "[Season 2] Explicit ATK/REGEN Support Caps & Self-Harm Shield Loop",
+      category: "Season 2 Scaling & Synergy",
+      tooltipTrap: "Season 2 supports list percentages like 20%-35% or 24%-36% without showing the stat math at a glance.",
+      realMechanic: "Conchkid (+1.88%/100 ATK up to 35% Amp), Jargoyle (+0.45%/100 ATK per shard up to +54.6% Earth), Streap (+0.12%/100 ATK per Fire stack), and Tempelody/Wavwal (+2.00%/2.40% per 100 REGEN) explicitly scale buff caps off ATK or REGEN. Malevsera's Unmasked 10% self-HP drain feeds Conchkid's Victory Cry (10 ally HP losses) & Vicious Streak (+50% BREAK).",
+      affectedUnits: "Conchkid, Jargoyle, Tempelody, Wavwal, Streap, Malevsera"
+    },
+    {
+      term: "[Dec 2026 Patches] v1.2.4168523, v1.2.4192295 & Egg Heist AMA",
+      category: "Mid-December Patch Notes",
+      tooltipTrap: "Pre-Dec 17 guides assume Tempestra's Cue the Waves 2nd shot still homes and Frostwingel/Malevsera use launch hitboxes.",
+      realMechanic: "v1.2.4168523 (Dec 12): Fixed Malevsera damage-immunity logic, enforced Omega Stromp attempt limits, buffed Ocean Resonance collectible values. v1.2.4192295 (Dec 17): Changed Tempestra Cue the Waves 2nd projectile from homing to free-flight, shrank Frostwingel (2.0m/1.0m -> 1.8m/0.4m) & Malevsera collision hitboxes, tweaked Pathfinder Plushie Pummel blueprint, fixed unintended Legendary Held Item pool drops. Dec 18: Tempestra Rift live (99 Echoes of the Sea), Starfrost Wishes (Shining Conchkid Egg), & Polaris AMA (upcoming shared boss drops, weekly loot recovery, crystal-wall removal; no solo self-revive).",
+      affectedUnits: "Tempestra, Frostwingel, Malevsera, Omega Stromp, Pathfinder (Plushie Pummel), Egg Heist S2"
     }
   ];
 
@@ -373,6 +394,15 @@
         "Umbral guarantees Perfect rating on its 2 recommended Potential stats, cannot form-change, and loses coat if evolved.",
         "Prismatic Chest hit rate in Chaos Egg Heist: 17.5% across 1,063 tracked openings.",
         "Season 2 rollover: Eggs, Collectibles, Relics, and Eggshell Coins carry over; retained Mysterious/Umbral/Ruins eggs gain S2 pool access."
+      ]
+    },
+    {
+      title: "4. Base Stat Growth Reference (aniimotools.dev / Aniimo Companion)",
+      formula: "Stat = (floor((base + add) * (1 + 0.008 * Pot) / div * (6 * Lv + 35 + 1.8 * levelBonus) * mult) + flat) * (1 + 0.04 * floor(Pot / 4) + pct)",
+      details: [
+        "levelBonus(Lv) = a * (3 * a + 20) / 50 where a = min(max(Lv - 60, 0), 10) for HP, ATK, P.DEF, M.DEF (0 for BREAK and REGEN).",
+        "Params (add, div, mult): HP (20, 120, 20), ATK (0, 120, 1), BREAK (0, 100, 1), P.DEF (0, 80, 0.5), M.DEF (0, 80, 0.5), REGEN (0, 90, 0.5).",
+        "Synced Vilefox Box pets in data/vilefox-box.js use FunPlus API acquired_property (live in-game stats including stage, personality, and research bonuses) instead of unbuffed base stats."
       ]
     }
   ];
@@ -461,6 +491,27 @@
       title: "Chaos EP-Drain Stack & Soft Pudding -50% Phys Reduction",
       setup: "Royalby (Puff Lightshot + Crown) + Dewple (Rapids Dewdrop) + Mesmerowl (Wind Blade Strikes) / Sugartini (Soft Pudding)",
       question: "Check how hard -60 EP drain + -36% EP recovery + -10 EP switch tax locks Chaos targets, and whether Soft Pudding halves Alpha Physical Ult damage."
+    },
+    {
+      id: "test-tempestra-crit-lock",
+      category: "Season 2 Trait",
+      title: "[S2] Tempestra Fixed 20% Crit Rate vs Breathbinder / Eklue",
+      setup: "Tempestra (Tidal Rhythm) wearing Breathbinder Sash / Auspicious Bell + Eklue Detect Weakness",
+      question: "Verify whether Tidal Rhythm hard-locks Tempestra at 20% Crit Rate (ignoring +99% Sash / +10% Bell) and whether Break-timer pause extends the 2.5x vulnerability window for teammates."
+    },
+    {
+      id: "test-malevsera-conchkid-hp-loss",
+      category: "Season 2 Loop",
+      title: "[S2] Malevsera Unmasked Self-Drain -> Conchkid Victory Cry",
+      setup: "Malevsera (Unmasked 10% HP/cast) + Conchkid (Victory Cry + Winter's Howl) + Wavwal (Cold Current)",
+      question: "Confirm whether Malevsera's self-inflicted 10% HP/shield loss per cast counts toward Conchkid's 10-HP-loss Victory Cry shield trigger."
+    },
+    {
+      id: "test-tempelody-gachapus-tidal-echo",
+      category: "Season 2 EP Loop",
+      title: "[S2] Gachapus Bubble Barrage Crits -> Tempelody Tidal Echo",
+      setup: "Gachapus (Fission Needles) + Tempelody (Tidal Echo + Breaking Wave Coraldune puddles)",
+      question: "Confirm if rapid Water crits from Bubble Barrage cap Tempelody's 6 Wavenotes almost instantly for +43.2 EP refunds per cast."
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,4561 @@
+{
+ "_about": "Aniimo Research Hub structured data. Fan research; values tagged 'unconfirmed in game' are estimates.",
+ "_built": "2026-12-30",
+ "_source": "https://kaindoggo-code.github.io/Aniimo/",
+ "heldItems": [
+  {
+   "id": "explosive-gloves",
+   "name": "Explosive Gloves",
+   "role": "Burst / High-EP DPS",
+   "bucket": "Additive",
+   "maxCapPct": 95,
+   "maxCapLabel": "~95% Total Damage Amp",
+   "baseStat": "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% Legendary at +15)",
+   "coreEffect": "Increases Damage Amp by +5% per 10 EP currently held.",
+   "tier1Plus10": "Increases EP scaling from +5% to +7.5% Damage Amp per 10 EP held (at 100 EP: +75% + 20% base = +95% total).",
+   "tier2Plus15": "Grants a 10% chance to consume 0 EP when casting a skill.",
+   "condition": "Rewards holding a high EP bar rather than immediately dumping energy.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Scales Damage Amp with EP held (+5%/10 EP, +7.5% at +10).",
+   "engineReality": "Additive Damage Amp bucket (dilutes with base +20% and Team Amp), NOT multiplicative Final Damage. Only hits ~95% if you sit near 100 EP.",
+   "hiddenSecrets": [
+    "All Damage Amp from Explosive Gloves sits in the single Additive Damage Amp bucket alongside teammate buffs and base item stats.",
+    "Tier 1 (+10) jumps scaling by 50% (from 5% to 7.5% per 10 EP), making +10 the biggest power spike for high-EP rotations.",
+    "Tier 2 (+15) 10% free-cast proc helps keep EP high so you stay near the +95% ceiling."
+   ]
+  },
+  {
+   "id": "supreme-elixir",
+   "name": "Supreme Elixir",
+   "role": "Glass-Cannon DPS (No Support)",
+   "bucket": "Multiplicative",
+   "maxCapPct": 80,
+   "maxCapLabel": "+50% Core / +80% Max Final DMG",
+   "baseStat": "Damage Amp (DPS / Non-Support)",
+   "coreEffect": "Increases Final Damage by +50%, but caps Max HP at 1. Excludes Support Aniimo.",
+   "tier1Plus10": "For every 500 HP lost, increases Final Damage by +1% (up to +15% at 7,500 HP lost).",
+   "tier2Plus15": "For every 25 P.DEF or M.DEF, increases Final Damage by +1% (up to +15% at 375 DEF).",
+   "condition": "Caps Max HP at 1; excludes Support Aniimo.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "+50% Final Damage, Max HP becomes 1; bonus scaling at +10/+15.",
+   "engineReality": "True Multiplicative Final Damage (1.5x-1.8x outside Additive Amp), but 0% effect on Support Aniimo. Extra +30% requires 7,500 HP lost (+15%) + 375 DEF (+15%).",
+   "hiddenSecrets": [
+    "Multiplicative Final Damage bucket - multiplies after your entire Additive Damage Amp bucket.",
+    "The extra +30% ceiling (+50% -> +80% total) comes from HP-lost conversion (+15% at 7,500 HP lost) and DEF conversion (+15% at 375 P.DEF/M.DEF).",
+    "Because Max HP is forced to 1, pairing it with shields, dodges, or fast burst windows is mandatory."
+   ]
+  },
+  {
+   "id": "finisher-bell",
+   "name": "Finisher Bell",
+   "role": "Execute DPS",
+   "bucket": "Multiplicative",
+   "maxCapPct": 50,
+   "maxCapLabel": "+30% Base / +50% Max Final DMG",
+   "baseStat": "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+   "coreEffect": "Increases Final Damage by +30% against targets below 30% HP.",
+   "tier1Plus10": "Increases Damage Boost by an additional +5% for every 5% HP the target loses (up to +20% extra, reaching +50% total near 0% HP).",
+   "tier2Plus15": "Instantly defeats non-Omega targets below 10% HP. Against Omega bosses below 10% HP, guarantees a Critical Hit instead.",
+   "condition": "Target below 30% HP (Tier 2 execute / auto-crit below 10% HP).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Deals extra damage to low-HP enemies (<30% HP) and executes <10%.",
+   "engineReality": "Multiplicative Final Damage (+30% to +50%), 0% active above 30% HP, and execute does NOT kill Omega bosses (converts to guaranteed Crit instead).",
+   "hiddenSecrets": [
+    "Core +30% is in the Multiplicative Final Damage bucket, making it dramatically stronger than +30% Additive Amp when stacked with team buffs.",
+    "Against Omega bosses where the instant execute doesn't kill, the +15 guaranteed Critical Hit turns finish phases into reliable burst."
+   ]
+  },
+  {
+   "id": "ferocious-fang",
+   "name": "Ferocious Fang",
+   "role": "ATK Scaling DPS",
+   "bucket": "Additive",
+   "maxCapPct": 40,
+   "maxCapLabel": "+40% Total Damage Amp",
+   "baseStat": "Damage Amp (+20% Legendary at +15)",
+   "coreEffect": "Equipped Aniimo gains +0.7 ATK per level.",
+   "tier1Plus10": "ATK Potential +2.",
+   "tier2Plus15": "+10% Damage Amp, doubling to +20% if ATK Potential > 15 (strictly above 15). Total +40% Damage Amp.",
+   "condition": "ATK Potential > 15 clears doubling (14 base + 2 at +10 = 16 clears it).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "+0.7 ATK/lvl, +2 ATK Pot at +10, and +10% (or doubled) Damage Amp at +15.",
+   "engineReality": "Strictly >15 ATK Potential (15 fails, 16 passes). +0.7 ATK/lvl on Supports each ATK point counts 30% until ATK passes the level floor (unconfirmed in game).*",
+   "hiddenSecrets": [
+    "Wasted on Break-role Aniimo when ATK + 0.42 × (BREAK − ATK/2) already exceeds the Fang bonus, and wasted on most Support/Regen/Heal units whose damage scales off 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game).*",
+    "15 ATK base (like Thunderstorm Sherro) hits 17 ATK Potential at +10, unlocking the doubled +20% Tier 2 bonus."
+   ]
+  },
+  {
+   "id": "heartseeker-pendant",
+   "name": "Heartseeker Pendant",
+   "role": "Crit DPS",
+   "bucket": "Crit Scaling",
+   "maxCapPct": 30,
+   "maxCapLabel": "+30% Crit DMG / 100% Proc / Inf Crit Pity",
+   "baseStat": "Damage Amp (+10% Legendary base / +20% at +15)",
+   "coreEffect": "50% chance after landing a critical hit to deal an additional 10 Might damage.",
+   "tier1Plus10": "Bonus 10-Might proc after a critical hit becomes 100% guaranteed.",
+   "tier2Plus15": "Infinite Crit Pity (+10% Crit Rate per non-crit, uncapped until crit) and +5% Crit DMG per consecutive crit (max 6 stacks = +30% Crit DMG).",
+   "condition": "Consecutive crits stack Crit DMG; non-crits stack Crit Rate infinitely until a crit lands.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Ramps Crit DMG on consecutive crits and Crit Rate on non-crits.",
+   "engineReality": "Global Crit DMG is hard-capped at 300% (3.0x); any Crit DMG above 300% is wasted. The +10 proc is a flat 10-Might hit.",
+   "hiddenSecrets": [
+    "Global Crit Damage is hard-capped at 300% (3.0x). Stacking extra Crit DMG beyond 3.0x yields zero gain.",
+    "The +15 infinite pity normalizes bad crit RNG streaks automatically without needing extra Crit Rate rolls."
+   ]
+  },
+  {
+   "id": "vanguards-whistle",
+   "name": "Vanguard's Whistle",
+   "role": "Opener / Alpha Burst DPS",
+   "bucket": "Multiplicative",
+   "maxCapPct": 30,
+   "maxCapLabel": "+25% Core / +30% (>90% HP) Final DMG",
+   "baseStat": "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+   "coreEffect": "Increases Final Damage by +25% against targets above 70% HP.",
+   "tier1Plus10": "Lowers the HP threshold requirement from 70% HP down to 60% HP.",
+   "tier2Plus15": "Against enemies above 90% HP, Final Damage rises to +30% AND that attack is a guaranteed Critical Hit.",
+   "condition": "Target above 70% HP (60% at +10; >90% HP for +30% & guaranteed crit at +15).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Boosts damage against healthy targets (>70% / >60% HP).",
+   "engineReality": "Multiplicative Final Damage bucket (+25%, or +30% + guaranteed Crit >90% HP), but drops to 0% Final DMG once target falls below 60% HP.",
+   "hiddenSecrets": [
+    "Multiplicative Final Damage bucket - ideal for swap-in openers or speed-clearing mobs.",
+    "At +15, the guaranteed crit above 90% HP lets slow-hitting nukes open with a guaranteed 1.5x-3.0x crit burst."
+   ]
+  },
+  {
+   "id": "floral-rainbow-feather",
+   "name": "Floral Rainbow Feather",
+   "role": "Summon / Clone DPS (Irisalis, Stellarys)",
+   "bucket": "Summon / Clone",
+   "maxCapPct": 30,
+   "maxCapLabel": "+30% Clone DMG + 24% Amp/Crit",
+   "baseStat": "Damage Amp (Clone / Summon Synergy)",
+   "coreEffect": "Summoned clones deal +30% additional damage.",
+   "tier1Plus10": "Each time you summon a Clone, immediately gain +5 EP and +5 Ultimate Points.",
+   "tier2Plus15": "Grants +8% Damage Amp and +8% Crit Rate per active clone on the battlefield (stacks up to 3x = +24% Amp / +24% Crit Rate).",
+   "condition": "Requires clone summon kits; pairs directly with Irisalis +15 Pact.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Purchase to get the Irisalis Bonded Held Item, Floral Rainbow Feather. [Core Effect] Summoned clones deal 30% additional damage.",
+   "engineReality": "Natively classified in-shop as the Irisalis Bonded Held Item; non-clone Aniimo get 0% from Core/Tier 1/Tier 2. +24% Amp sits in Additive bucket, while +24% Crit Rate + EP battery loops with Irisalis Pact.",
+   "hiddenSecrets": [
+    "In-game tooltip explicitly classifies Floral Rainbow Feather as the 'Irisalis Bonded Held Item' right upon purchase.",
+    "With Irisalis +15 Pact (each clone attack summons an additional clone), you rapidly hit the 3-clone stack cap for +24% Amp, +24% Crit Rate, and continuous +5 EP/Ult batteries."
+   ]
+  },
+  {
+   "id": "spirited-feather",
+   "name": "Spirited Feather",
+   "role": "REGEN / CDR Support & Skill Loopers",
+   "bucket": "CDR",
+   "maxCapPct": 20,
+   "maxCapLabel": "+20% Cooldown Reduction",
+   "baseStat": "REGEN Scaling",
+   "coreEffect": "Equipped Aniimo gains +0.7 REGEN per level.",
+   "tier1Plus10": "REGEN Potential +2 (plus auxiliary energy restoration on resource thresholds).",
+   "tier2Plus15": "+10% Cooldown Reduction, doubling to +20% CDR if REGEN Potential > 15.",
+   "condition": "REGEN Potential > 15 clears doubling (14 base + 2 at +10 = 16 clears it).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Increases REGEN and gives Cooldown Reduction at +15.",
+   "engineReality": "Benched REGEN does 0% for party EP (only active on-field unit counts), energy regen caps at 5x, and REGEN only scales hit damage on Somniwing/Flamerion.",
+   "hiddenSecrets": [
+    "Only the active on-field Aniimo's REGEN contributes to party energy recovery (benched REGEN does nothing), and energy regen multiplier caps at 5x.",
+    "Umbral Glynsera (15 REGEN) hits 17 REGEN Potential at +10, unlocking the full 20% CDR even though it is an ATK-focused DPS."
+   ]
+  },
+  {
+   "id": "gargantuan-horn",
+   "name": "Gargantuan Horn",
+   "role": "Break Specialist",
+   "bucket": "Break",
+   "maxCapPct": 20,
+   "maxCapLabel": "+20% BREAK",
+   "baseStat": "BREAK Scaling",
+   "coreEffect": "Equipped Aniimo gains +0.7 BREAK per level.",
+   "tier1Plus10": "BREAK Potential +2.",
+   "tier2Plus15": "+10% BREAK, doubling to +20% BREAK if BREAK Potential > 15.",
+   "condition": "BREAK Potential > 15 clears doubling (14 base + 2 at +10 = 16 clears it).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Adds flat BREAK per level and +10% (or +20%) BREAK.",
+   "engineReality": "On Break-role units, BREAK also feeds Effective ATK via ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK, making Horn a hidden damage stat (unconfirmed in game).*",
+   "hiddenSecrets": [
+    "Break-role Aniimo add 0.42 × (BREAK − ATK/2) to Effective ATK (BREAK up to 2.2×ATK), turning Gargantuan Horn into both a toughness shredder and a damage item (unconfirmed in game).*",
+    "Level difference severely punishes Break toughness damage (-10 lvls = 50% toughness; -20+ lvls = 10%)."
+   ]
+  },
+  {
+   "id": "giant-tortoise-shell",
+   "name": "Giant Tortoise Shell",
+   "role": "Tank / Survival",
+   "bucket": "Defensive",
+   "maxCapPct": 15,
+   "maxCapLabel": "+15% DMG Reduction per Type",
+   "baseStat": "HP & Defense Scaling",
+   "coreEffect": "Equipped Aniimo gains +0.7 P.DEF & +0.7 M.DEF per level.",
+   "tier1Plus10": "P.DEF Potential +2 and M.DEF Potential +2.",
+   "tier2Plus15": "+10% All Damage Reduction, plus +5% Physical DR (if P.DEF > 15) and +5% Magic DR (if M.DEF > 15).",
+   "condition": "P.DEF > 15 and M.DEF > 15 each add +5% to reach 15% per damage type.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Raises P.DEF/M.DEF and grants Damage Reduction at +15.",
+   "engineReality": "Does NOT double to 20% like Fang/Feather/Horn: splits into +10% All DR + 5% Phys (P.DEF>15) + 5% Mag (M.DEF>15) = 15% cap per type.",
+   "hiddenSecrets": [
+    "Unlike the other three stat items whose +15 bonus doubles cleanly to 20%, Shell splits its conditional bonus across P.DEF > 15 (+5% Phys DR) and M.DEF > 15 (+5% Mag DR) on top of 10% All DR."
+   ]
+  },
+  {
+   "id": "auspicious-bell",
+   "name": "Auspicious Bell",
+   "role": "Energy Battery / Team Crit Buffer",
+   "bucket": "Energy / Utility",
+   "maxCapPct": 10,
+   "maxCapLabel": "+10% Team Crit Rate / 5-Cast Pity",
+   "baseStat": "REGEN (+3% Rare / +5% Epic / +10% Legendary)",
+   "coreEffect": "When casting a skill, 20% chance to gain +5 EP.",
+   "tier1Plus10": "5-Cast Pity: If this effect fails to trigger after 5 consecutive skill casts, the next skill cast has a 100% trigger chance.",
+   "tier2Plus15": "When the core effect triggers, gain +5 extra EP (10 EP total) and grant 1 stack of Luck to the whole team (+2% Crit Rate per stack, max 5 stacks = +10%, 20s duration).",
+   "condition": "Skill cast trigger; 5-cast pity guarantees proc at +10.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "20% chance on cast to gain +5 EP; +10/+15 upgrades bonus.",
+   "engineReality": "With +10 5-cast pity, worst-case proc floor is 100% on the 6th cast (10 EP + 1 Team Luck stack at +15), turning RNG into a deterministic team crit battery.",
+   "hiddenSecrets": [
+    "Even with base 20% RNG, the +10 pity cap guarantees at least 10 EP and 1 team Luck stack every 6 casts at +15.",
+    "Pair with low-CD skills like Frost Tail Strike (1s CD) to rapidly cap +10% Crit Rate for your entire squad."
+   ]
+  },
+  {
+   "id": "omenbone-flute",
+   "name": "Omenbone Flute",
+   "role": "Elemental Debuff Stacker DPS (Season 1 Pt 2)",
+   "bucket": "Elemental / RV Park",
+   "maxCapPct": 80,
+   "maxCapLabel": "+50% Elem Boost + 30% Debuff Bonus",
+   "baseStat": "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+   "coreEffect": "Inflicting an [Elemental Debuff] grants +10% All-Round Elemental Boost for 10s (max 3 stacks).",
+   "tier1Plus10": "Increases max All-Round Elemental Boost stacks from 3 to 5 (+50% total).",
+   "tier2Plus15": "At 5 stacks, deals an extra +1.5% damage per [Elemental Debuff] stack on the target (up to +30% bonus damage at 20 debuff stacks).",
+   "condition": "Requires consistent Elemental Debuff application; drops from Alpha Jabster / S1 Pt 2.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Builds Elemental Boost stacks on debuff and scales damage at max stacks.",
+   "engineReality": "Hits +50% Elemental Boost at 5 stacks plus up to +30% bonus damage when target holds 20 debuff stacks; strong sleeper pick on Glynsera (+15 Pact leaves extra Ice stacks).",
+   "hiddenSecrets": [
+    "Pairs naturally with Glynsera's +15 Pact (consuming 5 Ice stacks instead of 10 keeps target debuff stacks high).",
+    "Modeled in the Comparator at full 5-stack Elemental Boost + 10 target debuff stacks (+15% bonus) by default."
+   ]
+  },
+  {
+   "id": "breathbinder-sash",
+   "name": "Breathbinder Sash",
+   "role": "Burst / Overcap Crit DPS (Season 1 Pt 2)",
+   "bucket": "Crit Scaling",
+   "maxCapPct": 99,
+   "maxCapLabel": "+99% Crit Rate (Overcap -> Crit DMG)",
+   "baseStat": "Crit Rate (+3% Rare / +5% Epic / +10% base Legendary)",
+   "coreEffect": "Entering battle gains 1 [Momentum] stack every 5s (max 3). Skill/Ult consumes stacks for +15% Crit Rate per stack for 3s.",
+   "tier1Plus10": "Reduces [Momentum] interval from 5s down to 3s.",
+   "tier2Plus15": "Each [Momentum] stack grants +33% Crit Rate (+99% at 3 stacks), and Crit Rate above 100% converts into Crit Damage.",
+   "condition": "Short 3s burst window after consuming Momentum; stacks build off-field too.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Builds Momentum for burst Crit Rate and converts excess Crit Rate at +15.",
+   "engineReality": "Builds Momentum off-field for instant swap-in +99% Crit Rate bursts, but converted Crit DMG is still clamped by the global 300% (3.0x) Crit DMG cap.",
+   "hiddenSecrets": [
+    "Because Momentum builds even off-field, swap in after 9s (+10) to dump a 3-stack Ult/skill burst.",
+    "Watch the 300% Crit DMG hard cap if your Crit Rate overcaps heavily."
+   ]
+  },
+  {
+   "id": "destinys-dice",
+   "name": "Destiny's Dice",
+   "role": "Variance / Pity Burst DPS",
+   "bucket": "Multiplicative",
+   "maxCapPct": 50,
+   "maxCapLabel": "70%–150% Roll (6th Hit = 150% Guaranteed)",
+   "baseStat": "Damage Amp (+20% Legendary at +15)",
+   "coreEffect": "Randomizes damage dealt between 70% and 150% (1.10x average baseline).",
+   "tier1Plus10": "If a roll lands below 100%, the next attack is guaranteed to roll above 100%.",
+   "tier2Plus15": "Every 6th hit is guaranteed to roll the maximum 150% (1.50x) damage.",
+   "condition": "Variance item with built-in anti-bad-luck pity at +10 and 6-hit ceiling guarantee at +15.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Randomizes damage between 70% and 150%.",
+   "engineReality": "Pity (+10) + guaranteed 150% every 6th hit (+15) lifts expected roll multiplier from 1.10x up to ~1.22x average across a 6-hit cycle.",
+   "hiddenSecrets": [
+    "Modeled in the Comparator at ~1.22x average roll multiplier at +15 (vs 1.10x raw average without pity)."
+   ]
+  },
+  {
+   "id": "fission-needles",
+   "name": "Fission Needles",
+   "role": "Basic-Attack / On-Hit DPS",
+   "bucket": "Additive",
+   "maxCapPct": 50,
+   "maxCapLabel": "50% 2x Basic + 30% Full-EP Basic Amp",
+   "baseStat": "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+   "coreEffect": "Basic attacks have a 50% chance to deal double (2x) damage.",
+   "tier1Plus10": "Restores +1 EP whenever the double-damage basic attack triggers.",
+   "tier2Plus15": "While EP is completely full, basic attack Damage Amp increases by +30% for 10s.",
+   "condition": "Applies to basic attacks only (not active skills/Ultimates).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "50% chance for basic attacks to deal 2x damage and +30% Amp at full EP.",
+   "engineReality": "Does 0% for active skill spam (Frost Tail Strike, Flowing Water Slash) unless weaving basics - e.g. Stellarys, Fenmane, or Thornblade Pact skipping to 3rd basic hit. Live video confirmed (2026-12-11, gahapustest.mp4): Gachapus Bubble Barrage DOES trigger 2x procs (620 -> 1240 / 1860, 1002 -> 2003 / 3004, 1416 -> 2832) and climbs EP orbs (4 -> 7) during channel; Jaguaraun Overcharged Thunder Rush Claw remains unverified live.",
+   "hiddenSecrets": [
+    "Comparator models active skill scaling; basic-attack weavers gain an extra ~1.5x expected basic-hit multiplier from the 50% double-damage proc.",
+    "Verified live on Gachapus Bubble Barrage (note: Rigged Draw is locked out mid-channel, so rig [Jackpot] with ATK Basics first)."
+   ]
+  },
+  {
+   "id": "riftbreaker-goggles",
+   "name": "Riftbreaker Goggles",
+   "role": "Crit-Break Specialist (Season 1 Pt 2)",
+   "bucket": "Break",
+   "maxCapPct": 25,
+   "maxCapLabel": "+25% BREAK Restore/DMG / +20% Crit Rate / Break Amp",
+   "baseStat": "BREAK (+20.0% BREAK at +15 Legendary)",
+   "coreEffect": "Landing a Crit restores 25% of BREAK damage dealt to your own BREAK bar (or deals +25% additional BREAK DMG if already full; verified live +15 tooltip).",
+   "tier1Plus10": "When equipped by a [BREAK] Aniimo, increases Crit Rate by +20% (verified live +15 tooltip).",
+   "tier2Plus15": "When putting a target into [Break State], increases Final Damage taken.",
+   "condition": "Best on high-crit [BREAK] role Aniimo; stacks with 250% Break Stun vulnerability.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Restores Break on crits and boosts Break vulnerability.",
+   "engineReality": "Extra +20% Crit Rate and Break-state Final DMG boost only activate on [BREAK]-role Aniimo.",
+   "hiddenSecrets": [
+    "Pairs with Break-role scaling (ATK + 0.42 × (BREAK − ATK/2), BREAK up to 2.2×ATK) so BREAK % boosts both gauge shred and effective attack (unconfirmed in game)."
+   ]
+  },
+  {
+   "id": "marching-flask",
+   "name": "Marching Flask",
+   "role": "Movement Sustain / REGEN >15 Battery",
+   "bucket": "Energy / Utility",
+   "maxCapPct": 40,
+   "maxCapLabel": "40% Chance for +10 EP on Heal (REGEN >15)",
+   "baseStat": "HP (+3% Rare / +5% Epic / +10% Max HP Legendary)",
+   "coreEffect": "Restores 1.4% Max HP for every 10 meters moved.",
+   "tier1Plus10": "REGEN Potential +2.",
+   "tier2Plus15": "20% chance to restore 10 EP whenever an HP recovery trigger occurs; DOUBLES to 40% if REGEN Potential > 15.",
+   "condition": "5th >15 Potential doubling item; triggers off any HP recovery (HoTs, Turf, movement heal).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Heals as you move and gives a chance for +10 EP on HP recovery.",
+   "engineReality": "Adds +2 REGEN Potential at +10 and doubles the +15 EP proc from 20% -> 40% when REGEN Potential > 15 - synergizes with Seeds of Spring, Turf regen, and HoTs.",
+   "hiddenSecrets": [
+    "5th item featuring the >15 Potential doubling rule (14 base + 2 at +10 = 16 clears it).",
+    "Pairs with any HP recovery tick, not just its own 10m movement heal."
+   ]
+  },
+  {
+   "id": "echoing-grimoire",
+   "name": "Echoing Grimoire",
+   "role": "Single-Skill Spam DPS",
+   "bucket": "Additive",
+   "maxCapPct": 40,
+   "maxCapLabel": "+25% Stack + 15% (3-Cast) = +40% Amp",
+   "baseStat": "Damage Amp (+20% Legendary at +15)",
+   "coreEffect": "Using the same skill consecutively increases damage dealt by +5% per stack (max 5 stacks = +25%).",
+   "tier1Plus10": "Grants an additional +15% Damage Amp after casting the same skill 3 times consecutively.",
+   "tier2Plus15": "Grants an additional +30% Crit Rate at max stacks (5 consecutive casts; verified live +15 tooltip).",
+   "condition": "Resets if you weave a different skill; rewards 1s-CD spam (e.g. Frost Tail Strike).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Increases damage when casting the same skill repeatedly.",
+   "engineReality": "Additive Damage Amp bucket (+25% at 5 stacks + +15% at 3+ casts + base); casting any other skill resets stacks.",
+   "hiddenSecrets": [
+    "Fits 1s-CD spam skills like Frost Tail Strike (with Glynsera +15 Pact), Bubble Barrage, or Torrent Slam."
+   ]
+  },
+  {
+   "id": "avenging-gear",
+   "name": "Avenging Gear",
+   "role": "Counter-Break Bruiser",
+   "bucket": "Break",
+   "maxCapPct": 30,
+   "maxCapLabel": "+30% Next BREAK DMG / 50% +10 EP",
+   "baseStat": "BREAK (+20.0% BREAK at +15 Legendary)",
+   "coreEffect": "Taking damage grants a Counter Mark increasing the next BREAK damage dealt by +30%.",
+   "tier1Plus10": "BREAK +2 (verified live +15 tooltip).",
+   "tier2Plus15": "50% chance to instantly gain +10 EP when consuming a Counter Mark to deal damage.",
+   "condition": "Requires taking a hit to generate Counter Mark; pairs with Minespine +15 Pact (shockwave on hit).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Grants Counter Mark on taking damage for +30% next BREAK damage.",
+   "engineReality": "Calculator applies +30% BREAK stat before the Break-role formula (not +30% BREAK damage multiplier). Does not simulate incoming-hit triggering, mark consumption/reset, or +15 EP gain. Actual game behavior and lifecycle unverified.",
+   "hiddenSecrets": [
+    "Pairs with Minespine +15 Pact (taking damage during Seismic Wave releases extra shockwaves) and Helgon / Rookey Ballistic Guard."
+   ]
+  },
+  {
+   "id": "capacitous-battery",
+   "name": "Capacitous Battery",
+   "role": "Ultimate-Spam DPS / Support",
+   "bucket": "Energy / Utility",
+   "maxCapPct": 30,
+   "maxCapLabel": "+30% Ult DMG / +30% UP Gain / 10% Refund",
+   "baseStat": "Damage Amp (+10% Legendary)",
+   "coreEffect": "Increases Ultimate damage by +30%.",
+   "tier1Plus10": "After casting an Ultimate, immediately refunds 10% Ultimate Points.",
+   "tier2Plus15": "After casting an Ultimate, increases Ultimate Point (UP) gain efficiency by +30% for 10s.",
+   "condition": "Only amplifies Ultimate skills (not basic attacks or regular EP skills).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Increases Ultimate damage by +30% and speeds up Ult cycles.",
+   "engineReality": "Strong on 100-Ult burst nukes (Glynsera Ice Tornado 155 Might, Grizbo Rock Smash 260 Might), 0% value on regular EP skill spam.",
+   "hiddenSecrets": [
+    "Pairs with Irisalis / Floral Rainbow Feather (+5 Ult per clone summon) or 100-Ult team buff Ultimates (Sugartini, Besauce)."
+   ]
+  },
+  {
+   "id": "miraculous-fleece",
+   "name": "Miraculous Fleece",
+   "role": "Pure Healer / Overheal Transfer",
+   "bucket": "Defensive",
+   "maxCapPct": 6,
+   "maxCapLabel": "+6% Healing + Excess Heal Transfer",
+   "baseStat": "Healing / Support (+6% Enhanced Healing Effect)",
+   "coreEffect": "Transfers a percentage of excess overhealing onto the teammate with the lowest HP%.",
+   "tier1Plus10": "Enhances healing transfer efficiency.",
+   "tier2Plus15": "Maximizes overheal redistribution across low-HP allies.",
+   "condition": "Requires active healing output; 0% offensive damage boost.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Boosts healing and shares excess healing with low-HP allies.",
+   "engineReality": "Converts overhealing from full-HP party members (e.g. Gracewing 30% emergency heal or Glacy 36% Spring of Life) into triage sustain.",
+   "hiddenSecrets": [
+    "Can trigger HP-recovery procs on teammates wearing Marching Flask."
+   ]
+  },
+  {
+   "id": "rekindling-feather",
+   "name": "Rekindling Feather",
+   "role": "Egg Heist Insurance / Revive",
+   "bucket": "Defensive",
+   "maxCapPct": 20,
+   "maxCapLabel": "Auto-Revive (20% HP + EP/Ult)",
+   "baseStat": "HP (+10% Max HP Legendary)",
+   "coreEffect": "Automatically revives the equipped Aniimo upon fainting with a portion of Max HP (up to 20%).",
+   "tier1Plus10": "Reduces revive cooldown and restores resources on revive.",
+   "tier2Plus15": "Can restore full EP and Ultimate Points upon auto-reviving.",
+   "condition": "Chaos Egg Heist anti-wipe safety net (protects backpack/gear after first 3 protected runs).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Auto-revives on faint with up to 20% Max HP.",
+   "engineReality": "Zero DPS contribution while alive, but saves Chaos Egg Heist runs and stacks with Irisalis's 3-min passive self-revive.",
+   "hiddenSecrets": [
+    "In Chaos Egg Heist past your 3 protected runs, fainting loses your backpack and equipped gear - making Rekindling Feather pure wipe insurance."
+   ]
+  },
+  {
+   "id": "heritage-amulet",
+   "name": "Heritage Amulet",
+   "role": "Shield Tank / Team Sustain",
+   "bucket": "Defensive",
+   "maxCapPct": 6,
+   "maxCapLabel": "4%-6% Max HP Shield -> Team Heal",
+   "baseStat": "HP (+20.0% Max HP at +15 Legendary)",
+   "coreEffect": "Grants a shield equal to 4% of max HP for 5s after taking damage 10 times (verified live +15 tooltip).",
+   "tier1Plus10": "Increases the shield to 6% of max HP.",
+   "tier2Plus15": "Converts 100% of the remaining shield into healing for the whole team if the shield remains unbroken when its duration ends.",
+   "condition": "Requires taking damage without breaking the shield completely.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Grants a shield after taking hits and heals teammates if unbroken.",
+   "engineReality": "Conflicts hard with Supreme Elixir (1 Max HP = 0.06 HP shield); shines on high-HP tanks like Tubster, Buffby, or Glameep.",
+   "hiddenSecrets": [
+    "Unbroken shield conversion creates extra HP recovery triggers for Marching Flask."
+   ]
+  },
+  {
+   "id": "lightning-needle",
+   "name": "Lightning Needle",
+   "role": "Close-Range Tank / Passive Aura",
+   "bucket": "Defensive",
+   "maxCapPct": 2,
+   "maxCapLabel": "2% Max HP Passive Lightning Aura (3m)",
+   "baseStat": "HP (+20.0% Max HP at +15 Legendary)",
+   "coreEffect": "Continuously deals passive Lightning damage equal to 2% of max HP to enemies within 3m (verified live +15 tooltip).",
+   "tier1Plus10": "HP +2 (verified live +15 tooltip).",
+   "tier2Plus15": "After casting a skill, gains 10% DMG reduction for 5s and taunts all targets within 10m.",
+   "condition": "Scales off Max HP and requires staying within 3m melee range.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Deals 2% Max HP Lightning AoE around you and taunts at +15.",
+   "engineReality": "Passive 3m Lightning ticks can trigger Fenmane's Thunder Field (0.2s ICD) in melee range; useless at 1 Max HP with Supreme Elixir.",
+   "hiddenSecrets": [
+    "Pure melee aura: pairs with Fenmane's Thunder Field & tanks like Rookey / Helmut / Scrubbit."
+   ]
+  },
+  {
+   "id": "natures-breath",
+   "name": "Nature's Breath",
+   "role": "Stationary Turret / Rooted Tank",
+   "bucket": "Defensive",
+   "maxCapPct": 25,
+   "maxCapLabel": "25% DR + Skill Heal (3s Root)",
+   "baseStat": "HP (+10% Max HP Legendary)",
+   "coreEffect": "Standing still for 3 seconds roots the Aniimo, granting 25% Damage Reduction and periodic HP recovery on skill casts.",
+   "tier1Plus10": "Enhances rooted sustain and defense.",
+   "tier2Plus15": "Maximizes Damage Reduction and skill-cast healing while rooted.",
+   "condition": "Breaks if you move/dash; requires 3s stationary setup.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Grants 25% Damage Reduction and heals when standing still 3s.",
+   "engineReality": "Direct opposite of Marching Flask (movement heal) and dash kits (Scorchhowl, Helgon) - made for stationary turrets like Bailite Cannon Mode or Tuckin.",
+   "hiddenSecrets": [
+    "Fits Bailite (Cannon Mode grips the ground) and Tuckin (Draw Nourishment roots itself in soil)."
+   ]
+  },
+  {
+   "id": "seeds-of-spring",
+   "name": "Seeds of Spring",
+   "role": "Turf Sustain / Grass Support",
+   "bucket": "Energy / Utility",
+   "maxCapPct": 0.5,
+   "maxCapLabel": "0.5% HP/s on Turf",
+   "baseStat": "HP / Regeneration",
+   "coreEffect": "Restores 0.5% Max HP every second while standing on Turf.",
+   "tier1Plus10": "Improves Turf regeneration utility.",
+   "tier2Plus15": "Sustains continuous Turf HoT ticks for Grass/Turf teams.",
+   "condition": "Requires Turf on the ground (Leafy's Cyclone of Leaves / Vitality Blooms).",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Restores 0.5% HP per second while standing on Turf.",
+   "engineReality": "Negligible solo healing, but pairs directly with Leafy (Turf creator) and provides constant HP recovery ticks.",
+   "hiddenSecrets": [
+    "Leafy's Cyclone of Leaves & Vitality Blooms generate Turf on demand for 12s-20s."
+   ]
+  },
+  {
+   "id": "ring-of-tidal-surge",
+   "name": "Ring of Tidal Surge",
+   "role": "Support/REGEN +10% ATK & Active +2 ATK/BRK Pot (S2 Alpha Stashix)",
+   "bucket": "Energy / Utility",
+   "maxCapPct": 10,
+   "maxCapLabel": "+10% Carrier ATK + Active +2 ATK/BREAK Pot (+15)",
+   "baseStat": "REGEN (+3% Rare / +5% Epic / +10% Legendary)",
+   "coreEffect": "A deployed Support or REGEN Aniimo carrying this item gains +10% ATK.",
+   "tier1Plus10": "The carrying Support or REGEN Aniimo gains +2 points in ALL SIX Potential stats (HP, ATK, P.DEF, M.DEF, REGEN, BREAK).",
+   "tier2Plus15": "Increases the ACTIVE on-field Aniimo's ATK Potential and BREAK Potential by +2 points (non-stacking across multiple copies).",
+   "condition": "Drops from Alpha Stashix (Sunset Shoals Coast, paired with Vanguard's Whistle) & Whisperwake chests; carrier must be Support or REGEN role.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Boosts Support/REGEN carrier ATK by 10% and feeds +2 ATK & BREAK Potential to your active Aniimo at +15.",
+   "engineReality": "Season 2 off-field damage & breakpoint amplifier: boosts ATK-scaled supports (Conchkid, Jargoyle, Streap, Eklue, Tromber) while feeding +2 ATK/BREAK Potential to your active carry (unconfirmed in game).",
+   "hiddenSecrets": [
+    "Farms simultaneously with Vanguard's Whistle at Alpha Stashix in Sunset Shoals (30 Primegy/stamina claim).",
+    "+15's +2 active ATK/BREAK Potential can push a 14-Potential carry past the >15 Potential Doubling threshold without occupying the carry's own Held Item slot (unconfirmed in game)."
+   ]
+  },
+  {
+   "id": "oceans-call",
+   "name": "Ocean's Call",
+   "role": "Water Guaranteed-Crit Chain & +20% Final DMG (S2 Tempestra)",
+   "bucket": "Multiplicative",
+   "maxCapPct": 20,
+   "maxCapLabel": "Next Skill Auto-Crit + +20% Guaranteed-Crit Final DMG",
+   "baseStat": "Crit Damage (+20% Legendary)",
+   "coreEffect": "When casting a Water skill that is guaranteed to crit, the caster's next skill is also guaranteed to crit (cannot chain-trigger repeatedly).",
+   "tier1Plus10": "Triggering the Core Effect immediately restores +10 EP.",
+   "tier2Plus15": "Increases Final Damage dealt by guaranteed-crit skills by +20% and reduces Core Skill cooldown by 3s.",
+   "condition": "Purchased for 30 Echoes of the Sea in Conch Companionship Event Shop (also in Alpha Jartillary / S2 drop pool); requires guaranteed-crit Water trigger.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Chains a second guaranteed crit off guaranteed-crit Water skills and boosts guaranteed-crit Final Damage by +20% at +15.",
+   "engineReality": "Built specifically to bypass Tempestra's fixed 20% Crit Rate trait (Tidal Rhythm): Slow the Tempo (4 Notes) and Hold the Note (200 Ult) force guaranteed crits, chaining auto-crit onto A Solo to Remember / Cue the Waves with +20% Final DMG (unconfirmed in game).",
+   "hiddenSecrets": [
+    "Best purchased directly for 30 Echoes of the Sea in the Conch Companionship shop rather than relying on chest/Alpha RNG."
+   ]
+  },
+  {
+   "id": "waveguard-shield",
+   "name": "Waveguard Shield",
+   "role": "Shielded-Ice Boost & -30% Slow Spike (S2 Alpha Jartillary)",
+   "bucket": "Elemental Buff",
+   "maxCapPct": 8,
+   "maxCapLabel": "+8% Base Ice Boost + 3 Triggered Ice Stacks (+15)",
+   "baseStat": "Ice Elemental Boost (+2% Rare / +4% Epic / +8% Legendary)",
+   "coreEffect": "While shielded, dealing or taking damage has a 15% chance (1s ICD per target) to fire a 20-Might Ice Spike and reduce target Move Speed & Basic Attack Speed by 30% for 10s.",
+   "tier1Plus10": "Increases Ice Spike trigger chance from 15% to 30%.",
+   "tier2Plus15": "Grants up to 3 stacks of extra Ice Elemental Boost when triggered.",
+   "condition": "Drops from Alpha Jartillary (Tidehaze Isle) & Whisperwake chests; requires an active shield on the wearer.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "Boosts Ice damage and fires slowing Ice Spikes while shielded.",
+   "engineReality": "Synergizes directly with Season 2 shielded-Ice kits: Frostwingel (Glacial Ward 10% ATK shield), Malevsera (7% post-Umbral shield), Wavwal (15% team shield), and Conchkid (Victory Cry shield) (unconfirmed in game).",
+   "hiddenSecrets": [
+    "Drops from Alpha Jartillary on Tidehaze Isle; keeps full uptime whenever Wavwal or Frostwingel shields stay active."
+   ]
+  },
+  {
+   "id": "ambushers-cloak",
+   "name": "Ambusher's Cloak",
+   "role": "Back-Attack / Stealth Crit DPS",
+   "bucket": "Additive",
+   "maxCapPct": 45,
+   "maxCapLabel": "+25% Back-Attack Amp (+20% Base) / +15% Crit / +30% Crit DMG",
+   "baseStat": "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+   "coreEffect": "Damage Amp +25% for attacks in stealth or from behind.",
+   "tier1Plus10": "Back attacks gain +15% Crit Rate.",
+   "tier2Plus15": "Increases Crit Damage by +30% for 5s after landing a successful back attack. Refreshes duration on repeated triggers.",
+   "condition": "Attacking from stealth or behind the target.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "+25% Damage Amp from stealth/behind, +15% Crit Rate (+10), and +30% Crit DMG for 5s (+15).",
+   "engineReality": "Synced from Aniimo Companion (aniimotools.dev). Combines Additive Damage Amp with Crit Rate and Crit DMG (subject to global 300% Crit DMG cap; exact bucket split unconfirmed in game).",
+   "hiddenSecrets": [
+    "Global Crit Damage is hard-capped at 300% (3.0x); keep total Crit DMG buffs below the cap on back-attack setups."
+   ]
+  },
+  {
+   "id": "pearl-of-the-sea",
+   "name": "Pearl of the Sea",
+   "role": "Water Terrain DPS / REGEN Support",
+   "bucket": "Elemental Buff",
+   "maxCapPct": 15,
+   "maxCapLabel": "+15% Water DMG / -20% Water RES / +15% REGEN",
+   "baseStat": "REGEN (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+   "coreEffect": "Increases Movement Speed by +25% and REGEN by +15% while in water terrain. Lasts 2s after leaving.",
+   "tier1Plus10": "While in a water field, increases Water damage dealt by +15%.",
+   "tier2Plus15": "Reduces Water resistance by 20% for 3s when attacking targets in water terrain.",
+   "condition": "Standing or attacking targets inside water terrain / puddles.",
+   "enhancementLevels": "Rare +5 / Epic +10 / Legendary +15",
+   "tooltipClaim": "+25% Move Speed and +15% REGEN in water, +15% Water DMG (+10), and -20% Water RES shred (+15).",
+   "engineReality": "Synced from Aniimo Companion (aniimotools.dev). Water RES shred folds into the elemental multiplier bucket alongside Sherro/Tempestra puddle synergy (unconfirmed in game).",
+   "hiddenSecrets": [
+    "Pair with puddle-creators (Panpanta, Erlath, Sherro) to keep the Water terrain uptime active away from shorelines."
+   ]
+  }
+ ],
+ "pactRules": {
+  "unlockRequirement": "Legendary Held Item enhanced to +15",
+  "cost": "10 x Marks of the Strong (some beta/early guides note 5)",
+  "totalFamilies": 49,
+  "ruleSummary": "Base stats and Tier 1/Tier 2 effects work on any Aniimo, but the Pact (Contract) effect only activates when equipped on the specific bonded Aniimo family."
+ },
+ "pacts": [
+  {
+   "id": "pact-glynsera",
+   "family": "Glynsera",
+   "role": "DPS",
+   "featured": true,
+   "recommendedItem": "Ferocious Fang / Spirited Feather",
+   "signatureSkill": "Frost Tail Strike",
+   "effect": "Reduces Ice Debuff stacks consumed by Frost Tail Strike from 10 down to 5.",
+   "notes": "Doubles finisher frequency and keeps extra Ice Debuff stacks on the target for Biting Wind Crit Rate bonus."
+  },
+  {
+   "id": "pact-sherro",
+   "family": "Sherro / Thunderstorm Sherro",
+   "role": "DPS",
+   "featured": true,
+   "recommendedItem": "Ferocious Fang / Spirited Feather",
+   "signatureSkill": "Flowing Water Slash / Tidal Heart",
+   "effect": "Absorbing water no longer consumes Puddles.",
+   "notes": "Enables permanent puddle uptime for Tidal Heart buffs and Flowing Water Slash follow-up chains."
+  },
+  {
+   "id": "pact-irisalis",
+   "family": "Irisalis",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Floral Rainbow Feather",
+   "signatureSkill": "Clone Summon / Attack",
+   "effect": "When a clone attacks, summons 1 additional clone.",
+   "notes": "Directly feeds Floral Rainbow Feather Tier 1 (+5 EP/Ult per summon) and Tier 2 (+8% Amp & Crit per clone, max 3)."
+  },
+  {
+   "id": "pact-fulmintis",
+   "family": "Fulmintis",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang / Heartseeker Pendant",
+   "signatureSkill": "Enhanced Slash State",
+   "effect": "Increases slash frequency by 20%.",
+   "notes": "Watch the 300% Crit Damage hard cap when running Crit setups on Fulmintis."
+  },
+  {
+   "id": "pact-grizbo",
+   "family": "Grizbo",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Claw Mark",
+   "effect": "Retains 50% of Claw Mark stacks.",
+   "notes": "Prevents full stack reset on finisher rotations."
+  },
+  {
+   "id": "pact-celestis",
+   "family": "Celestis",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang / Explosive Gloves",
+   "signatureSkill": "Homing Stars",
+   "effect": "Increases homing stars from 3 to 5 and raises the Damage Boost cap from 15% to 20%.",
+   "notes": "Major single-target and sustained boost."
+  },
+  {
+   "id": "pact-pawney",
+   "family": "Pawney",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Spinning Attack",
+   "effect": "Grants greatly increased interruption resistance and allows movement while spinning.",
+   "notes": "Quality-of-life and uptime multiplier in dense mob rooms."
+  },
+  {
+   "id": "pact-thornblade",
+   "family": "Thornblade",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Sword Dance",
+   "effect": "Grants 1 stack of Sword Dance for 15s; the next basic attack skips directly to the 3rd hit.",
+   "notes": "Accelerates combo cadence and finisher access."
+  },
+  {
+   "id": "pact-ignitis",
+   "family": "Ignitis",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Vanguard's Whistle / Ferocious Fang",
+   "signatureSkill": "HP Threshold Boost",
+   "effect": "Raises the HP threshold for the damage boost from 50% to 70%.",
+   "notes": "Much easier uptime window."
+  },
+  {
+   "id": "pact-helion",
+   "family": "Helion",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Solar Halo",
+   "effect": "Restores 4% HP and grants a 75% chance not to consume Solar Halo.",
+   "notes": "Sustains both survivability and Solar Halo uptime."
+  },
+  {
+   "id": "pact-lunara",
+   "family": "Lunara",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Lunar Pull / Area",
+   "effect": "Pulls the target and increases small-area damage from 10% to 20%.",
+   "notes": "Strong AoE grouping utility in Chaos Egg Heist."
+  },
+  {
+   "id": "pact-cornet",
+   "family": "Cornet",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Explosive Gloves / Spirited Feather",
+   "signatureSkill": "Symphony Buffs",
+   "effect": "Each different Symphony buff active reduces EP cost by 8%.",
+   "notes": "Synergizes with Explosive Gloves by keeping held EP high."
+  },
+  {
+   "id": "pact-irisal",
+   "family": "Irisal",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Dance Power",
+   "effect": "After casting, immediately gains an additional 5 stacks of Dance Power.",
+   "notes": "Immediate ramp on cast."
+  },
+  {
+   "id": "pact-fenmane",
+   "family": "Fenmane",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Thunder Field",
+   "effect": "Lightning ATK triggered by the Thunder Field grants 2 stacks of Thunderbond.",
+   "notes": "Faster Thunderbond stacking."
+  },
+  {
+   "id": "pact-waleetle",
+   "family": "Waleetle",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Explosive Gloves / Spirited Feather",
+   "signatureSkill": "Channeled Drain",
+   "effect": "Reduces Energy/s consumption from 10 down to 8.",
+   "notes": "20% longer channel duration per full EP bar."
+  },
+  {
+   "id": "pact-infergon",
+   "family": "Infergon",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Sweeping Breath / Fire Debuff",
+   "effect": "Grants Sweeping Breath and increases Fire Debuff max stacks from 8 to 12.",
+   "notes": "50% higher Fire stack ceiling."
+  },
+  {
+   "id": "pact-scorchhowl",
+   "family": "Scorchhowl",
+   "role": "DPS",
+   "featured": false,
+   "recommendedItem": "Ferocious Fang",
+   "signatureSkill": "Dash Skill",
+   "effect": "Extends dash range up to 6 meters.",
+   "notes": "Gap-closer and Egg Heist mobility."
+  },
+  {
+   "id": "pact-magmarex",
+   "family": "Magmarex",
+   "role": "Break",
+   "featured": false,
+   "recommendedItem": "Gargantuan Horn",
+   "signatureSkill": "Fire Break Combo",
+   "effect": "No longer removes Fire Debuff from the target.",
+   "notes": "Preserves Fire DoTs/debuffs for Fire DPS teammates."
+  },
+  {
+   "id": "pact-minespine",
+   "family": "Minespine",
+   "role": "Break",
+   "featured": false,
+   "recommendedItem": "Gargantuan Horn / Giant Tortoise Shell",
+   "signatureSkill": "Seismic Wave",
+   "effect": "While Seismic Wave is active, taking damage releases an additional shock wave (1s trigger interval).",
+   "notes": "Reflects pressure into extra Break gauge shred."
+  },
+  {
+   "id": "pact-helgon",
+   "family": "Helgon",
+   "role": "Break",
+   "featured": false,
+   "recommendedItem": "Gargantuan Horn",
+   "signatureSkill": "Active Stance",
+   "effect": "While the effect is active, other skills can be used and movement is permitted.",
+   "notes": "Removes animation lock during Break windows."
+  },
+  {
+   "id": "pact-blazen",
+   "family": "Blazen",
+   "role": "Break",
+   "featured": false,
+   "recommendedItem": "Gargantuan Horn",
+   "signatureSkill": "Overcharged Skill",
+   "effect": "When used while Overcharged, energy cost is reduced by an extra 3 points.",
+   "notes": "Smoother Break rotation."
+  },
+  {
+   "id": "pact-pomawk",
+   "family": "Pomawk",
+   "role": "Break",
+   "featured": false,
+   "recommendedItem": "Gargantuan Horn",
+   "signatureSkill": "Charge Release",
+   "effect": "Stuns targets for 0.5s and provides an earlier perfect release window.",
+   "notes": "Micro-CC plus faster optimal Break timing."
+  },
+  {
+   "id": "pact-shrubclaw",
+   "family": "Shrubclaw",
+   "role": "Break",
+   "featured": false,
+   "recommendedItem": "Gargantuan Horn",
+   "signatureSkill": "Charged Break",
+   "effect": "Charge time is significantly reduced.",
+   "notes": "Faster gauge shatter before boss mechanics."
+  }
+ ],
+ "roster": [
+  {
+   "id": "umbral-glynsera",
+   "name": "Umbral Glynsera",
+   "stage": "Nova",
+   "variant": "Umbral (Egg Heist)",
+   "element": "Ice",
+   "role": "DPS",
+   "level": 65,
+   "atkPot": 18,
+   "regenPot": 15,
+   "breakPot": 10,
+   "pdefPot": 12,
+   "mdefPot": 12,
+   "baseAtk": 920,
+   "baseBreak": 360,
+   "baseRegen": 680,
+   "defaultItemId": "ferocious-fang",
+   "notes": "18 ATK clears >15 natively (20 w/ Fang +10). 15 REGEN hits 17 w/ Spirited Feather +10 to also unlock 20% CDR! Evolving a lower stage strips Umbral, so dropping at Nova is huge."
+  },
+  {
+   "id": "umbral-thunderstorm-sherro",
+   "name": "Umbral Thunderstorm Sherro",
+   "stage": "Nova",
+   "variant": "Umbral + Thunderstorm Form (Egg Heist, Form-Locked)",
+   "element": "Water L3 + Electric L2",
+   "role": "DPS",
+   "level": 65,
+   "atkPot": 15,
+   "regenPot": 18,
+   "breakPot": 10,
+   "pdefPot": 12,
+   "mdefPot": 12,
+   "baseAtk": 900,
+   "baseBreak": 350,
+   "baseRegen": 760,
+   "defaultItemId": "ferocious-fang",
+   "notes": "18 REGEN clears >15 natively (20 w/ Feather +10). 15 ATK hits 17 w/ Ferocious Fang +10 to unlock doubled +20% Tier 2 (+40% total Amp)! Umbral cannot form-change."
+  },
+  {
+   "id": "generic-breaker",
+   "name": "Endgame Breaker Template (e.g. Hexxin / Magmarex)",
+   "stage": "Nova",
+   "variant": "Standard / Perfect",
+   "element": "Dark / Fire",
+   "role": "Break",
+   "level": 65,
+   "atkPot": 10,
+   "regenPot": 12,
+   "breakPot": 18,
+   "pdefPot": 14,
+   "mdefPot": 14,
+   "baseAtk": 620,
+   "baseBreak": 1080,
+   "baseRegen": 500,
+   "defaultItemId": "gargantuan-horn",
+   "notes": "Break check: Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK (e.g. ATK 620 + 0.42 × (1080 − 310) = 943.4 > 620 ATK). Never put Ferocious Fang on a pure Breaker (unconfirmed in game).*"
+  },
+  {
+   "id": "generic-support",
+   "name": "Standard Support / Heal Template",
+   "stage": "Nova",
+   "variant": "Standard / Perfect",
+   "element": "Light / Grass",
+   "role": "Support",
+   "level": 65,
+   "atkPot": 10,
+   "regenPot": 18,
+   "breakPot": 10,
+   "pdefPot": 15,
+   "mdefPot": 15,
+   "baseAtk": 500,
+   "baseBreak": 340,
+   "baseRegen": 800,
+   "defaultItemId": "spirited-feather",
+   "notes": "Secret Level Scaling: standard Support/Heal/REGEN Aniimo scale off 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).* Excluded from Supreme Elixir."
+  },
+  {
+   "id": "somniwing-regen-scaler",
+   "name": "Somniwing / Flamerion (Hidden REGEN Scaler)",
+   "stage": "Nova",
+   "variant": "Hidden Exception",
+   "element": "Dream / Fire",
+   "role": "RegenScaler",
+   "level": 65,
+   "atkPot": 10,
+   "regenPot": 18,
+   "breakPot": 10,
+   "pdefPot": 13,
+   "mdefPot": 13,
+   "baseAtk": 520,
+   "baseBreak": 340,
+   "baseRegen": 960,
+   "defaultItemId": "spirited-feather",
+   "notes": "Hidden REGEN Scaler: Somniwing and Flamerion follow 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*"
+  },
+  {
+   "id": "tromber-support-atk-exception",
+   "name": "Tromber / Luminelle / Eklue (Support ATK Exception)",
+   "stage": "Nova",
+   "variant": "Hidden Exception",
+   "element": "Mixed",
+   "role": "SupportAtk",
+   "level": 65,
+   "atkPot": 16,
+   "regenPot": 15,
+   "breakPot": 10,
+   "pdefPot": 13,
+   "mdefPot": 13,
+   "baseAtk": 780,
+   "baseBreak": 340,
+   "baseRegen": 640,
+   "defaultItemId": "ferocious-fang",
+   "notes": "Unlisted Support ATK Exception: Tromber, Luminelle, Eklue, Melloblum, and Panpiota scale off ATK directly when it exceeds 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game).*"
+  },
+  {
+   "id": "eepy-kitteh-hypnyto",
+   "name": "eepyKITTEH ♂ (Prismana + Sparkling Hypnyto, Lv.70 Box)",
+   "stage": "Nova",
+   "variant": "Prismana + Sparkling (Perfect / ISTP)",
+   "element": "Wind L4 + Light L3",
+   "role": "DPS",
+   "level": 70,
+   "atkPot": 20,
+   "regenPot": 20,
+   "breakPot": 9,
+   "pdefPot": 7,
+   "mdefPot": 5,
+   "baseAtk": 846,
+   "baseBreak": 316,
+   "baseRegen": 414,
+   "defaultItemId": "explosive-gloves",
+   "notes": "Box Carry (CP 3735 w/ Hypnowl/Hypnyto-bonded Explosive Gloves +15; raw ATK 846 [20] without Fang, 933 w/ Fang; HP 13939 [10], P.DEF 303 [7], M.DEF 274 [5], REGEN 414 [20]). Current wheel: Dazzling Prismglare [S] + Gale Bind + Gust + Bewinged Kaleido-Eye [ULT] (swap Gust -> Featherblade/Gleamwing Chase to relocate the 3-feather 0.3s Laser Array). All 4 skills cost 20 EP so Gloves +15 outscale Fang/Dice in calc.js."
+  },
+  {
+   "id": "asmodeus-scorchhowl-box",
+   "name": "Asmodeus (Prismana + Sparkling Scorchhowl ♀, Lv.70 3-Crown Box)",
+   "stage": "Nova",
+   "variant": "Prismana + Sparkling (Perfect / ESTP)",
+   "element": "Fire L4",
+   "role": "DPS",
+   "level": 70,
+   "atkPot": 20,
+   "regenPot": 20,
+   "breakPot": 14,
+   "pdefPot": 20,
+   "mdefPot": 14,
+   "baseAtk": 902,
+   "baseBreak": 372,
+   "baseRegen": 395,
+   "defaultItemId": "ferocious-fang",
+   "notes": "Box Top CP Carry (CP 4019, HP 16756 [19], P.DEF 494 [20 Crown], M.DEF 406 [14], ATK 902 [20 Crown], REGEN 395 [20 Crown]). Wears bonded Ferocious Fang +15 (Scorchhowl Pact: +6m dash, +40% Amp at ATK > 15)."
+  },
+  {
+   "id": "leonidis-helion-box",
+   "name": "Leonidis (Helion, Lv.70 Box)",
+   "stage": "Lumin",
+   "variant": "Basic (Perfect / ENFP)",
+   "element": "Light L3",
+   "role": "DPS",
+   "level": 70,
+   "atkPot": 20,
+   "regenPot": 20,
+   "breakPot": 18,
+   "pdefPot": 13,
+   "mdefPot": 10,
+   "baseAtk": 858,
+   "baseBreak": 474,
+   "baseRegen": 392,
+   "defaultItemId": "ferocious-fang",
+   "notes": "Renamed Helion Box Carry (CP 3933, HP 17117 [17], BREAK 474 [18], P.DEF 392 [13], M.DEF 390 [10], ATK 858 [20 Crown], REGEN 392 [20 Crown]). Wears bonded Ferocious Fang +15 (Helion Pact)."
+  },
+  {
+   "id": "vilefox-blazen-box",
+   "name": "Blazen ♂ (Prismana + Sparkling, Lv.70 Triple-Crown Box)",
+   "stage": "Nova",
+   "variant": "Prismana + Sparkling (Perfect / ESFP)",
+   "element": "Lightning L4 + Dark L3",
+   "role": "Break",
+   "level": 70,
+   "atkPot": 20,
+   "regenPot": 20,
+   "breakPot": 20,
+   "pdefPot": 18,
+   "mdefPot": 10,
+   "baseAtk": 617,
+   "baseBreak": 962,
+   "baseRegen": 395,
+   "defaultItemId": "gargantuan-horn",
+   "notes": "Live Raid Proof (2026-12-20, CP 3856, HP 16150 [12], P.DEF 404 [18], M.DEF 378 [10], Gargantuan Horn +15 Bolty Pact): Triple-Crowned ATK (20), BREAK (20), and REGEN (20) despite no UI thumbs-up on ATK - posted 1,384,400 BREAK Value (#1 Best Strike) + 12,718 Avg DPS alongside 2P Prismana Malevsera (14,090 DPS / 963,371 BREAK Value). Modeled EffATK = 891.5 vs 651.3 at 380 ATK (exact formula coefficients unconfirmed in game).*"
+  }
+ ],
+ "skills": [
+  {
+   "id": "frost-tail-strike",
+   "aniimo": "Glynsera",
+   "name": "Frost Tail Strike",
+   "category": "Physical / Ice Finisher",
+   "might": 60,
+   "epCost": 15,
+   "cooldownSec": 1,
+   "scaling": "ATK",
+   "pactBonus": "With +15 Pact: Consumes 5 Ice Debuff stacks instead of 10 for +85% extra damage.",
+   "description": "Flips forward and slams with tail. Consumes 10 Ice Debuff stacks (5 with Pact) to deal +85% bonus damage. Use right after Ice Tornado or Boomerang Blade."
+  },
+  {
+   "id": "biting-wind",
+   "aniimo": "Glynsera",
+   "name": "Biting Wind (Passive Trait)",
+   "category": "Passive / Crit Scaling",
+   "might": 0,
+   "epCost": 0,
+   "cooldownSec": 0,
+   "scaling": "Crit Rate",
+   "pactBonus": "Synergizes directly with Glynsera +15 Pact leaving 5 extra Ice Debuff stacks on target.",
+   "description": "Increases Critical Strike Rate when dealing damage to targets carrying heavy Ice Debuff stacks."
+  },
+  {
+   "id": "boomerang-blade",
+   "aniimo": "Glynsera",
+   "name": "Boomerang Blade",
+   "category": "Physical / Ice Stack Builder",
+   "might": 39,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "ATK",
+   "pactBonus": "Feeds Ice Debuff stacks for Frost Tail Strike (5 stacks w/ Pact) and Biting Wind Crit.",
+   "description": "Throws an ice blade forward applying [Ice Debuff]. Continuously drains EP while spinning; press Skill again to recall."
+  },
+  {
+   "id": "ice-tornado-ult",
+   "aniimo": "Glynsera",
+   "name": "Ice Tornado (Ultimate)",
+   "category": "Physical / Ice Ultimate",
+   "might": 155,
+   "epCost": "100 Ult",
+   "cooldownSec": 8,
+   "scaling": "ATK",
+   "pactBonus": "High-hit Ice Ultimate feeding stacks and burst.",
+   "description": "Turns into an icy tornado to continuously attack targets."
+  },
+  {
+   "id": "flowing-water-slash",
+   "aniimo": "Sherro / Thunderstorm Sherro",
+   "name": "Flowing Water Slash",
+   "category": "Physical / Water Combo",
+   "might": 70,
+   "epCost": 20,
+   "cooldownSec": 3,
+   "scaling": "ATK",
+   "pactBonus": "With +15 Pact: Absorbing water no longer consumes Puddles, keeping +30% Might empowerment active.",
+   "description": "Unleashes 3 consecutive slashes + extra follow-up slash; absorbs water near water terrain to deal +30% Might bonus damage."
+  },
+  {
+   "id": "torrent-slam",
+   "aniimo": "Sherro / Thunderstorm Sherro",
+   "name": "Torrent Slam",
+   "category": "Physical / Water Puddle Buff",
+   "might": 47,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "ATK",
+   "pactBonus": "Pairs with +15 Sherro Pact so puddles stay intact for sustained +15% Damage Amp.",
+   "description": "Throws a shell at the target. Nearby puddles deal +30% Might extra damage and increase Damage Amp by +15% for 20s."
+  },
+  {
+   "id": "tidal-heart",
+   "aniimo": "Sherro / Thunderstorm Sherro",
+   "name": "Tidal Heart (Passive Trait)",
+   "category": "Passive / Terrain Synergy",
+   "might": 0,
+   "epCost": 0,
+   "cooldownSec": 0,
+   "scaling": "Water Terrain",
+   "pactBonus": "Pairs with puddle-creators (Panpanta, Erlath) and +15 Sherro Pact.",
+   "description": "Empowers Sherro while standing in or absorbing Water terrain / puddles."
+  },
+  {
+   "id": "bubble-barrage",
+   "aniimo": "Gachapus / Popapus",
+   "name": "Bubble Barrage",
+   "category": "Physical / Hidden Basic-Attack Tag",
+   "might": 140,
+   "epCost": 40,
+   "cooldownSec": 1,
+   "scaling": "Basic Attack DMG",
+   "pactBonus": "Pairs with Fission Needles (+30% Basic Amp / 50% 2x basic proc) & Rigged Draw (+200% DMG).",
+   "description": "5s moving bubble barrage. Hidden script rule: damage dealt counts as Basic Attack Damage."
+  },
+  {
+   "id": "thunder-rush-claw",
+   "aniimo": "Jaguaraun",
+   "name": "Thunder Rush Claw",
+   "category": "Physical / Overcharge Basic Tag",
+   "might": 70,
+   "epCost": 20,
+   "cooldownSec": 12,
+   "scaling": "Basic Attack DMG (Overcharged)",
+   "pactBonus": "Pairs with Luminelle Lightning Surge (+28%-49% Lightning Basic DMG) & Fission Needles.",
+   "description": "Cast twice in a row (+8 Thunderstorm stacks). While [Overcharged], treated as Basic Attack Damage."
+  },
+  {
+   "id": "darkwheel-slash",
+   "aniimo": "Waleetle",
+   "name": "Darkwheel Slash",
+   "category": "Physical / Anti-Shield",
+   "might": 60,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "ATK (+400% vs Shields)",
+   "pactBonus": "With Waleetle +15 Pact, channeling Energy/s drain drops from 10 to 8.",
+   "description": "Rolls a mud ball at high speed, dealing 400% extra (5x) damage to shields."
+  },
+  {
+   "id": "thunder-imprint",
+   "aniimo": "Fenmane",
+   "name": "Thunder Imprint",
+   "category": "Magical / Damage Bank Burst",
+   "might": 2,
+   "epCost": 30,
+   "cooldownSec": 10,
+   "scaling": "Stored Damage (+100% @ 10 Stacks)",
+   "pactBonus": "Pairs with Fenmane +15 Pact (Thunder Field grants +2 Thunderbond) & Thunder Field 0.2s hits.",
+   "description": "Stores all damage dealt over 8s and detonates it at once; consumes 10 Lightning stacks for +100% damage."
+  },
+  {
+   "id": "sugarfish-wave",
+   "aniimo": "Sugartini",
+   "name": "Sugarfish Wave",
+   "category": "Magical / Inheritable Swap Buff",
+   "might": 25,
+   "epCost": 0,
+   "cooldownSec": 30,
+   "scaling": "Inherited Caster Skill Trigger",
+   "pactBonus": "Keep active when swapping to Glynsera so Frost Tail Strike spawns Sugarfish (+2 Ice Debuff every 2s, max 6).",
+   "description": "Applies an inheritable [Sugarfish Wave] for 30s. Casting skills summons a Sugarfish dealing 25 Might and applying 2 Ice Debuff stacks (2s ICD, up to 6 fish)."
+  },
+  {
+   "id": "leaf-tornado",
+   "aniimo": "Chirpi / Tromber / Cornet / Tubster",
+   "name": "Leaf Tornado",
+   "category": "Magical / Cross-Element Puddle Pull",
+   "might": 45,
+   "epCost": 20,
+   "cooldownSec": 15,
+   "scaling": "Wind (+100% on Puddle Absorb)",
+   "pactBonus": "Pairs with Sherro +15 Pact (infinite puddles) or Piopiota/Panpanta puddle generators.",
+   "description": "Pulls enemies into a vortex and continuously absorbs nearby water puddles, dealing +100% extra damage upon absorption."
+  },
+  {
+   "id": "splash-shield",
+   "aniimo": "Panpanta",
+   "name": "Splash Shield",
+   "category": "Physical / 0.5s Skill Echo",
+   "might": 30,
+   "epCost": 20,
+   "cooldownSec": 15,
+   "scaling": "ATK (Support Exception) / 0.5s Echo",
+   "pactBonus": "Panpanta scales off ATK directly (Support ATK Exception) and deals 150% BREAK on basics + Hydro Roll (unconfirmed in game).*",
+   "description": "Gains a Water Shield (11% Max HP, 15s). While active, every skill hit deals 1 additional instance of skill damage (0.5s ICD)."
+  },
+  {
+   "id": "leaping-sparks",
+   "aniimo": "Sparkelf",
+   "name": "Leaping Sparks",
+   "category": "Magical / Anti-Shield Amp",
+   "might": 55,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "+100% DMG vs Shielded",
+   "pactBonus": "Stacks with Waleetle's +400% (5x) Shield DMG and Glameep's 80% shield siphon.",
+   "description": "Explosive fireball that causes hit targets to take +100% increased damage while shielded for 20s."
+  },
+  {
+   "id": "surge-piopiota",
+   "aniimo": "Piopiota",
+   "name": "Surge",
+   "category": "Heal / Exponential Puddle Absorb",
+   "might": 0,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "Caster Max HP x 2^(Puddles, max 4)",
+   "pactBonus": "Follow Surf (4 puddles) or pair with Sherro +15 Pact; Dark Tide also stacks +15% BREAK DR per puddle.",
+   "description": "Heals entire team for 4% Max HP. Absorbs up to 4 puddles within 10m; each puddle absorbed doubles the healing."
+  },
+  {
+   "id": "current-jet",
+   "aniimo": "Dewlop / Dewple",
+   "name": "Current Jet",
+   "category": "Magical / Self-Debuff Consumer",
+   "might": 25,
+   "epCost": 10,
+   "cooldownSec": 0,
+   "scaling": "Caster's Own Water Debuff",
+   "pactBonus": "Pairs with Tide Resonance & water terrain ticking Water Debuff continuously.",
+   "description": "Continuously deals beam damage ahead; each hit consumes 2 stacks of the caster's OWN [Water Debuff] to add +50% Might."
+  },
+  {
+   "id": "bouncy-sling",
+   "aniimo": "Rookey",
+   "name": "Bouncy Sling",
+   "category": "Physical / Ally-Bounce BREAK",
+   "might": 55,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "BREAK 150% + Ally Ricochet",
+   "pactBonus": "Follow into Ballistic Guard (0.2s shockwaves) & +15% BREAK damage taken debuff for 15s.",
+   "description": "Launches forward increasing target's BREAK damage taken by 15% for 15s and ricocheting to nearby targets - including your own allies."
+  },
+  {
+   "id": "ballistic-guard",
+   "aniimo": "Helmut / Rookey",
+   "name": "Ballistic Guard",
+   "category": "Physical / 0.2s Counter Shockwave",
+   "might": 52,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "0.2s Hit-Counter (BREAK 150%)",
+   "pactBonus": "Pairs with Avenging Gear (+30% next BREAK on hit + 50% +10 EP) against rapid boss hits.",
+   "description": "Enters Ballistic Guard (20% Damage Reduction + anti-interruption). Taking hits emits a 10-Might shockwave up to every 0.2s."
+  },
+  {
+   "id": "dazzling-prismglare",
+   "aniimo": "Hypnyto",
+   "name": "Dazzling Prismglare",
+   "category": "Magical / 0.3s Laser Polygon",
+   "might": 75,
+   "epCost": 20,
+   "cooldownSec": 5,
+   "scaling": "3-Feather Array (0.3s ICD x 8s)",
+   "pactBonus": "Follow with Featherblade Chase / Gleamwing Chase to teleport the active array under moving targets.",
+   "description": "With 3 Refracting Feathers active, teleports them into a closed beam Array for 8s that hits targets on edges every 0.3s for 9 Might."
+  },
+  {
+   "id": "hypnyto-feathers-and-lockdown",
+   "aniimo": "Hypnyto",
+   "name": "Refracted Feather Array / Gale Bind / Chases",
+   "category": "Magical / 12s Lockdown + Array Teleport",
+   "might": 63,
+   "epCost": 20,
+   "cooldownSec": 5,
+   "scaling": "3 Feathers (+18% Crit) + 12s Lockdown",
+   "pactBonus": "Basic Attacks drop 1 Feather every 3s (+6% Crit Rate each, max 3); all skills cost only 20 EP to keep Explosive Gloves high.",
+   "description": "Featherblade Chase (63 Might) & Gleamwing Chase (30 Might, cleanses caster) drop Feathers and drag the active Laser Array under targets; Gale Bind locks targets for 12s inside the 0.3s beam edges."
+  },
+  {
+   "id": "wind-bomb-therapy",
+   "aniimo": "Hypnowl / Mesmerowl",
+   "name": "Wind Bomb Therapy",
+   "category": "Magical / 5-Bounce Team Heal",
+   "might": 30,
+   "epCost": 10,
+   "cooldownSec": 18,
+   "scaling": "5 Bounces (25% Total Heal)",
+   "pactBonus": "Each return bounce heals the team 5% Max HP - giving 5 separate Marching Flask EP-proc rolls.",
+   "description": "Bounces up to 5 times between target and caster: hits enemy for 30 Might and heals whole team for 5% Max HP on every return bounce."
+  },
+  {
+   "id": "thorny-blessing",
+   "aniimo": "Melloblum",
+   "name": "Thorny Blessing",
+   "category": "Magical / 0.5s Team Crit Thorn",
+   "might": 25,
+   "epCost": 30,
+   "cooldownSec": 18,
+   "scaling": "ATK (Support Exception) / 0.5s Crit Proc",
+   "pactBonus": "Pair with Rose Garden (+70%-84% Grass Crit DMG) & Crocobask Withered Wood 5-hit blasts.",
+   "description": "Grants teamwide Thorny Blessing for 15s: dealing Grass Crit Damage spawns thorns beneath targets (0.5s ICD)."
+  },
+  {
+   "id": "rigged-draw",
+   "aniimo": "Popapus / Gachapus",
+   "name": "Rigged Draw",
+   "category": "Buffs / Basic-Tag Multiplier",
+   "might": 0,
+   "epCost": 5,
+   "cooldownSec": 1,
+   "scaling": "+200% DMG & 1.5x Area",
+   "pactBonus": "Pairs directly with Bubble Barrage (Basic-tagged skill) & Fission Needles +15.",
+   "description": "Consumes least common bubble colors so the next Basic Attack fires the most common bubble at 1.5x area and +200% additional damage."
+  },
+  {
+   "id": "serrated-bite",
+   "aniimo": "Whirlbite",
+   "name": "Serrated Bite",
+   "category": "Physical / Move-Distance Tax",
+   "might": 50,
+   "epCost": 20,
+   "cooldownSec": 20,
+   "scaling": "12.5 Might per 5m Moved",
+   "pactBonus": "Pairs with Bone-Splitting Bite (12.5 Might per attack/cast) + Hexxin Black Hole / Ekrim pulls.",
+   "description": "Applies a 10s debuff dealing 12.5 Might damage every time the target moves 5 meters."
+  },
+  {
+   "id": "rapids-dewdrop",
+   "aniimo": "Dewlop / Dewple",
+   "name": "Rapids Dewdrop",
+   "category": "Magical / -60 EP Chaos Drain",
+   "might": 20,
+   "epCost": 10,
+   "cooldownSec": 15,
+   "scaling": "-10 Energy/s x 6s + Pull",
+   "pactBonus": "Stacks with Royalby Crown/Puff Lightshot & Mesmerowl -36% EP recovery to starve Chaos opponents.",
+   "description": "Pulls enemies in once, deals AoE damage/s for 6s, and drains 10 Energy per second (-60 EP max)."
+  },
+  {
+   "id": "all-shall-bow",
+   "aniimo": "Royalby",
+   "name": "All Shall Bow to the Crown",
+   "category": "Magical / 5-Target EP Siphon Ult",
+   "might": 100,
+   "epCost": "100 Ult",
+   "cooldownSec": 25,
+   "scaling": "Siphons 8-12 EP/s x 5 Targets",
+   "pactBonus": "Pair with Sugary Gravity (blocks jump) or Scorchhowl Pebble Kick (8s Lockdown) to guarantee 3s Stun.",
+   "description": "Links up to 5 targets within 4m, slows 35%, drains 8-12 EP/s from each while restoring 8-12 EP/s to self, then Stuns 3s."
+  },
+  {
+   "id": "sugary-gravity",
+   "aniimo": "Sugarfish / Sugarslime",
+   "name": "Sugary Gravity",
+   "category": "Magical / Anti-Jump Control",
+   "might": 52,
+   "epCost": 20,
+   "cooldownSec": 18,
+   "scaling": "-50% Move + 2s Jump Block -> Pull",
+   "pactBonus": "Pairs with Whirlbite Serrated Bite (pull after jump lock) and Chaos extraction trapping.",
+   "description": "Deploys a slowing zone (-50% Move Speed) that blocks jumping for 2s, then pulls targets to the center."
+  },
+  {
+   "id": "withering-bloom",
+   "aniimo": "Fragrancier / Dewy",
+   "name": "Withering Bloom",
+   "category": "Magical / 1v1 Double Heal",
+   "might": 22,
+   "epCost": 20,
+   "cooldownSec": 15,
+   "scaling": "5% Team HP (10% if Single Target)",
+   "pactBonus": "Doubles healing against single Alpha bosses and doubles HP-recovery triggers.",
+   "description": "Damages enemies in range and heals all allies for 5% caster Max HP; healing doubles to 10% if only 1 target is in range."
+  },
+  {
+   "id": "puff-lightshot",
+   "aniimo": "Royalby",
+   "name": "Puff Lightshot",
+   "category": "Magical / Anti-Switch EP Tax",
+   "might": 20,
+   "epCost": 20,
+   "cooldownSec": 30,
+   "scaling": "-10 EP per Enemy Switch (20s)",
+   "pactBonus": "Recast early to drop Pollen Puff immediately; forces Chaos squads to pay -10 EP on swaps.",
+   "description": "Launches a Puffby dropping a Pollen Puff; for 20s, hit targets lose 10 EP whenever an Aniimo switches."
+  },
+  {
+   "id": "hold-the-note",
+   "aniimo": "Tempestra (S2)",
+   "name": "Hold the Note",
+   "category": "Magical / Time Stop & Break Pause",
+   "might": 180,
+   "epCost": "200 Ult",
+   "cooldownSec": 20,
+   "scaling": "Guaranteed Crit (+40% Tidal Rhythm Crit DMG)",
+   "pactBonus": "Trait Tidal Rhythm fixes Tempestra Crit Rate at 20% (+40% Crit DMG); Hold the Note bypasses it with a guaranteed crit.",
+   "description": "Stops time for 2s and pauses the target's Break state timer (once per Break state), deals guaranteed-crit Water DMG, and extends [On the Record] by 2s."
+  },
+  {
+   "id": "a-solo-to-remember",
+   "aniimo": "Tempestra (S2)",
+   "name": "A Solo to Remember",
+   "category": "Magical / 35% True DMG Bank",
+   "might": 60,
+   "epCost": 20,
+   "cooldownSec": 12,
+   "scaling": "35% Recorded Skill + Ult -> True DMG",
+   "pactBonus": "Extend the 6s recording window to 8s by firing Hold the Note before [On the Record] expires.",
+   "description": "Pulls nearby targets and enters [On the Record] for 6s, recording skill and Ultimate damage dealt and dealing 35% of accumulated damage as True DMG when it ends."
+  },
+  {
+   "id": "cue-the-waves",
+   "aniimo": "Tempestra (S2)",
+   "name": "Cue the Waves / Slow the Tempo",
+   "category": "Magical / Basic Empower -> Guaranteed Crit",
+   "might": 70,
+   "epCost": 30,
+   "cooldownSec": 1,
+   "scaling": "4 Notes -> Guaranteed Crit AoE",
+   "pactBonus": "Bypasses Tidal Rhythm's fixed 20% Crit Rate cap once 4 Note stacks transform it into Slow the Tempo. [Patch v1.2.4192295 Dec 17]: Fixed floating mid-air projectile & changed 2nd projectile from homing to free-flying skillshot.",
+   "description": "Deals Water damage, grants 2 Note, and empowers the next 2 Basic Attacks (+1 Note each). At 4 Note, upgrades into [Slow the Tempo] guaranteed-crit AoE. (Tempestra Rift Realm live Dec 18, 2026 – Mar 4, 2027 via 99 Echoes of the Sea)."
+  },
+  {
+   "id": "sound-the-charge",
+   "aniimo": "Conchkid (S2)",
+   "name": "Sound the Charge",
+   "category": "Magical / ATK-Scaled Team Amp",
+   "might": 30,
+   "epCost": 0,
+   "cooldownSec": 18,
+   "scaling": "20% + 1.88%/100 ATK (Cap 35% Amp + 28% Ice)",
+   "pactBonus": "Trait Rallying Call starts combat with 2 Momentum & gains 1/s whenever any ally gains a shield.",
+   "description": "0-EP horn blast granting +20%-35% Team Damage Amp for 20s; consumes 2 Momentum to widen AoE and add +16%-28% Team Ice Boost."
+  },
+  {
+   "id": "winters-howl",
+   "aniimo": "Conchkid (S2)",
+   "name": "Winter's Howl",
+   "category": "Magical / Shielded-Ally Ice Boost",
+   "might": 80,
+   "epCost": "100 Ult",
+   "cooldownSec": 20,
+   "scaling": "+16%-28% Ice (+8%-14% Extra if Shielded)",
+   "pactBonus": "Pairs with Wavwal Weather the Storm (15% team shield) or Frostwingel Glacial Ward for up to +42% Ice Boost.",
+   "description": "Summons an ice tornado granting +16%-28% Team Ice Boost for 30s; shielded allies gain an extra +8%-14% Ice Boost."
+  },
+  {
+   "id": "unmasked",
+   "aniimo": "Malevsera (S2)",
+   "name": "Unmasked / Vicious Streak",
+   "category": "Physical / HP-Drain Umbral & +50% BREAK",
+   "might": 55,
+   "epCost": 20,
+   "cooldownSec": 10,
+   "scaling": "+20% Ice Boost + Up to +50% BREAK Eff",
+   "pactBonus": "Each skill cast >50% HP consumes 10% current HP (shields first) - feeding Conchkid Victory Cry (10 HP losses) & Vicious Streak (peaks @ 50% HP). [Patches v1.2.4168523 & v1.2.4192295]: Fixed damage-immunity logic and shrank collision body across all forms (incl. Egg Heist Umbral guard).",
+   "description": "Enters Umbral (+20% Ice Boost). Above 50% Max HP, skill casts consume 10% current HP (draining shields first); ending Umbral grants a 7% Max HP shield."
+  },
+  {
+   "id": "fiends-verdict",
+   "aniimo": "Malevsera (S2)",
+   "name": "Fiend's Verdict",
+   "category": "Physical / <10% HP Execute Ult",
+   "might": 155,
+   "epCost": "100 Ult",
+   "cooldownSec": 8,
+   "scaling": "Instant Execute <10% HP (Non-Alpha/Omega)",
+   "pactBonus": "Combines with Halo Hustle (-50% enemy healing for 15s, Prismana Form) to force targets into execute range.",
+   "description": "Unleashes claw strikes; final blow instantly executes targets below 10% HP (Alpha and Omega immune)."
+  },
+  {
+   "id": "weather-the-storm",
+   "aniimo": "Wavwal (S2)",
+   "name": "Weather the Storm / Cold Current",
+   "category": "Support / Team Shield + +36% Ice EP",
+   "might": 0,
+   "epCost": "100 Ult",
+   "cooldownSec": 20,
+   "scaling": "15% Max HP Team Shield + +36% EP Regen",
+   "pactBonus": "Trait Cold Current grants +24%-36% (+2.40%/100 REGEN) Energy Regen Rate to shielded Ice-type allies.",
+   "description": "Grants all allies a 15% Max HP shield for 20s and restores 16-24 EP immediately, activating Cold Current on Ice teammates."
+  },
+  {
+   "id": "tidal-echo-for-old-times",
+   "aniimo": "Tempelody (S2)",
+   "name": "Tidal Echo & For Old Times' Sake",
+   "category": "Support / Water Crit -> +43.2 EP Battery",
+   "might": 0,
+   "epCost": "100 Ult",
+   "cooldownSec": 20,
+   "scaling": "9.6-14.4 EP x 3 per Cast + 20%-30% Recharge",
+   "pactBonus": "Trait Tidal Echo gains Wavenotes on Water ally crits (up to 6) and spends 2/hit x 3 = +43.2 EP per skill cast; Breaking Wave (Coraldune) drops Puddles.",
+   "description": "Restores 24-36 EP and creates a 10s Music Hall (+20%-30% Energy Recharge scaling with REGEN), paired with Call and Response (3-bounce 2% team heal)."
+  },
+  {
+   "id": "every-piece-counts",
+   "aniimo": "Jargoyle (S2)",
+   "name": "Every Piece Counts / Got You Covered",
+   "category": "Support / Alternating-Skill Earth Boost",
+   "might": 0,
+   "epCost": 0,
+   "cooldownSec": 30,
+   "scaling": "Up to +54.6% Earth Boost (6 Shards) + Projectile Wall",
+   "pactBonus": "Trait Shard by Shard gains 1 Pottery Shard whenever any party member uses a different skill from the last one.",
+   "description": "0-EP buff consuming up to 6 Pottery Shards for 4.8%-8.4% Earth Boost each (plus 2.4%-4.2% base); Got You Covered Ult destroys projectiles & grants +20%-35% Earth Boost."
+  },
+  {
+   "id": "shards-of-fury",
+   "aniimo": "Jartillary (S2)",
+   "name": "Shards of Fury / Flexible Assembly",
+   "category": "Physical / Dual-Mode +25% Amp & -15% RES",
+   "might": 60,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "+25% Amp on Form Swap + -15% Earth RES",
+   "pactBonus": "Trait Flexible Assembly grants +25% DMG Amp (10s) on every [Suppression] <-> [Bombardment] switch; Prismana Form unlocks Dark Pot Assault.",
+   "description": "Suppression Mode whirls pottery shards for 5s shredding Earth RES by 15% (15s); Bombardment Mode fires 25%-Might AoE shots."
+  },
+  {
+   "id": "flaming-trail",
+   "aniimo": "Streap (S2)",
+   "name": "Flaming Trail / Steam Furnace",
+   "category": "Physical / 20-Stack Fire DoT Engine",
+   "might": 30,
+   "epCost": 0,
+   "cooldownSec": 20,
+   "scaling": "20 Stacks x 1.28%-2.24% Party Fire DoT",
+   "pactBonus": "Trait Steam Furnace gains Thermal Pressure whenever ANY teammate applies Fire Debuff (max 20); Scorching Rush Ult adds +16%-28% Fire DMG.",
+   "description": "0-EP spin pulling targets and consuming all Thermal Pressure stacks to grant the party +1.28%-2.24% Fire DoT per stack for 20s."
+  },
+  {
+   "id": "all-hands-on-deck",
+   "aniimo": "Stashix (S2)",
+   "name": "All Hands on Deck / Gold Rush",
+   "category": "Physical / 3 Tressix Minions + +40% BREAK",
+   "might": 12,
+   "epCost": "100 Ult",
+   "cooldownSec": 8,
+   "scaling": "3 Minions + +40% BREAK Eff (5 Kim Coins)",
+   "pactBonus": "Trait Gold Rush drops Kim coins on alternating skills (+8% BREAK Eff x 5 = +40%, 30s); Nighttime Form unlocks You've Been Warned (-40% enemy DMG dealt).",
+   "description": "Summons 3 Tressix minions for 15s that attack, drop Kim coins, and auto-turn them in to boost Stashix's BREAK efficiency."
+  },
+  {
+   "id": "glacial-ward-whiteout",
+   "aniimo": "Frostwingel (S2)",
+   "name": "Glacial Ward & Whiteout",
+   "category": "Magical / 30-Stack Frostmark Detonation",
+   "might": 110,
+   "epCost": 20,
+   "cooldownSec": 15,
+   "scaling": "30 Frostmark + 10% ATK Shield + 2.5s Freeze",
+   "pactBonus": "Trait Glacial Ward stacks Frostmark on Basic Attacks and grants a 10% ATK shield (8s) on detonation - feeding Conchkid Momentum. [Patch v1.2.4192295 Dec 17]: Shrank collision hitbox (2.0m/1.0m -> 1.8m/0.4m) to stop terrain snagging & scaled up captured model size.",
+   "description": "Summons a 4s blizzard (-25% Move Speed) detonating Frostmark stacks for bonus AoE damage and 2.5s Freeze; Prismana Form (Ice + Light) unlocks Chilling Light (12s Lockdown)."
+  },
+  {
+   "id": "irisalis-florae-descent",
+   "aniimo": "Irisalis",
+   "name": "Florae Descent (Ultimate)",
+   "category": "Magical / Grass Clone Ultimate",
+   "might": 240,
+   "epCost": "200 Ult",
+   "cooldownSec": 8,
+   "scaling": "ATK (Clone Loop)",
+   "pactBonus": "Coexists with the clone summoned by Irisalis Shadow; recasting resets the Ultimate clone.",
+   "description": "Condenses energy into a massive phantom that dives down and slams for area damage, leaving 1 Irisalis clone for 30s."
+  },
+  {
+   "id": "irisalis-shadow",
+   "aniimo": "Irisalis",
+   "name": "Irisalis Shadow",
+   "category": "Magical / Grass Clone Summon",
+   "might": 90,
+   "epCost": 40,
+   "cooldownSec": 3,
+   "scaling": "ATK (Clone Loop)",
+   "pactBonus": "Core clone engine for Egg Heist EH-1 and Rookey Bouncy Sling testing (unconfirmed in game).",
+   "description": "After Iris Shot hits a target, summons 1 Iris Clone for 30s that immediately fires a Floral Gleam Beam. Recasting resets the clones."
+  },
+  {
+   "id": "irisalis-whirling-blossom-rain",
+   "aniimo": "Irisalis",
+   "name": "Whirling Blossom Rain",
+   "category": "Magical / Grass Homing Multi-Hit",
+   "might": 60,
+   "epCost": 20,
+   "cooldownSec": 1,
+   "scaling": "ATK (Clone Trigger)",
+   "pactBonus": "Activates all active Iris clones to fire floral light beams together.",
+   "description": "Spins and dashes in the chosen direction, firing multiple homing bolts in succession while triggering all Iris clones."
+  }
+ ],
+ "capsTable": [
+  {
+   "source": "RV Park (Combined)",
+   "hardCap": "+7% ATK & +7% RES (all 9 elements)",
+   "bucket": "Elemental Buff",
+   "condition": "1 Regular (+2%) + 1 Pure (+5%) per element; 18/18 Essences max per platform (90 regular + 90 pure gems)."
+  },
+  {
+   "source": "RV Park Timer & Orders",
+   "hardCap": "3 hr duration / 5 free refreshes/day (RV Cap 25 in S2)",
+   "bucket": "Utility",
+   "condition": "Requires 10s sit to claim; sitting on another chair overwrites (no cross-player stacking). 0.7% orange-order gem rate at RV 7; Season 2 expands RV levels to 23-25 ahead of Starfrost Ode."
+  },
+  {
+   "source": "Held Item Enhancement",
+   "hardCap": "+15 max level (+20% Legendary base)",
+   "bucket": "Global Cap",
+   "condition": "Rare caps +5; Epic caps +10 (Tier 1 + +2 Potential on stat items); Legendary caps +15 (Tier 2 + Family Pact w/ 10 Marks of the Strong)."
+  },
+  {
+   "source": "Potential Doubling",
+   "hardCap": "> 15 Potential (strictly above 15)",
+   "bucket": "Breakpoint",
+   "condition": "Doubles +15 Tier 2 bonus on Fang, Feather, Horn, and Shell (14 base + 2 at +10 = 16 clears it)."
+  },
+  {
+   "source": "Explosive Gloves",
+   "hardCap": "~95% Total Damage Amp",
+   "bucket": "Additive",
+   "condition": "+20% base (+15 Legendary) + 7.5% per 10 EP at +10 (5% base); +15 gives 10% chance for 0 EP cost."
+  },
+  {
+   "source": "Supreme Elixir",
+   "hardCap": "+50% Core / +80% Max Final DMG",
+   "bucket": "Multiplicative",
+   "condition": "Caps Max HP at 1; excludes Support Aniimo. +10 gives +1% per 500 HP lost (max +15%); +15 gives +1% per 25 DEF (max +15%)."
+  },
+  {
+   "source": "Ferocious Fang",
+   "hardCap": "+40% Total Damage Amp",
+   "bucket": "Additive",
+   "condition": "+20% base + 20% Tier 2 (ATK Potential > 15); +0.7 ATK/lvl."
+  },
+  {
+   "source": "Finisher Bell",
+   "hardCap": "+30% Core / +50% Max Final DMG",
+   "bucket": "Multiplicative",
+   "condition": "Target below 30% HP; +10 adds +5% per 5% HP lost (max +20%); +15 executes non-Omega <10% HP or guarantees Crit vs Omega."
+  },
+  {
+   "source": "Vanguard's Whistle",
+   "hardCap": "+25% Core / +30% (>90% HP) Final DMG",
+   "bucket": "Multiplicative",
+   "condition": "Target above 70% HP (60% at +10); +15 grants +30% Final DMG & guaranteed Crit above 90% HP."
+  },
+  {
+   "source": "Heartseeker Pendant",
+   "hardCap": "+30% Crit DMG / 100% proc / Inf Crit pity",
+   "bucket": "Crit Scaling",
+   "condition": "+10 guarantees 10-Might crit proc (50%->100%); +15 adds +5% Crit DMG/crit (max 6 stacks) & +10% Crit Rate/non-crit (uncapped)."
+  },
+  {
+   "source": "Floral Rainbow Feather",
+   "hardCap": "+30% Clone DMG + 24% Amp/Crit",
+   "bucket": "Summon / Clone",
+   "condition": "+10 gains +5 EP & +5 Ult per clone summon; +15 grants +8% Amp & +8% Crit Rate per active clone (max 3)."
+  },
+  {
+   "source": "Spirited Feather",
+   "hardCap": "+20% Cooldown Reduction",
+   "bucket": "CDR",
+   "condition": "REGEN Potential > 15; +0.7 REGEN/lvl. Only active on-field REGEN generates party EP."
+  },
+  {
+   "source": "Gargantuan Horn",
+   "hardCap": "+20% BREAK",
+   "bucket": "Break",
+   "condition": "BREAK Potential > 15; +0.7 BREAK/lvl."
+  },
+  {
+   "source": "Giant Tortoise Shell",
+   "hardCap": "+15% DMG Reduction per type",
+   "bucket": "Defensive",
+   "condition": "+10% all + 5% Physical (P.DEF > 15) + 5% Magic (M.DEF > 15); +0.7 P.DEF & M.DEF/lvl."
+  },
+  {
+   "source": "Auspicious Bell",
+   "hardCap": "+10% Team Crit Rate / 5-Cast Pity",
+   "bucket": "Energy / Utility",
+   "condition": "20% on cast for +5 EP; +10 guarantees proc after 5 misses; +15 adds +5 EP & +2% Team Crit Rate Luck stack (max 5, 20s)."
+  },
+  {
+   "source": "Break-Role Scaling",
+   "hardCap": "ATK + 0.42 × (BREAK − ATK/2)*",
+   "bucket": "Role Rule",
+   "condition": "Break Aniimo: Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK (unconfirmed in game).*"
+  },
+  {
+   "source": "Support / Heal / REGEN Level Scaling",
+   "hardCap": "7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*",
+   "bucket": "Hidden Term",
+   "condition": "Most Support/Heal/REGEN Aniimo scale off 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*"
+  },
+  {
+   "source": "Hidden REGEN Scalers",
+   "hardCap": "Follows Support rule*",
+   "bucket": "Hidden Exception",
+   "condition": "Somniwing and Flamerion follow 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*"
+  },
+  {
+   "source": "Support ATK Exceptions",
+   "hardCap": "Scales off ATK (Unlisted)",
+   "bucket": "Hidden Exception",
+   "condition": "Tromber, Luminelle, Eklue, Melloblum, and Panpiota randomly ignore Support level scaling and scale off ATK anyway."
+  },
+  {
+   "source": "Resistance Shred Bucket",
+   "hardCap": "Folds into Elemental Type Mult",
+   "bucket": "Hidden Bucket",
+   "condition": "Elemental/RES shred modifies the Elemental Type multiplier directly rather than Damage Amp."
+  },
+  {
+   "source": "Trait & Skill Boost Bucket",
+   "hardCap": "Separate Final Damage Bucket",
+   "bucket": "Hidden Bucket",
+   "condition": "Aniimo trait & skill boosts sit in their own Final Damage bucket instead of diluting Additive Damage Amp."
+  },
+  {
+   "source": "Global Crit Damage Cap",
+   "hardCap": "300% (3.0x) Crit Multiplier",
+   "bucket": "Combat Cap",
+   "condition": "Base 10% Crit Rate / 150% (1.5x) Crit DMG; hard clamped by min(3.0, critMult)."
+  },
+  {
+   "source": "Defense Mitigation Floor",
+   "hardCap": "90% Max Mitigation (10% Floor)",
+   "bucket": "Combat Cap",
+   "condition": "DEF subtracts linearly (finalAtk - DEF) but never reduces effective attack below 10%."
+  },
+  {
+   "source": "Break Stun & Level Penalty",
+   "hardCap": "250% (2.5x) Break Vulnerability",
+   "bucket": "Combat Rule",
+   "condition": "Broken targets take 2.5x damage (Alphas auto-crit). Under-leveled Breakers deal 50% toughness at -10 lvls and 10% at -20+ lvls."
+  },
+  {
+   "source": "Party Energy & REGEN Cap",
+   "hardCap": "5x Max Energy Recovery Speed",
+   "bucket": "Energy Rule",
+   "condition": "EP is shared globally; ONLY the active on-field Aniimo's REGEN stat contributes."
+  },
+  {
+   "source": "ChillBeanz Tea Party (Hidden)",
+   "hardCap": "+4 Permanent +1 Potential Max",
+   "bucket": "Hidden Term",
+   "condition": "2% chance per same-element companion interaction (18:00-02:00 server); max 5 checks/day, 1 hit/day, +4 total per Aniimo. Can push 15 -> 16 natively."
+  },
+  {
+   "source": "Elemental Debuff Stacks",
+   "hardCap": "20 Stacks Max (Non-Linear Decay)",
+   "bucket": "Combat Rule",
+   "condition": "Stacks shred matching elemental RES; higher stack counts decay faster. Water terrain ticks Water Debuff and can interfere with Ice setups."
+  },
+  {
+   "source": "Out-of-Battle Catch Multiplier",
+   "hardCap": "Up to 6x Status (Bait/Sleep/Nurture)",
+   "bucket": "Utility",
+   "condition": "Out-of-battle catch uses Base * Aniipod * Level * Backstab * Status (eating/asleep/Nurture Tumbler up to 6x), skipping HP chipping."
+  },
+  {
+   "source": "Panpanta Splash Shield",
+   "hardCap": "+1 Extra Skill Hit / 0.5s ICD",
+   "bucket": "Hidden Kit Quirk",
+   "condition": "While Panpanta's 11% Max HP Water Shield is active (15s), every skill hit deals 1 additional skill-damage instance (0.5s ICD)."
+  },
+  {
+   "source": "Sparkelf Leaping Sparks",
+   "hardCap": "+100% DMG vs Shielded Targets",
+   "bucket": "Anti-Shield",
+   "condition": "Affected enemies take +100% increased damage while shielded for 20s; stacks alongside Waleetle's +400% Shield DMG & Hexxin -78% shields."
+  },
+  {
+   "source": "Owl Wind Bomb Therapy",
+   "hardCap": "5 Bounces = 25% Team Max HP Heal",
+   "bucket": "Heal / Proc Loop",
+   "condition": "10 EP skill bounces up to 5 times between target and Hypnowl/Mesmerowl, healing the team 5% Max HP per return bounce (5 HP-recovery ticks)."
+  },
+  {
+   "source": "Range-Inverted & Max-Range Kits",
+   "hardCap": "+50% DMG (Flamerion) / +30% Crit (Ekrim)",
+   "bucket": "Hidden Kit Quirk",
+   "condition": "Trick Fire Ring deals up to +50% DMG the farther the target is; Ekrim Shadow Avatar gains 0%-30% Crit Rate the farther away the target is."
+  },
+  {
+   "source": "Breaker Basic ATK Threshold",
+   "hardCap": "150% BREAK vs 100% Standard",
+   "bucket": "Hidden Term",
+   "condition": "Breaker-tagged basic ATK skills (0.3s CD, 0 EP) deal 150% BREAK instead of 100%, including Wind Magical Ranged Tubster."
+  }
+ ],
+ "hiddenTerms": [
+  {
+   "term": "Secret Level Scaling on Supports",
+   "category": "Hidden Role Scaling",
+   "tooltipTrap": "Stat screen displays ATK like a normal unit, implying ATK gear improves Support/Heal damage.",
+   "realMechanic": "Most Support, Heal, and REGEN Aniimo compute Effective ATK as 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*",
+   "affectedUnits": "Most Support, Heal, and REGEN Aniimo (except the listed exceptions)."
+  },
+  {
+   "term": "Hidden REGEN Scalers",
+   "category": "Unlisted Stat Override",
+   "tooltipTrap": "Tooltips do not state that REGEN directly drives offensive damage output.",
+   "realMechanic": "Somniwing and Flamerion follow the Support/Heal/REGEN rule: 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*",
+   "affectedUnits": "Somniwing, Flamerion"
+  },
+  {
+   "term": "Unlisted Support ATK Exceptions",
+   "category": "Unlisted Role Override",
+   "tooltipTrap": "Nothing on the stat screen warns you which Supports break the standard Support scaling rule.",
+   "realMechanic": "A handful of Support/non-DPS units (Tromber, Luminelle, Eklue, Melloblum, Panpiota) scale off ATK directly when ATK exceeds the level-based floor (unconfirmed in game).*",
+   "affectedUnits": "Tromber, Luminelle, Eklue, Melloblum, Panpiota"
+  },
+  {
+   "term": "Break Effective ATK & Live ATK -> BREAK Proof",
+   "category": "Hidden Comparison",
+   "tooltipTrap": "Training UI only puts thumbs-up icons on BREAK and REGEN for Breakers, leading players to dump ATK.",
+   "realMechanic": "Live Raid Proof (2026-12-20): Triple-Crown Lv.70 Blazen (617 ATK [20] / 962 BREAK [20] / 395 REGEN [20], CP 3856) hit 1,384,400 BREAK Value (#1 Best Strike) + 12,718 Avg DPS alongside 2P Prismana Malevsera (14,090 DPS / 963,371 BREAK Value), confirming ATK directly drives Break output & Breaker DPS. Modeled Break Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK (exact formula coefficients unconfirmed in game).*",
+   "affectedUnits": "All Break-role Aniimo (Blazen, Malevsera, Inferlupa, Ekrim, Hexxin, Magmarex, Minespine, Helgon, Pomawk, Shrubclaw)"
+  },
+  {
+   "term": "Unlisted STAB (+10%)",
+   "category": "Hidden Multiplier",
+   "tooltipTrap": "Not shown in skill tooltips.",
+   "realMechanic": "Casting a skill whose element matches the Aniimo's own element grants a silent 1.1x (+10%) Same-Type Attack Bonus.",
+   "affectedUnits": "All Aniimo matching skill element"
+  },
+  {
+   "term": "Hidden Multiplier Buckets (RES Shred & Trait/Skill Boosts)",
+   "category": "RO-Style Bucket Separation",
+   "tooltipTrap": "Tooltips phrase everything like generic 'Damage Up' or 'Defense/Res Down'.",
+   "realMechanic": "Resistance shred folds directly into the Elemental Type multiplier, while Aniimo trait and skill boosts sit in their own separate Final Damage bucket rather than diluting Additive Damage Amp.",
+   "affectedUnits": "All combat calculations"
+  },
+  {
+   "term": "Non-Linear Debuff Decay & Terrain Sabotage",
+   "category": "Hidden Status Rule",
+   "tooltipTrap": "Players assume 20 Elemental Debuff stacks tick down steadily and elements don't fight each other.",
+   "realMechanic": "Higher stack counts decay faster (requiring continuous application), >5 Ice stacks unlock passives like Biting Wind/Frostbite Sunder, 10 Fire stacks trigger Overflowing Energy Orbs, and standing in natural water applies Water Debuff that can disrupt Ice setups.",
+   "affectedUnits": "Glynsera, Infergon, Magmarex, Sherro, and all stackers"
+  },
+  {
+   "term": "Basic-Attack Tag Inheritance & Clone Cancel",
+   "category": "Hidden Kit Quirk",
+   "tooltipTrap": "Active skills look unaffected by Basic Attack items, and fast casting looks like free DPS.",
+   "realMechanic": "Bubble Barrage (Gachapus - verified live in gahapustest.mp4: Fission Needles 2x spikes 620->1240/1860, 1002->2003/3004, 1416->2832 & EP orb recovery 4->7 during channel; Rigged Draw locked out mid-channel) and Overcharged Thunder Rush Claw (Jaguaraun - unverified live) count as Basic Attack Damage. Conversely, casting actives too fast on Stellarys deletes active clones.",
+   "affectedUnits": "Gachapus, Popapus, Jaguaraun, Stellarys"
+  },
+  {
+   "term": "Out-of-Battle Bait/Sleep/Backstab Catch Formula",
+   "category": "Hidden World Mechanic",
+   "tooltipTrap": "Players assume you always need to fight and lower HP to catch rare spawns.",
+   "realMechanic": "Outside battle uses Backstab * Status (eating bait, sleeping, or Nurture Tumbler up to 6x) instead of HP %, while Sparkling Cube guarantees 100% catch + Perfect Potential.",
+   "affectedUnits": "All wild catches & Whisperwake / Idyll exploration"
+  },
+  {
+   "term": "Inheritable Swaps, Off-Field Turrets & Switch Taxes",
+   "category": "Swap / Off-Field Loop",
+   "tooltipTrap": "Buffs look self-only until you notice 'inheritable' or off-field switch triggers buried in skill text.",
+   "realMechanic": "Sugartini's [Sugarfish Wave] is inheritable for 30s - swapping into Glynsera keeps spawning Sugarfish (+2 Ice Debuff every 2s, max 6) off Glynsera's skills. Royalby's Queen's Domain fires every 0.5s when a switched-in Wind unit casts, while Puff Lightshot drains 10 EP whenever an enemy switches.",
+   "affectedUnits": "Sugartini, Royalby, Gracewing (bench auto-cleanse)"
+  },
+  {
+   "term": "Self-Debuff Eating, Ally Ricochet & Distance Inversion",
+   "category": "RO-Style Weird Condition",
+   "tooltipTrap": "Players cleanse their own debuffs, expect skills to ignore teammates, or assume melee skills work point-blank.",
+   "realMechanic": "Dewlop/Dewple's Current Jet consumes 2 stacks of the caster's OWN [Water Debuff] for +50% Might. Rookey's Bouncy Sling intentionally ricochets off allied Aniimo to extend chains. Ekrim's melee Shadow Avatar gains 0%-30% Crit Rate the FARTHER the target is, matching Flamerion's +50% distance scaling on Trick Fire Ring.",
+   "affectedUnits": "Dewlop, Dewple, Rookey, Ekrim, Sparki, Flamerion"
+  },
+  {
+   "term": "0.2s-0.5s ICD Hit-Spam & Multi-Bounce Heal Triggers",
+   "category": "Internal Cooldown Abuse",
+   "tooltipTrap": "Low single-hit Might numbers hide rapid multi-trigger internal cooldowns (ICDs).",
+   "realMechanic": "Helmut/Rookey Ballistic Guard & Fenmane Thunder Field trigger every 0.2s; Hypnyto links 3 feathers into a 0.3s-tick laser polygon that Featherblade Chase can relocate under a target; Panpanta Splash Shield echoes every skill hit at 0.5s ICD; Melloblum Thorny Blessing spawns Grass-Crit thorns every 0.5s; Owl Wind Bomb Therapy bounces up to 5 times for 5 separate team heals (feeding Marching Flask's 40% +10 EP proc).",
+   "affectedUnits": "Helmut, Rookey, Fenmane, Hypnyto, Panpanta, Melloblum, Hypnowl, Mesmerowl"
+  },
+  {
+   "term": "Anti-Shield Stacking & Level-Scaled BREAK",
+   "category": "Shield & Break Override",
+   "tooltipTrap": "Enemies with shields look tanky unless you stack shield-punish multipliers and anti-shield debuffs.",
+   "realMechanic": "Sparkelf's Leaping Sparks makes shielded targets take +100% increased damage for 20s - layering with Waleetle's +400% (5x) Shield DMG, Glameep's 80% shield steal (Underflow Surge), and Hexxin's -78% shield gain. Meanwhile Helion's Holy Storm and Lunara's Lunar Eclipse scale BREAK damage off Aniimo Level directly.",
+   "affectedUnits": "Sparkelf, Waleetle, Glameep, Hexxin, Helion, Lunara"
+  },
+  {
+   "term": "Cross-Element Puddle Stealing & Turf Upgrades",
+   "category": "Terrain Cross-Over",
+   "tooltipTrap": "Water puddles look like a Water-only mechanic while Turf looks purely defensive.",
+   "realMechanic": "Wind units (Chirpi, Tromber, Cornet, Tubster) cast Leaf Tornado to absorb nearby water puddles for +100% extra damage; Piopiota's Surge absorbs up to 4 puddles to double healing per puddle (and Dark Tide gains extra 15% BREAK DR stacks); Sherro +15 Pact stops puddle consumption. Meanwhile Leafy's Vitality Blooms upgrades Turf directly alongside Seeds of Spring.",
+   "affectedUnits": "Chirpi, Tromber, Cornet, Tubster, Piopiota, Sherro, Leafy"
+  },
+  {
+   "term": "Tooltip Mismatches, 200-Ult Skills & Secret 150% BREAK",
+   "category": "Hidden Label Quirk",
+   "tooltipTrap": "Healing skill names, basic attack numbers, and Sleep tooltips don't always match what they actually do.",
+   "realMechanic": "Gracewing/Flutternym's 'Wind of Regeneration' is categorized as Heal but actually grants a 12% Max HP Shield (Wind of Rejuvenation does the healing). Somniwing's Hypnotic Spores Sleep is completely ineffective vs Grass-type Aniimo. Breaker basic ATKs deal 150% BREAK (even Wind Magical Ranged Tubster), and 200-Ult nukes exist (Rock Smash 260, Florae Descent 240, Ironclad Armament 220).",
+   "affectedUnits": "Gracewing, Flutternym, Somniwing, Tubster, Grizbo, Irisalis, Pawney"
+  },
+  {
+   "term": "Move + Cast Dual-Tax & Forced-Movement Rupture",
+   "category": "DotA-Style Action Tax",
+   "tooltipTrap": "Two separate skills on Whirlbite punish completely opposite player inputs.",
+   "realMechanic": "Whirlbite's Serrated Bite deals 12.5 Might every time the target moves 5m for 10s, while Bone-Splitting Bite deals 12.5 Might every time they basic attack or cast a skill. Stand still and attack -> punished; kite or dodge 5m -> punished (check if Black Hole Domain / pulls proc it!).",
+   "affectedUnits": "Whirlbite, paired with Hexxin / Ekrim / Pawney pulls"
+  },
+  {
+   "term": "Chaos EP Prison, Switch Tax & 0-EP Kick Counters",
+   "category": "Chaos / PvPvE Control",
+   "tooltipTrap": "Overworld dummy builds ignore EP drain and swap punishments, which dominate Chaos Egg Heist.",
+   "realMechanic": "Dewple Rapids Dewdrop pulls and drains -10 EP/s for 6s (-60 EP); Royalby All Shall Bow drains 8-12 EP/s from 5 targets + 3s stun while Puff Lightshot deducts -10 EP on enemy switch; Mesmerowl cuts EP recovery -36%; Water Tornado drains -4 EP/hit; Scorchhowl's 0-EP dodge Kicks inflict 8s Lockdown (Pebble) or 5s Paralysis (Lightning).",
+   "affectedUnits": "Dewple, Dewlop, Royalby, Mesmerowl, Cornet/Tromber, Scorchhowl"
+  },
+  {
+   "term": "Anti-Jump Zones, 7-Pickup Collectibles & Solo-Target Double Heal",
+   "category": "Hidden Environment & Pickup Math",
+   "tooltipTrap": "Jump disables, pickup orbs, and 1-target heal doublers look like fluff text until stacked.",
+   "realMechanic": "Sugarslime's Sugary Gravity slows 50% and BLOCKS jumping for 2s before pulling; Sugartini's Soft Pudding cuts enemy Physical DMG dealt by 50% for 8s; Turbo shakes 7 collectibles (6% HP each = potential Marching Flask ticks); Fragrancier/Dewy Withering Bloom doubles team healing (5% -> 10%) when only 1 target is in range.",
+   "affectedUnits": "Sugarfish, Sugarslime, Sugartini, Turbo, Fragrancier, Dewy"
+  },
+  {
+   "term": "Egg Heist 1-Main + 3 Core-Skill Partner Rule (Feather vs Bell Flip)",
+   "category": "PvE Chaos Egg Heist",
+   "tooltipTrap": "Overworld players assume Slots 2-4 can swap in to cast 100-Ult buffs and wear Auspicious Bell.",
+   "realMechanic": "In Egg Heist & Interlink, Slot 1 is your ONLY piloted fighter; Slots 2-4 strictly cast their fixed Gold-Border Core Skill (blocking 100-Ults like Pudding Storm, Electric Dance Frenzy & Rose Garden). Spirited Feather +15 (20% CDR) cuts Partner Core cooldowns by 20%, whereas Auspicious Bell on 15s-30s Partner CDs takes 90s-180s per 6-cast pity so 20s Luck stacks expire before stacking!",
+   "affectedUnits": "All Slots 2-4 Egg Heist & Holo-Battle Interlink Partners"
+  },
+  {
+   "term": "BINI #9 0-Durability, S2 Core Attributes & Crystal Mine Cavern",
+   "category": "Egg Heist Gear & AI",
+   "tooltipTrap": "Players burn Amplifier durability spamming skills, attack immune Umbral Malevsera guards, or manually hatch trash Ruins Eggs.",
+   "realMechanic": "Basic Attacks, Clones & Ultimates drain 0 Amplifier durability; Lv.60 normalization disables flat Held Item stats while scaling passives to Legendary. S2 Epic/Legendary gear rolls random Core Attributes (DPS / BREAK / Heal) with Skill/DPS/Survival chips, Ruins Eggs instant-sell for Prismana Shell Shards, Crystal Mine Cavern starts flooded (recedes via timer or Tidal Pearls at Altars), Umbral Malevsera guard is damage-immune (halts only while kept on-screen in line-of-sight), and Umbral Turbo (<50% HP) spawns slowing Nimbi.",
+   "affectedUnits": "All Operation: Egg Heist S2 loadouts, Crystal Mine Cavern & BINI #9 modules"
+  },
+  {
+   "term": "[Season 2] Tempestra Fixed 20% Crit Rate Trap & Break-Timer Pause",
+   "category": "Season 2 Hidden Trait",
+   "tooltipTrap": "Players stack Auspicious Bell or Breathbinder Sash Crit Rate on Tempestra because she's a Water Keepsake DPS.",
+   "realMechanic": "Tidal Rhythm fixes Tempestra's Crit Rate at 20% (+40% bonus Crit DMG), potentially wasting Crit Rate gear/buffs - only Slow the Tempo (4 Notes) and Hold the Note (200 Ult, 2s Time Stop + Break-state timer pause) bypass it with guaranteed crits while On the Record deals 35% True DMG.",
+   "affectedUnits": "Tempestra (S2 Keepsake)"
+  },
+  {
+   "term": "[Season 2] Explicit ATK/REGEN Support Caps & Self-Harm Shield Loop",
+   "category": "Season 2 Scaling & Synergy",
+   "tooltipTrap": "Season 2 supports list percentages like 20%-35% or 24%-36% without showing the stat math at a glance.",
+   "realMechanic": "Conchkid (+1.88%/100 ATK up to 35% Amp), Jargoyle (+0.45%/100 ATK per shard up to +54.6% Earth), Streap (+0.12%/100 ATK per Fire stack), and Tempelody/Wavwal (+2.00%/2.40% per 100 REGEN) explicitly scale buff caps off ATK or REGEN. Malevsera's Unmasked 10% self-HP drain feeds Conchkid's Victory Cry (10 ally HP losses) & Vicious Streak (+50% BREAK).",
+   "affectedUnits": "Conchkid, Jargoyle, Tempelody, Wavwal, Streap, Malevsera"
+  },
+  {
+   "term": "[Dec 2026 Patches] v1.2.4168523, v1.2.4192295 & Egg Heist AMA",
+   "category": "Mid-December Patch Notes",
+   "tooltipTrap": "Pre-Dec 17 guides assume Tempestra's Cue the Waves 2nd shot still homes and Frostwingel/Malevsera use launch hitboxes.",
+   "realMechanic": "v1.2.4168523 (Dec 12): Fixed Malevsera damage-immunity logic, enforced Omega Stromp attempt limits, buffed Ocean Resonance collectible values. v1.2.4192295 (Dec 17): Changed Tempestra Cue the Waves 2nd projectile from homing to free-flight, shrank Frostwingel (2.0m/1.0m -> 1.8m/0.4m) & Malevsera collision hitboxes, tweaked Pathfinder Plushie Pummel blueprint, fixed unintended Legendary Held Item pool drops. Dec 18: Tempestra Rift live (99 Echoes of the Sea), Starfrost Wishes (Shining Conchkid Egg), & Polaris AMA (upcoming shared boss drops, weekly loot recovery, crystal-wall removal; no solo self-revive).",
+   "affectedUnits": "Tempestra, Frostwingel, Malevsera, Omega Stromp, Pathfinder (Plushie Pummel), Egg Heist S2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "1. Core Damage Recipe (With Hidden Buckets)",
+   "formula": "Damage = max(0.1 * EffATK, EffATK - DEF) * Might * AdditiveBucket * FinalItemBucket * TraitSkillBucket * RVPark * STAB * (Elem + ResShred) * Break * min(3.0, CritMult)",
+   "details": [
+    "Additive Bucket = 1 + (Item Base + Item Additive + Team Amp)% - suffers diminishing returns when stacked.",
+    "Final Item Bucket = 1 + (Supreme Elixir / Whistle / Finisher Bell)% - multiplies outside Additive Amp.",
+    "Trait & Skill Bucket = separate Final Damage bucket for Aniimo passive traits and skill-specific boosts.",
+    "RES Shred folds directly into the Elemental Type multiplier (Resistant 0.625x | Neutral 1.0x | Super-Effective 1.6x | Dual 2.56x).",
+    "STAB = unlisted 1.1x (+10%) when skill element matches Aniimo element."
+   ]
+  },
+  {
+   "title": "2. Role-Specific Effective ATK & Hidden Exceptions",
+   "formula": "DPS: ATK | Break: ATK + 0.42 × (BREAK − ATK/2), BREAK up to 2.2×ATK | Support/Heal/REGEN: 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (all unconfirmed in game).*",
+   "details": [
+    "Break: Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK (unconfirmed in game).*",
+    "Support/Heal/REGEN: 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).*",
+    "Support ATK Exceptions: Tromber, Luminelle, Eklue, Melloblum, Panpiota use ATK directly when it exceeds the level-based floor (unconfirmed in game).*"
+   ]
+  },
+  {
+   "title": "3. Wild Variant & Egg Heist Odds",
+   "formula": "Umbral: 1/3,000 (~0.033%) | Sparkling: 1/20,000 (0.005%) | Chaos Prismana Egg: ~3.5% (25/717)",
+   "details": [
+    "Umbral guarantees Perfect rating on its 2 recommended Potential stats, cannot form-change, and loses coat if evolved.",
+    "Prismatic Chest hit rate in Chaos Egg Heist: 17.5% across 1,063 tracked openings.",
+    "Season 2 rollover: Eggs, Collectibles, Relics, and Eggshell Coins carry over; retained Mysterious/Umbral/Ruins eggs gain S2 pool access."
+   ]
+  },
+  {
+   "title": "4. Base Stat Growth Reference (aniimotools.dev / Aniimo Companion)",
+   "formula": "Stat = (floor((base + add) * (1 + 0.008 * Pot) / div * (6 * Lv + 35 + 1.8 * levelBonus) * mult) + flat) * (1 + 0.04 * floor(Pot / 4) + pct)",
+   "details": [
+    "levelBonus(Lv) = a * (3 * a + 20) / 50 where a = min(max(Lv - 60, 0), 10) for HP, ATK, P.DEF, M.DEF (0 for BREAK and REGEN).",
+    "Params (add, div, mult): HP (20, 120, 20), ATK (0, 120, 1), BREAK (0, 100, 1), P.DEF (0, 80, 0.5), M.DEF (0, 80, 0.5), REGEN (0, 90, 0.5).",
+    "Synced Vilefox Box pets in data/vilefox-box.js use FunPlus API acquired_property (live in-game stats including stage, personality, and research bonuses) instead of unbuffed base stats."
+   ]
+  }
+ ],
+ "toTest": [
+  {
+   "id": "test-rookey-irisalis",
+   "category": "Ally Ricochet",
+   "title": "Rookey Bouncy Sling vs Irisalis Clones",
+   "setup": "Rookey (Bouncy Sling) + Irisalis (Irisalis Shadow + Florae Descent + +15 Pact)",
+   "question": "Do Iris Clones count as allied bounce targets near a single boss? Can Rookey bounce back onto the boss for multi-hits, and what is the exact missing bounce cap?"
+  },
+  {
+   "id": "test-rookey-tuckin",
+   "category": "Ally Ricochet",
+   "title": "Rookey Bouncy Sling vs Tuckin Hummin Swarm",
+   "setup": "Rookey (Bouncy Sling) + Tuckin (Noisy Strikes / Haunting Choir blinking Hummins onto target)",
+   "question": "Because Hummins have real HP bars and blink directly onto the enemy, do they act as allied pinball bumpers in 1v1 - and do teammates take damage?"
+  },
+  {
+   "id": "test-rookey-avenging-ally",
+   "category": "Friendly Fire Proc",
+   "title": "Rookey Ally-Ricochet Triggering Avenging Gear / Minespine?",
+   "setup": "Rookey (Bouncy Sling) + Minespine (+15 Pact Seismic Wave) or ally holding Avenging Gear",
+   "question": "Pure RO friendly-fire check: when Bouncy Sling ricochets off your own teammate, does it trigger Counter Mark (+30% BREAK / +10 EP) or Minespine's 1s hit shockwave?"
+  },
+  {
+   "id": "test-rainbow-feather-clones",
+   "category": "Clone Entity Tag",
+   "title": "Floral Rainbow Feather on Inferlupa & Luminelle Clones",
+   "setup": "Inferlupa (Blazing Wolf Assault w/ Super Armor) & Luminelle (Swift Retreat jellyfish) + Floral Rainbow Feather +10/+15",
+   "question": "Do Inferlupa's wolf clones or Luminelle's jellyfish clone trigger Floral Rainbow Feather's +5 EP / +5 Ult summon proc and +8% Amp/Crit stacks?"
+  },
+  {
+   "id": "test-leaf-tornado-sherro",
+   "category": "Cross-Element Puddle",
+   "title": "Wind Leaf Tornado vs Sherro +15 Pact Puddle Lock",
+   "setup": "Cornet or Tromber (Leaf Tornado) + Thunderstorm Sherro (+15 Pact) / Hydro Roll puddles",
+   "question": "Does Sherro's +15 Pact stop Leaf Tornado from deleting puddles when Wind absorbs them for +100% extra damage, or does only Sherro's absorption keep puddles?"
+  },
+  {
+   "id": "test-owl-marching-flask",
+   "category": "Heal-to-EP Loop",
+   "title": "5-Bounce Wind Bomb Therapy & Seeds of Spring vs Marching Flask",
+   "setup": "Mesmerowl/Hypnowl (+15 Marching Flask, REGEN > 15) + Leafy Turf + Seeds of Spring",
+   "question": "Does every return heal bounce (up to 5x) on Wind Bomb Therapy roll Marching Flask's 40% +10 EP proc independently, and does Seeds of Spring tick 1s proc rolls on Turf?"
+  },
+  {
+   "id": "test-piopiota-surge-math",
+   "category": "Tooltip Math",
+   "title": "Piopiota Surge 4-Puddle Heal Formula (64% vs 16%)",
+   "setup": "Piopiota (Surf 4 puddles -> Surge) on damaged squad",
+   "question": "Does absorbing 4 puddles with Surge double exponentially (4% -> 8% -> 16% -> 32% -> 64% Max HP) or stack linearly (16%/20%)?"
+  },
+  {
+   "id": "test-glynsera-water-interference",
+   "category": "Element Collision",
+   "title": "Water Puddles vs Umbral Glynsera Ice Stacks",
+   "setup": "Umbral Glynsera (Omenbone Flute +15) + Sugartini (Sugarfish Wave) standing on Hydro Roll / Surf puddles",
+   "question": "Verify on a boss whether nearby puddles tick Water Debuff fast enough to overwrite/strip Ice Debuff stacks from Frost Tail Strike & Biting Wind."
+  },
+  {
+   "id": "test-panpanta-echo-cap",
+   "category": "Exception & Cap",
+   "title": "Panpanta Splash Shield 0.5s Echo & 300% Crit Hard Cap",
+   "setup": "Panpanta (Splash Shield + Ferocious Fang vs Empty) + Melloblum Rose Garden +84% Grass Crit DMG + Heartseeker",
+   "question": "Verify Panpanta's 0.5s echo scales off full ATK (Support ATK exception) and confirm whether total Crit DMG clamps strictly at 3.00x (300%)."
+  },
+  {
+   "id": "test-whirlbite-pull-rupture",
+   "category": "Pull / Rupture Test",
+   "title": "Whirlbite Serrated Bite vs Forced Pulls (Black Hole / Hook)",
+   "setup": "Whirlbite (Serrated Bite + Bone-Splitting Bite) + Hexxin (Black Hole Domain) or Ekrim (Guilty Hook)",
+   "question": "Does forced displacement (pulling/knocking an enemy 5m) trigger Serrated Bite's 12.5 Might move-tax damage, or only voluntary walking/dashing?"
+  },
+  {
+   "id": "test-turbo-collectibles-flask",
+   "category": "Pickup Proc Test",
+   "title": "Turbo 7 Collectibles vs Marching Flask (+10 EP Procs)",
+   "setup": "Turbo (Collectible Drop Ult = 7 pickups of 6% HP) wearing Marching Flask +15 (REGEN > 15)",
+   "question": "Does walking over Turbo's 7 healing collectibles roll Marching Flask's 40% +10 EP trigger independently per pickup (~28 EP average)?"
+  },
+  {
+   "id": "test-chaos-ep-prison-soft-pudding",
+   "category": "Chaos Egg Heist",
+   "title": "Chaos EP-Drain Stack & Soft Pudding -50% Phys Reduction",
+   "setup": "Royalby (Puff Lightshot + Crown) + Dewple (Rapids Dewdrop) + Mesmerowl (Wind Blade Strikes) / Sugartini (Soft Pudding)",
+   "question": "Check how hard -60 EP drain + -36% EP recovery + -10 EP switch tax locks Chaos targets, and whether Soft Pudding halves Alpha Physical Ult damage."
+  },
+  {
+   "id": "test-tempestra-crit-lock",
+   "category": "Season 2 Trait",
+   "title": "[S2] Tempestra Fixed 20% Crit Rate vs Breathbinder / Eklue",
+   "setup": "Tempestra (Tidal Rhythm) wearing Breathbinder Sash / Auspicious Bell + Eklue Detect Weakness",
+   "question": "Verify whether Tidal Rhythm hard-locks Tempestra at 20% Crit Rate (ignoring +99% Sash / +10% Bell) and whether Break-timer pause extends the 2.5x vulnerability window for teammates."
+  },
+  {
+   "id": "test-malevsera-conchkid-hp-loss",
+   "category": "Season 2 Loop",
+   "title": "[S2] Malevsera Unmasked Self-Drain -> Conchkid Victory Cry",
+   "setup": "Malevsera (Unmasked 10% HP/cast) + Conchkid (Victory Cry + Winter's Howl) + Wavwal (Cold Current)",
+   "question": "Confirm whether Malevsera's self-inflicted 10% HP/shield loss per cast counts toward Conchkid's 10-HP-loss Victory Cry shield trigger."
+  },
+  {
+   "id": "test-tempelody-gachapus-tidal-echo",
+   "category": "Season 2 EP Loop",
+   "title": "[S2] Gachapus Bubble Barrage Crits -> Tempelody Tidal Echo",
+   "setup": "Gachapus (Fission Needles) + Tempelody (Tidal Echo + Breaking Wave Coraldune puddles)",
+   "question": "Confirm if rapid Water crits from Bubble Barrage cap Tempelody's 6 Wavenotes almost instantly for +43.2 EP refunds per cast."
+  }
+ ],
+ "bucketColors": {
+  "Additive": "#f59e0b",
+  "Multiplicative": "#a855f7",
+  "Crit Scaling": "#f43f5e",
+  "CDR": "#06b6d4",
+  "Break": "#fb923c",
+  "Defensive": "#10b981",
+  "Elemental / RV Park": "#38bdf8",
+  "Summon / Clone": "#818cf8",
+  "Energy / Utility": "#eab308",
+  "Combat Cap": "#ec4899"
+ },
+ "chartPresets": [
+  {
+   "id": "max-percentage-caps-clean",
+   "title": "Max Percentage Caps (RV Park & Held Items)",
+   "subtitle": "Non-truncated breakdown color-coded by damage/stat bucket",
+   "type": "horizontalBar",
+   "unit": "%",
+   "sort": "desc",
+   "rows": [
+    {
+     "label": "Explosive Gloves (+10, 100 EP)",
+     "value": 95,
+     "bucket": "Additive",
+     "note": "Additive Amp"
+    },
+    {
+     "label": "Supreme Elixir (+15 Max)",
+     "value": 80,
+     "bucket": "Multiplicative",
+     "note": "50% Core + 30% HP/DEF"
+    },
+    {
+     "label": "Finisher Bell (+10 Max <30% HP)",
+     "value": 50,
+     "bucket": "Multiplicative",
+     "note": "Final DMG"
+    },
+    {
+     "label": "Ferocious Fang (ATK >15)",
+     "value": 40,
+     "bucket": "Additive",
+     "note": "20% Base + 20% T2"
+    },
+    {
+     "label": "Heartseeker Pendant (6 Stacks)",
+     "value": 30,
+     "bucket": "Crit Scaling",
+     "note": "Crit DMG (+100% Proc)"
+    },
+    {
+     "label": "Vanguard's Whistle (>90% HP)",
+     "value": 30,
+     "bucket": "Multiplicative",
+     "note": "Final DMG + Auto-Crit"
+    },
+    {
+     "label": "Floral Rainbow Feather (Clones)",
+     "value": 30,
+     "bucket": "Summon / Clone",
+     "note": "+24% Amp/Crit at 3x"
+    },
+    {
+     "label": "+15 Legendary Base Stat",
+     "value": 20,
+     "bucket": "Additive",
+     "note": "Global Base"
+    },
+    {
+     "label": "Spirited Feather (REGEN >15)",
+     "value": 20,
+     "bucket": "CDR",
+     "note": "Cooldown Reduction"
+    },
+    {
+     "label": "Gargantuan Horn (BREAK >15)",
+     "value": 20,
+     "bucket": "Break",
+     "note": "BREAK Stat"
+    },
+    {
+     "label": "Giant Tortoise Shell (DEF >15)",
+     "value": 15,
+     "bucket": "Defensive",
+     "note": "DMG Reduction / Type"
+    },
+    {
+     "label": "Auspicious Bell (5x Luck)",
+     "value": 10,
+     "bucket": "Energy / Utility",
+     "note": "Team Crit Rate"
+    },
+    {
+     "label": "RV Park Max (All 9 Elements)",
+     "value": 7,
+     "bucket": "Elemental / RV Park",
+     "note": "+2% Reg + 5% Pure"
+    }
+   ]
+  },
+  {
+   "id": "additive-vs-multiplicative-curve",
+   "title": "The Multiplier Trap: Additive vs. Final Damage Gain",
+   "subtitle": "Real % DPS gain over baseline as existing Team/Base Damage Amp increases",
+   "type": "line",
+   "unit": "%",
+   "xLabel": "Existing Additive Damage Amp (%)",
+   "series": [
+    {
+     "name": "Supreme Elixir (+50% Final DMG)",
+     "color": "#a855f7",
+     "points": [
+      {
+       "x": 0,
+       "y": 50
+      },
+      {
+       "x": 20,
+       "y": 50
+      },
+      {
+       "x": 40,
+       "y": 50
+      },
+      {
+       "x": 60,
+       "y": 50
+      },
+      {
+       "x": 80,
+       "y": 50
+      },
+      {
+       "x": 100,
+       "y": 50
+      },
+      {
+       "x": 120,
+       "y": 50
+      },
+      {
+       "x": 140,
+       "y": 50
+      }
+     ]
+    },
+    {
+     "name": "Finisher Bell (+30% Core Final DMG)",
+     "color": "#ec4899",
+     "points": [
+      {
+       "x": 0,
+       "y": 30
+      },
+      {
+       "x": 20,
+       "y": 30
+      },
+      {
+       "x": 40,
+       "y": 30
+      },
+      {
+       "x": 60,
+       "y": 30
+      },
+      {
+       "x": 80,
+       "y": 30
+      },
+      {
+       "x": 100,
+       "y": 30
+      },
+      {
+       "x": 120,
+       "y": 30
+      },
+      {
+       "x": 140,
+       "y": 30
+      }
+     ]
+    },
+    {
+     "name": "Ferocious Fang (+40% Additive Amp)",
+     "color": "#f59e0b",
+     "points": [
+      {
+       "x": 0,
+       "y": 40
+      },
+      {
+       "x": 20,
+       "y": 33.3
+      },
+      {
+       "x": 40,
+       "y": 28.6
+      },
+      {
+       "x": 60,
+       "y": 25
+      },
+      {
+       "x": 80,
+       "y": 22.2
+      },
+      {
+       "x": 100,
+       "y": 20
+      },
+      {
+       "x": 120,
+       "y": 18.2
+      },
+      {
+       "x": 140,
+       "y": 16.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explosive-gloves-ep-scaling",
+   "title": "Explosive Gloves: Damage Amp Scaling by Held EP",
+   "subtitle": "Base Core (+5%/10 EP) vs Tier 1 +10 (+7.5%/10 EP) with +20% Legendary Base",
+   "type": "line",
+   "unit": "%",
+   "xLabel": "Currently Held EP",
+   "series": [
+    {
+     "name": "Tier 1 (+10/+15): +20% Base + 7.5%/10 EP",
+     "color": "#f59e0b",
+     "points": [
+      {
+       "x": 0,
+       "y": 20
+      },
+      {
+       "x": 20,
+       "y": 35
+      },
+      {
+       "x": 40,
+       "y": 50
+      },
+      {
+       "x": 60,
+       "y": 65
+      },
+      {
+       "x": 80,
+       "y": 80
+      },
+      {
+       "x": 100,
+       "y": 95
+      }
+     ]
+    },
+    {
+     "name": "Base (+0/+5): +10% Base + 5%/10 EP",
+     "color": "#38bdf8",
+     "points": [
+      {
+       "x": 0,
+       "y": 10
+      },
+      {
+       "x": 20,
+       "y": 20
+      },
+      {
+       "x": 40,
+       "y": 30
+      },
+      {
+       "x": 60,
+       "y": 40
+      },
+      {
+       "x": 80,
+       "y": 50
+      },
+      {
+       "x": 100,
+       "y": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "global-combat-hard-caps",
+   "title": "Global Combat Multipliers & Hard Caps",
+   "subtitle": "Verified engine thresholds, elemental multipliers, and mitigation floors",
+   "type": "horizontalBar",
+   "unit": "%",
+   "sort": "desc",
+   "rows": [
+    {
+     "label": "Crit Damage Hard Cap (3.0x)",
+     "value": 300,
+     "bucket": "Crit Scaling",
+     "note": "min(3.0, critMult)"
+    },
+    {
+     "label": "Dual-Type Double Weakness (2.56x)",
+     "value": 256,
+     "bucket": "Elemental / RV Park",
+     "note": "1.6 x 1.6"
+    },
+    {
+     "label": "Break Stun Vulnerability (2.5x)",
+     "value": 250,
+     "bucket": "Break",
+     "note": "Auto-Crit vs Alpha"
+    },
+    {
+     "label": "Super-Effective Matchup (1.6x)",
+     "value": 160,
+     "bucket": "Elemental / RV Park",
+     "note": "Single Weakness"
+    },
+    {
+     "label": "Same-Type Attack Bonus (STAB)",
+     "value": 110,
+     "bucket": "Elemental / RV Park",
+     "note": "1.1x"
+    },
+    {
+     "label": "Max Defense Mitigation Cap",
+     "value": 90,
+     "bucket": "Defensive",
+     "note": "10% Punch-Through Floor"
+    }
+   ]
+  },
+  {
+   "id": "squad-potential-doubling-audit",
+   "title": "My Nova Umbrals: >15 Potential Doubling Audit",
+   "subtitle": "Base Potential vs Effective Potential with +10 Held Item (+2 Potential)",
+   "type": "groupedBar",
+   "unit": "",
+   "groups": [
+    "Glynsera ATK",
+    "Glynsera REGEN",
+    "Sherro ATK",
+    "Sherro REGEN"
+   ],
+   "series": [
+    {
+     "name": "Base Roll",
+     "color": "#38bdf8",
+     "values": [
+      18,
+      15,
+      15,
+      18
+     ]
+    },
+    {
+     "name": "With +10 Item (+2 Pot)",
+     "color": "#a855f7",
+     "values": [
+      20,
+      17,
+      17,
+      20
+     ]
+    },
+    {
+     "name": "Doubling Threshold (>15)",
+     "color": "#10b981",
+     "values": [
+      16,
+      16,
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "role-scaling-hidden-terms",
+   "title": "Hidden Effective ATK Scaling by Role (Lv. 65)",
+   "subtitle": "Exposing 7 × min(Level,60) + 0.3 × ATK Support rule, Break = ATK + 0.42 × (BREAK − ATK/2), and Support ATK exceptions (all unconfirmed in game)*",
+   "type": "horizontalBar",
+   "unit": "",
+   "sort": "desc",
+   "rows": [
+    {
+     "label": "Standard DPS (Glynsera ATK)",
+     "value": 920,
+     "bucket": "Additive",
+     "note": "100% ATK"
+    },
+    {
+     "label": "Break (ATK + 0.42 × (1080 − 620/2))",
+     "value": 943.4,
+     "bucket": "Break",
+     "note": "BREAK 1080 < 2.2×620=1364, no cap; beats 620 ATK"
+    },
+    {
+     "label": "Tromber Support ATK Exception",
+     "value": 780,
+     "bucket": "Summon / Clone",
+     "note": "ATK beats level floor (654)"
+    },
+    {
+     "label": "Support Lv.60+ (450 ATK)",
+     "value": 555,
+     "bucket": "Defensive",
+     "note": "7×60 + 0.3×450; unconfirmed in game"
+    }
+   ]
+  }
+ ],
+ "teamUnits": [
+  {
+   "id": "umbral-glynsera",
+   "name": "Umbral Glynsera (Nova)",
+   "element": "Ice",
+   "role": "DPS",
+   "tags": [
+    "Ice",
+    "DebuffConsumer",
+    "Pact10to5",
+    "DebuffStacker"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "18 ATK / 15 REGEN. +15 Pact cuts Frost Tail Strike Ice stack cost 10 -> 5, fueling Omenbone Flute & Biting Wind."
+  },
+  {
+   "id": "umbral-thunderstorm-sherro",
+   "name": "Umbral Thunderstorm Sherro (Nova)",
+   "element": "Water",
+   "role": "DPS",
+   "tags": [
+    "Water",
+    "PuddleMaker",
+    "PuddleKeeperPact"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "15 ATK / 18 REGEN (Water L3 + Electric L2). +15 Pact keeps water puddles intact (+30% Might +15% Amp)."
+  },
+  {
+   "id": "sugartini",
+   "name": "Sugartini",
+   "element": "Ice",
+   "role": "Support",
+   "tags": [
+    "Ice",
+    "DebuffStacker",
+    "Healer"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Ice",
+    "elemBoostPct": 56
+   },
+   "keyMechanic": "Pudding Storm gives +32%-56% Ice Boost (30s); Sugarfish Wave spawns 6 Sugarfish (+12 Ice stacks); Cream Heal restores 8% Max HP."
+  },
+  {
+   "id": "erlath",
+   "name": "Erlath",
+   "element": "Water",
+   "role": "Support",
+   "tags": [
+    "Water",
+    "PuddleAbsorber",
+    "EPBattery"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Water",
+    "elemBoostPct": 28
+   },
+   "keyMechanic": "Crazy Bubbles gives +16%-28% Water DMG (30s); Bubbles restores 4-7 EP per bubble + 10 EP on puddle absorb."
+  },
+  {
+   "id": "glacy",
+   "name": "Glacy",
+   "element": "Water",
+   "role": "Support",
+   "tags": [
+    "Water",
+    "Healer"
+   ],
+   "teamBuffs": {
+    "teamAmpPct": 15
+   },
+   "keyMechanic": "Glimmer Shot gives +15% whole-team Damage (20s); Spring of Life heals 36% Max HP over 6s."
+  },
+  {
+   "id": "jaguaraun",
+   "name": "Jaguaraun",
+   "element": "Lightning",
+   "role": "Break",
+   "tags": [
+    "Lightning",
+    "BasicTagOverride",
+    "Overcharge"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Overcharged Thunder Rush Claw (70 Might x2) counts as Basic Attack Damage (inherits Fission Needles & Lightning Surge)."
+  },
+  {
+   "id": "gachapus",
+   "name": "Gachapus",
+   "element": "Water",
+   "role": "DPS",
+   "tags": [
+    "Water",
+    "Dark",
+    "BasicTagOverride"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Bubble Barrage (140 Might) counts as Basic Attack Damage; Rigged Draw adds +200% DMG & 1.5x area."
+  },
+  {
+   "id": "luminelle",
+   "name": "Luminelle",
+   "element": "Lightning",
+   "role": "SupportAtk",
+   "tags": [
+    "Lightning",
+    "BasicBuffer",
+    "SupportAtkException"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Lightning",
+    "elemBoostPct": 35,
+    "basicAtkDmgPct": 49,
+    "breakEffPct": 28
+   },
+   "keyMechanic": "Hidden Support ATK Exception. Lightning Surge gives +28%-49% Basic DMG & +16%-28% BREAK; Self-Destruction adds +20%-35% Lightning Boost."
+  },
+  {
+   "id": "fragrancier",
+   "name": "Fragrancier",
+   "element": "Dark",
+   "role": "Support",
+   "tags": [
+    "Dark",
+    "BasicBuffer"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Dark",
+    "elemBoostPct": 35,
+    "basicAtkDmgPct": 50
+   },
+   "keyMechanic": "Fragrance Bomb gives +20%-35% Dark Boost; Secret Fragrance Mark adds +50% Dark Basic Attack DMG."
+  },
+  {
+   "id": "eklue",
+   "name": "Eklue",
+   "element": "Wind",
+   "role": "SupportAtk",
+   "tags": [
+    "Wind",
+    "CritResShred",
+    "SupportAtkException"
+   ],
+   "teamBuffs": {
+    "resShredElement": "Wind",
+    "resShredPct": 35,
+    "critResShredPct": 21
+   },
+   "keyMechanic": "Hidden Support ATK Exception. Reduces enemy CRIT Resistance by 12%-21% & Wind RES by 20%-35%."
+  },
+  {
+   "id": "cornet",
+   "name": "Cornet",
+   "element": "Wind",
+   "role": "DPS",
+   "tags": [
+    "Wind",
+    "MovementBuff",
+    "LeafTornado"
+   ],
+   "teamBuffs": {
+    "movementBuff": true
+   },
+   "keyMechanic": "Avian Harmony Ensemble (179 Might) expands AoE with 3 Movement buffs; Leaf Tornado absorbs nearby puddles for +100% extra DMG; +15 Pact cuts EP cost 8% per Symphony."
+  },
+  {
+   "id": "tromber",
+   "name": "Tromber",
+   "element": "Wind",
+   "role": "SupportAtk",
+   "tags": [
+    "Wind",
+    "MovementBuff",
+    "SupportAtkException",
+    "LeafTornado"
+   ],
+   "teamBuffs": {
+    "movementBuff": true,
+    "elemBoostElement": "Wind",
+    "elemBoostPct": 25,
+    "resShredElement": "Wind",
+    "resShredPct": 15,
+    "critDmgPct": 49
+   },
+   "keyMechanic": "Support ATK Exception: scales off ATK directly when it exceeds 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game).* Waltz gives +28%-49% Crit DMG (+30% w/ 3 Movements); Leaf Tornado absorbs puddles for +100% DMG; Spiral Blade -15% Wind RES."
+  },
+  {
+   "id": "chirpi",
+   "name": "Chirpi",
+   "element": "Wind",
+   "role": "Support",
+   "tags": [
+    "Wind",
+    "MovementBuff",
+    "LeafTornado"
+   ],
+   "teamBuffs": {
+    "movementBuff": true
+   },
+   "keyMechanic": "March provides Movement-series heal (0.8% HP/s), enables the +30% 3-Movement Resonance bonus, and Leaf Tornado absorbs puddles for +100% DMG."
+  },
+  {
+   "id": "royalby",
+   "name": "Royalby",
+   "element": "Wind",
+   "role": "Support",
+   "tags": [
+    "Wind",
+    "DomainTrigger",
+    "EPSteal",
+    "ChaosEPDrain"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Queen's Domain triggers on Wind switch-ins (0.5s ICD); Crown siphons 8-12 EP/s from 5 targets + 3s stun; Puff Lightshot taxes -10 EP on enemy switch."
+  },
+  {
+   "id": "stellarys",
+   "name": "Stellarys",
+   "element": "Dark",
+   "role": "DPS",
+   "tags": [
+    "Dark",
+    "CloneUser",
+    "CloneCancelRisk"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Shadow Magic clones (20% DMG) + 15% Shooting Stars amp. Caution: casting actives too fast deletes active clones."
+  },
+  {
+   "id": "irisalis",
+   "name": "Irisalis",
+   "element": "Grass",
+   "role": "DPS",
+   "tags": [
+    "Grass",
+    "CloneUser",
+    "SelfRevive"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "3-min passive self-revive; +15 Pact spawns extra clones on clone attack, looping Floral Rainbow Feather (+5 EP/Ult per summon)."
+  },
+  {
+   "id": "somniwing",
+   "name": "Somniwing",
+   "element": "Grass",
+   "role": "RegenScaler",
+   "tags": [
+    "Grass",
+    "RegenScaler",
+    "SleepCC",
+    "EPBattery"
+   ],
+   "teamBuffs": {
+    "sleepVulnPct": 25,
+    "epRecoveryPct": 36
+   },
+   "keyMechanic": "REGEN Scaler follows 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).* Sleeps non-Grass targets (+25% DMG taken); Ethereal Light Wave boosts team EP regen +24%-36%."
+  },
+  {
+   "id": "dreaple",
+   "name": "Dreaple",
+   "element": "Dark",
+   "role": "Support",
+   "tags": [
+    "Dark"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Dark",
+    "elemBoostPct": 35
+   },
+   "keyMechanic": "Dream Blast boosts team Dark Damage by 20%-35% (30s) and stacks Drowsiness."
+  },
+  {
+   "id": "melloblum",
+   "name": "Melloblum",
+   "element": "Grass",
+   "role": "SupportAtk",
+   "tags": [
+    "Grass",
+    "CritDMGBuffer",
+    "SupportAtkException"
+   ],
+   "teamBuffs": {
+    "critDmgPct": 84
+   },
+   "keyMechanic": "Support ATK Exception: scales off ATK directly when it exceeds 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game).* Rose Garden grants +70%-84% Grass Crit DMG (30s); Thorny Blessing procs thorns on Grass crits."
+  },
+  {
+   "id": "glameep",
+   "name": "Glameep",
+   "element": "Grass",
+   "role": "Support",
+   "tags": [
+    "Grass",
+    "ShieldSteal"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Grass",
+    "elemBoostPct": 15,
+    "resShredElement": "Grass",
+    "resShredPct": 14
+   },
+   "keyMechanic": "Reduces Grass RES 8%-14%, gives Grass allies +15% DMG at Energy Full, doubles Bubble Shield (14%), and steals 80% of enemy shields."
+  },
+  {
+   "id": "leafy",
+   "name": "Leafy",
+   "element": "Grass",
+   "role": "Support",
+   "tags": [
+    "Grass",
+    "EPBattery",
+    "Turf"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Grass",
+    "elemBoostPct": 15
+   },
+   "keyMechanic": "Vitality Blooms restores 2.4-3.6 EP/s + 1% HP/s to Grass allies; Lotus Bloom heals 15% & adds +15% Grass Boost."
+  },
+  {
+   "id": "crocobask",
+   "name": "Crocobask",
+   "element": "Grass",
+   "role": "DPS",
+   "tags": [
+    "Grass",
+    "DamageReduction"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Grass",
+    "elemBoostPct": 28
+   },
+   "keyMechanic": "Deepwater Croc King grants +16%-28% Grass Boost (30s) & triggers Withered Wood blasts every 5 Grass hits."
+  },
+  {
+   "id": "infergon",
+   "name": "Infergon",
+   "element": "Fire",
+   "role": "DPS",
+   "tags": [
+    "Fire",
+    "DebuffStacker"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Hot/Lava Breath stack 8 Fire Debuff; +15 Pact adds Sweeping Breath & raises Fire Debuff cap 8 -> 12."
+  },
+  {
+   "id": "magmarex",
+   "name": "Magmarex",
+   "element": "Fire",
+   "role": "Break",
+   "tags": [
+    "Fire",
+    "FireRemoverWithoutPact"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Burning Sun gains +2% DMG per Fire stack; +15 Pact prevents removing Fire Debuff stacks from targets."
+  },
+  {
+   "id": "flamerion",
+   "name": "Flamerion",
+   "element": "Fire",
+   "role": "RegenScaler",
+   "tags": [
+    "Fire",
+    "RegenScaler",
+    "DebuffStacker",
+    "EPBattery"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "REGEN Scaler follows 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game).* Drops 12 Fire stacks & restores up to 43.2 EP via Phantom Barrage."
+  },
+  {
+   "id": "sparkelf",
+   "name": "Sparkelf",
+   "element": "Fire",
+   "role": "Support",
+   "tags": [
+    "Fire",
+    "ShieldBreaker"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Fire",
+    "elemBoostPct": 48
+   },
+   "keyMechanic": "Inspiration (+15%-18% Fire) + Keep the Fire Bolt Going (+25%-30% Fire); Leaping Sparks makes shielded enemies take +100% DMG."
+  },
+  {
+   "id": "waleetle",
+   "name": "Waleetle",
+   "element": "Earth",
+   "role": "DPS",
+   "tags": [
+    "Earth",
+    "ShieldBreaker"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Darkwheel Slash deals +400% (5x) damage to shields; +15 Pact reduces Sandstorm Spin drain 10 -> 8 EP/s."
+  },
+  {
+   "id": "hexxin",
+   "name": "Hexxin",
+   "element": "Dark",
+   "role": "Break",
+   "tags": [
+    "Dark",
+    "AntiHeal",
+    "AntiShield",
+    "PullUser"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Malicious Outburst & Oozing Malice cut enemy shields & healing received by 44%-78% (20s) + Black Hole Domain pull."
+  },
+  {
+   "id": "jeburst",
+   "name": "Jeburst",
+   "element": "Water",
+   "role": "Break",
+   "tags": [
+    "Water",
+    "AntiHeal"
+   ],
+   "teamBuffs": {
+    "resShredElement": "Water",
+    "resShredPct": 15,
+    "breakEffPct": 25
+   },
+   "keyMechanic": "Darkwing Spin cuts enemy healing by 70%; Aqua Wing Spin shreds Water RES 15%; Waterfall Pool +25% BREAK."
+  },
+  {
+   "id": "ekrim",
+   "name": "Ekrim",
+   "element": "Dark",
+   "role": "Break",
+   "tags": [
+    "Dark",
+    "BreakSteal"
+   ],
+   "teamBuffs": {
+    "breakEffPct": 20
+   },
+   "keyMechanic": "Honor Among Thieves steals 20% BREAK Efficiency (20s); Flamewing Slash locks targets for 20s."
+  },
+  {
+   "id": "fenmane",
+   "name": "Fenmane",
+   "element": "Lightning",
+   "role": "DPS",
+   "tags": [
+    "Lightning",
+    "ThunderField"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Thunder Field triggers extra Lightning hits every 0.2s; Thunder Imprint banks 8s of damage + explodes for +100% at 10 stacks."
+  },
+  {
+   "id": "dazmand",
+   "name": "Dazmand",
+   "element": "Lightning",
+   "role": "DPS",
+   "tags": [
+    "Lightning",
+    "MultiHitLightning"
+   ],
+   "teamBuffs": {
+    "critRatePct": 35
+   },
+   "keyMechanic": "Lightning Storm hits 12x (feeding Thunder Field 0.2s procs); Thunder Sweep gives whole team +20%-35% Lightning Crit Rate."
+  },
+  {
+   "id": "besauce",
+   "name": "Besauce",
+   "element": "Lightning",
+   "role": "Support",
+   "tags": [
+    "Lightning",
+    "EPBattery"
+   ],
+   "teamBuffs": {
+    "resShredElement": "Lightning",
+    "resShredPct": 42
+   },
+   "keyMechanic": "Electric Dance Frenzy shreds Lightning RES by 24%-42% (30s); Charged Geyser restores 15 EP + 0.8-1.2 EP/s."
+  },
+  {
+   "id": "grizbo",
+   "name": "Grizbo",
+   "element": "Earth",
+   "role": "DPS",
+   "tags": [
+    "Earth",
+    "ClawMark"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Applies 6 Claw Marks (Rock Smash 260 Might Ult), detonates for +10% Might/stack + 2s stun; +15 Pact retains 50% stacks."
+  },
+  {
+   "id": "coraliz",
+   "name": "Coraliz",
+   "element": "Earth",
+   "role": "Support",
+   "tags": [
+    "Earth",
+    "CoralSpike",
+    "EPBattery"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Coral Spike Growth deals 3 Might bonus damage & restores 0.8-1.2 EP per Earth hit (up to 36 EP)."
+  },
+  {
+   "id": "minespine",
+   "name": "Minespine",
+   "element": "Earth",
+   "role": "Break",
+   "tags": [
+    "Earth",
+    "EarthPulse"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Seismic Wave pulses Earth shockwaves every 1s for 8s (extra shockwaves when hit w/ +15 Pact), feeding Coral Spike."
+  },
+  {
+   "id": "bouldus",
+   "name": "Bouldus",
+   "element": "Earth",
+   "role": "DPS",
+   "tags": [
+    "Earth"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Clay Ball applies Disintegration; Boulder Blast + Rock Tackle generate 10 Rock Piles."
+  },
+  {
+   "id": "helion",
+   "name": "Helion",
+   "element": "Light",
+   "role": "DPS",
+   "tags": [
+    "Light",
+    "Transform"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Transforms into Soleon (+15% Amp + Ring of Golden Sun +30% Bombardment); +15 Pact heals 4% & 75% chance keep Solar Halo."
+  },
+  {
+   "id": "lunara",
+   "name": "Lunara",
+   "element": "Light",
+   "role": "DPS",
+   "tags": [
+    "Light",
+    "Transform"
+   ],
+   "teamBuffs": {
+    "resShredElement": "Light",
+    "resShredPct": 15
+   },
+   "keyMechanic": "Transforms into Fennelun (+15% Amp), shreds -15% Light RES (Fox Mark); +15 Pact pulls & doubles Moon Impact AoE."
+  },
+  {
+   "id": "turbo",
+   "name": "Turbo",
+   "element": "Wind",
+   "role": "Support",
+   "tags": [
+    "Wind",
+    "Dark"
+   ],
+   "teamBuffs": {
+    "teamAmpPct": 30,
+    "breakEffPct": 30,
+    "elemBoostElement": "Dark",
+    "elemBoostPct": 36
+   },
+   "keyMechanic": "Shrouded in Mist boosts team DMG & BREAK by +30% and Dark DMG by +30%-36%, plus drops 7 healing collectibles."
+  },
+  {
+   "id": "gracewing",
+   "name": "Gracewing",
+   "element": "Wind",
+   "role": "Support",
+   "tags": [
+    "Wind",
+    "OffFieldCleanse",
+    "Healer"
+   ],
+   "teamBuffs": {
+    "epRecoveryPct": 20
+   },
+   "keyMechanic": "Phantom Dance auto-cleanses from off-field; Purifying Dance +20% EP recovery; Phantomflies +20 EP; 30% Max HP emergency heal."
+  },
+  {
+   "id": "scorchhowl",
+   "name": "Scorchhowl",
+   "element": "Fire",
+   "role": "DPS",
+   "tags": [
+    "Fire",
+    "EPDump"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Burn Breaker consumes all remaining EP (+30% DMG per 10 EP); Fire Kick gives 0-EP dodge (+20% DMG); +15 Pact 6m dash."
+  },
+  {
+   "id": "bailite",
+   "name": "Bailite",
+   "element": "Earth",
+   "role": "DPS",
+   "tags": [
+    "Earth",
+    "StationaryTurret"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Cannon Mode lowers chassis and grips the ground for EP-fueled AoE cannon fire; Cozite Nest Sentry triggers coordinated attacks on party Skill/Ult."
+  },
+  {
+   "id": "tuckin",
+   "name": "Tuckin",
+   "element": "Grass",
+   "role": "Break",
+   "tags": [
+    "Grass",
+    "StationaryTurret",
+    "Healer"
+   ],
+   "teamBuffs": {
+    "breakEffPct": 20
+   },
+   "keyMechanic": "Draw Nourishment roots firmly in soil (+20% BREAK efficiency for self/Hummins + 50% instant / 2%/s heal); Breaking Roar unleashes 165-Might BREAK shockwave."
+  },
+  {
+   "id": "panpanta",
+   "name": "Panpanta",
+   "element": "Water",
+   "role": "SupportAtk",
+   "tags": [
+    "Water",
+    "PuddleMaker",
+    "SkillEcho05s",
+    "SupportAtkException"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Support ATK Exception: scales off ATK directly when it exceeds 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game).* + 150% BREAK basics & Water Cannonade puddles. Splash Shield adds an extra skill-damage hit every 0.5s for 15s."
+  },
+  {
+   "id": "piopiota",
+   "name": "Piopiota",
+   "element": "Water",
+   "role": "Support",
+   "tags": [
+    "Water",
+    "PuddleMaker",
+    "PuddleAbsorber",
+    "Healer"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Surf spawns 4 puddles; Surge absorbs up to 4 puddles (doubling the 4% team heal per puddle); Dark Tide absorbs 4 puddles for extra 15% BREAK DR stacks."
+  },
+  {
+   "id": "mesmerowl",
+   "name": "Mesmerowl",
+   "element": "Wind",
+   "role": "Support",
+   "tags": [
+    "Wind",
+    "HealBounce",
+    "EPBattery",
+    "ChaosEPDrain"
+   ],
+   "teamBuffs": {
+    "epRecoveryPct": 42
+   },
+   "keyMechanic": "Wind Bomb Therapy bounces up to 5 times healing the team 5% Max HP each return bounce; Wind Blade Strikes cuts target EP recovery -36%; Mesmerwave Recharge +28%-42%."
+  },
+  {
+   "id": "dewple",
+   "name": "Dewple",
+   "element": "Water",
+   "role": "DPS",
+   "tags": [
+    "Water",
+    "SelfDebuffConsumer",
+    "ChaosEPDrain"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Water",
+    "elemBoostPct": 14
+   },
+   "keyMechanic": "Current Jet eats 2 stacks of Dewple's OWN [Water Debuff] per hit for +50% Might; Rapids Dewdrop drains -10 EP/s for 6s (-60 EP)."
+  },
+  {
+   "id": "hypnyto",
+   "name": "Hypnyto",
+   "element": "Wind",
+   "role": "DPS",
+   "tags": [
+    "Wind",
+    "LaserArray03s"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Dazzling Prismglare links 3 Refracting Feathers into a 0.3s-tick 8s closed laser polygon that Featherblade Chase teleports under targets."
+  },
+  {
+   "id": "rookey",
+   "name": "Rookey",
+   "element": "Earth",
+   "role": "Break",
+   "tags": [
+    "Earth",
+    "AllyRicochet",
+    "Counter02s"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Bouncy Sling adds +15% BREAK DMG taken & ricochets off ALLIES; Ballistic Guard fires 10-Might counter shockwaves every 0.2s."
+  },
+  {
+   "id": "whirlbite",
+   "name": "Whirlbite",
+   "element": "Water",
+   "role": "DPS",
+   "tags": [
+    "Water",
+    "ActOrMoveTax"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Dual-tax kit: Serrated Bite deals 12.5 Might every 5m target moves (10s), while Bone-Splitting Bite deals 12.5 Might every basic/skill cast (10s)."
+  },
+  {
+   "id": "sugarslime",
+   "name": "Sugarslime",
+   "element": "Ice",
+   "role": "Support",
+   "tags": [
+    "Ice",
+    "JumpBlocker",
+    "EPOrbs"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Sugary Gravity slows 50% and BLOCKS jumping for 2s before center pull; Sugary Downpour & Tackle drop Sweet Blobs (+5.6-8.4 EP)."
+  },
+  {
+   "id": "tempestra",
+   "name": "Tempestra (S2)",
+   "element": "Water",
+   "role": "DPS",
+   "tags": [
+    "Water",
+    "TimeStop",
+    "BreakPause",
+    "TrueDmgBank",
+    "FixedCrit20"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Trait Tidal Rhythm fixes Crit Rate at 20% (+40% Crit DMG); Hold the Note Ult (200) stops time 2s, pauses Break timer & guaranteed-crits; On the Record deals 35% recorded skill/Ult DMG as True DMG."
+  },
+  {
+   "id": "conchkid",
+   "name": "Conchkid (S2)",
+   "element": "Ice",
+   "role": "SupportAtk",
+   "tags": [
+    "Ice",
+    "ShieldBuffer",
+    "Momentum"
+   ],
+   "teamBuffs": {
+    "teamAmpPct": 35,
+    "elemBoostElement": "Ice",
+    "elemBoostPct": 42
+   },
+   "keyMechanic": "0-EP Sound the Charge grants 20%-35% Team Amp (ATK-scaled) + 28% Ice w/ 2 Momentum; Winter's Howl Ult gives +28% Ice (+14% extra to shielded allies); Victory Cry shields on 10 ally HP losses."
+  },
+  {
+   "id": "malevsera",
+   "name": "Malevsera (S2)",
+   "element": "Ice",
+   "role": "Break",
+   "tags": [
+    "Ice",
+    "SelfHPLoss",
+    "AntiHeal",
+    "Execute"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Unmasked (+20% Ice) drains 10% current HP/cast >50% HP (shields first), maxing Vicious Streak (+50% BREAK Eff @ 50% HP) & feeding Conchkid Victory Cry; Fiend's Verdict executes <10% HP."
+  },
+  {
+   "id": "wavwal",
+   "name": "Wavwal (S2)",
+   "element": "Ice",
+   "role": "Support",
+   "tags": [
+    "Ice",
+    "Shielder",
+    "EPBattery"
+   ],
+   "teamBuffs": {
+    "epRecoveryPct": 36
+   },
+   "keyMechanic": "Weather the Storm grants 15% Max HP team shield + 16-24 EP; Cold Current grants +24%-36% Energy Regen to shielded Ice allies; Cold Snap adds 10% shield + 24 EP."
+  },
+  {
+   "id": "frostwingel",
+   "name": "Frostwingel (S2)",
+   "element": "Ice",
+   "role": "DPS",
+   "tags": [
+    "Ice",
+    "DebuffStacker",
+    "SelfShield"
+   ],
+   "teamBuffs": {},
+   "keyMechanic": "Glacial Ward stacks Frostmark on Basics (max 30) & detonates for 10% ATK shield (8s), triggering Conchkid Momentum; Icicle Barrage adds +25% Ice Boost."
+  },
+  {
+   "id": "tempelody",
+   "name": "Tempelody (S2)",
+   "element": "Water",
+   "role": "Support",
+   "tags": [
+    "Water",
+    "PuddleMaker",
+    "HealBounce",
+    "EPBattery"
+   ],
+   "teamBuffs": {
+    "epRecoveryPct": 30
+   },
+   "keyMechanic": "Tidal Echo gains Wavenotes on Water crits -> spends 2/hit x 3 = +43.2 EP per cast! For Old Times' Sake adds +20%-30% Energy Recharge; Breaking Wave (Coraldune) drops puddles."
+  },
+  {
+   "id": "jargoyle",
+   "name": "Jargoyle (S2)",
+   "element": "Earth",
+   "role": "SupportAtk",
+   "tags": [
+    "Earth",
+    "AlternatingSkill",
+    "ProjectileWall"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Earth",
+    "elemBoostPct": 54.6
+   },
+   "keyMechanic": "Shard by Shard gains Pottery Shards on alternating party skills (6 shards = up to +54.6% Earth Boost via 0-EP Every Piece Counts); Got You Covered destroys projectiles & adds +35% Earth."
+  },
+  {
+   "id": "jartillary",
+   "name": "Jartillary (S2)",
+   "element": "Earth",
+   "role": "DPS",
+   "tags": [
+    "Earth",
+    "FormSwitch",
+    "ResShred"
+   ],
+   "teamBuffs": {
+    "resShredElement": "Earth",
+    "resShredPct": 15
+   },
+   "keyMechanic": "Flexible Assembly grants +25% DMG Amp (10s) every [Suppression] <-> [Bombardment] switch; Shards of Fury shreds -15% Earth RES; Overcharged Pot Cannon (185 Might)."
+  },
+  {
+   "id": "streap",
+   "name": "Streap (S2)",
+   "element": "Fire",
+   "role": "DPS",
+   "tags": [
+    "Fire",
+    "DebuffConsumer",
+    "FireDoT"
+   ],
+   "teamBuffs": {
+    "elemBoostElement": "Fire",
+    "elemBoostPct": 28
+   },
+   "keyMechanic": "Steam Furnace gains Thermal Pressure from ANY teammate's Fire Debuff (max 20) -> 0-EP Flaming Trail converts 20 stacks into +44.8% party Fire DoT; Ult adds +28% Fire."
+  },
+  {
+   "id": "stashix",
+   "name": "Stashix (S2)",
+   "element": "Earth",
+   "role": "Break",
+   "tags": [
+    "Earth",
+    "AlternatingSkill",
+    "MinionSummon"
+   ],
+   "teamBuffs": {
+    "breakEffPct": 40
+   },
+   "keyMechanic": "Gold Rush drops Kim coins on alternating skills (+40% BREAK Eff @ 5); All Hands on Deck Ult summons 3 Tressix minions; You've Been Warned cuts enemy DMG dealt by 40%."
+  }
+ ],
+ "teamPresets": [
+  {
+   "id": "team-nova-umbrals",
+   "name": "1. My Nova Umbrals Squad",
+   "subtitle": "Glynsera Ice + Sherro Puddle + Sugartini +56% Ice + Erlath EP",
+   "bustedReasoning": "Anti-meta Omenbone Flute (+65% Elemental/Debuff bucket) avoids Echoing Grimoire's cast-reset trap on Glynsera while her +15 Pact cuts Frost Tail Strike stack cost (10 -> 5). Sugartini injects +56% Ice Boost and 6 Sugarfish (+12 Ice stacks), while Sherro +15 Pact keeps water puddles intact for Erlath (+10 EP/absorb) - just keep Glynsera off wet ground so Water doesn't overwrite Ice.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "umbral-glynsera",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "umbral-thunderstorm-sherro",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "sugartini",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "erlath",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "team-basic-hijack",
+   "name": "2. Basic-Attack Tag Hijack",
+   "subtitle": "Jaguaraun & Gachapus skills tagged Basic Attack + Luminelle/Fragrancier/Eklue",
+   "bustedReasoning": "Exploits RO-style engine tag inheritance: Jaguaraun's Overcharged Thunder Rush Claw (70 Might x2) and Gachapus's 5s Bubble Barrage (140 Might) are secretly tagged as Basic Attack Damage. That lets Fission Needles (50% 2x Basic proc + +30% full-EP Amp) and Luminelle's +49% Basic Lightning Boost multiply active skills, while Eklue shreds Crit RES by 21%.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "jaguaraun",
+     "itemId": "fission-needles"
+    },
+    {
+     "unitId": "gachapus",
+     "itemId": "fission-needles"
+    },
+    {
+     "unitId": "luminelle",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "vanguards-whistle"
+    }
+   ]
+  },
+  {
+   "id": "team-3-movement",
+   "name": "3. 3-Movement Wind & Crit-Overcap",
+   "subtitle": "Cornet + Tromber + Chirpi (+30% Movement) + Royalby Queen's Domain",
+   "bustedReasoning": "Running 3 Movement supports (Cornet, Tromber, Chirpi) triggers Cornet's 3-Movement Resonance (+30% to all Movement buffs + expanded beam AoE), spiking team Crit DMG before Tromber (who breaks the Support ATK rule) even attacks. Breathbinder Sash +15 converts any overcapped Crit Rate above 100% into bonus Crit DMG without wasting a roll.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "cornet",
+     "itemId": "breathbinder-sash"
+    },
+    {
+     "unitId": "tromber",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "chirpi",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "royalby",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "team-clone-sleep",
+   "name": "4. Clone + Sleep + REGEN-DPS",
+   "subtitle": "Stellarys + Irisalis clone loop + Somniwing REGEN scaler + Fragrancier",
+   "bustedReasoning": "Two hidden rules abused at once: Somniwing follows 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (unconfirmed in game),* making Spirited Feather +15 (REGEN + 20% CDR) a pure DPS item - while Irisalis +15 Pact feeds Floral Rainbow Feather (+5 EP & +5 Ult per clone summon, +24% Amp/Crit at 3 clones) under Fragrancier's +35% Dark Boost & Somniwing's +25% Sleeping Vulnerability.",
+   "activeSlot": 2,
+   "slots": [
+    {
+     "unitId": "stellarys",
+     "itemId": "supreme-elixir"
+    },
+    {
+     "unitId": "irisalis",
+     "itemId": "floral-rainbow-feather"
+    },
+    {
+     "unitId": "somniwing",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "fragrancier",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-grass-crit",
+   "name": "5. Grass Crit-Thorn & Shield-Steal",
+   "subtitle": "Melloblum +84% Grass Crit DMG + Glameep 80% shield steal + Leafy + Crocobask",
+   "bustedReasoning": "Stacks Melloblum (+84% Grass Crit DMG & Support ATK Exception: ATK direct when above 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game)*) with Crocobask (+28% Grass Boost + 5-hit Withered Wood blasts) and Glameep (-14% Grass RES, +15% Grass DMG, 80% shield steal) so every Petal crit shreds shields and triggers Rose Mark heals off crit count.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "crocobask",
+     "itemId": "supreme-elixir"
+    },
+    {
+     "unitId": "melloblum",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "glameep",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "leafy",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "team-fire-bank",
+   "name": "6. Fire Stack Bank & Overflowing Orb",
+   "subtitle": "Infergon 12-stack Pact + Magmarex + Flamerion REGEN scaler + Sparkelf",
+   "bustedReasoning": "Turns Magmarex from a stack grief into a battery: Magmarex +15 Pact prevents Burning Sun from wiping Infergon's 12-stack Fire cap (+24% Burning Sun DMG & full Omenbone Flute uptime). Meanwhile Flamerion follows 7 × min(Level,60) + 0.3 × ATK, or ATK if higher (using Spirited Feather as an offensive stat stick) while Sparkelf stacks Overflowing Orbs and -42% Fire RES.",
+   "activeSlot": 2,
+   "slots": [
+    {
+     "unitId": "infergon",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "magmarex",
+     "itemId": "gargantuan-horn"
+    },
+    {
+     "unitId": "flamerion",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "sparkelf",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-anti-shield-heal",
+   "name": "7. 400% Shield-Break & Anti-Heal",
+   "subtitle": "Waleetle 5x vs shields + Hexxin -78% heal/shield + Jeburst + Ekrim",
+   "bustedReasoning": "Designed to punish shield/sustain bosses: Hexxin slashes enemy healing and shields while Jeburst piles on -70% anti-heal. Waleetle equips Explosive Gloves (holding EP for ~95% Additive Amp) so Darkwheel Slash's +400% Shield DMG (5x total) obliterates any barrier that remains.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "waleetle",
+     "itemId": "explosive-gloves"
+    },
+    {
+     "unitId": "hexxin",
+     "itemId": "gargantuan-horn"
+    },
+    {
+     "unitId": "jeburst",
+     "itemId": "riftbreaker-goggles"
+    },
+    {
+     "unitId": "ekrim",
+     "itemId": "vanguards-whistle"
+    }
+   ]
+  },
+  {
+   "id": "team-thunder-field",
+   "name": "8. 0.2s Thunder Field & Banked Nuke",
+   "subtitle": "Fenmane 8s bank + Dazmand 12-hit + Besauce -42% Lightning RES + Luminelle",
+   "bustedReasoning": "Multi-hit ICD abuse: Dazmand's 12-hit Lightning Storm triggers Fenmane's Thunder Field every 0.2s (+2 Thunderbond w/ Pact) and supercharges Fenmane's 8-second Thunder Imprint damage bank. Besauce cuts Lightning RES by 42% and Luminelle stacks +49% Basic Lightning DMG alongside Breathbinder Sash Crit conversion.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "fenmane",
+     "itemId": "breathbinder-sash"
+    },
+    {
+     "unitId": "dazmand",
+     "itemId": "heartseeker-pendant"
+    },
+    {
+     "unitId": "besauce",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "luminelle",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "team-earth-coral",
+   "name": "9. Earthquake Claw-Mark & Coral EP",
+   "subtitle": "Grizbo 50% Claw retain + Coraliz 36 EP Earth loop + Minespine + Bouldus",
+   "bustedReasoning": "Infinite Earth-hit loop: Minespine's 1s Seismic Wave ticks Earth damage continuously to max out Coraliz's Coral Spike Growth (bonus 3-Might procs + up to 36 EP refunded), while Grizbo's +15 Pact retains 50% of Claw Mark stacks after Earthquake & Critical Hit instead of zeroing them.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "grizbo",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "coraliz",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "minespine",
+     "itemId": "gargantuan-horn"
+    },
+    {
+     "unitId": "bouldus",
+     "itemId": "supreme-elixir"
+    }
+   ]
+  },
+  {
+   "id": "team-dual-transform",
+   "name": "10. Dual-Transform + Off-Field Cleanse",
+   "subtitle": "Helion + Lunara + Turbo +30% Team DMG + Gracewing off-field cleanse",
+   "bustedReasoning": "Stays permanently transformed and debuff-free: Helion (Soleon transform + +15% self Amp + Ring of the Golden Sun) and Lunara (+15% Light Boost & Crit RES shred) ride Turbo's +30% Team DMG, while Gracewing sits safely on the bench auto-triggering Phantom Dance cleanse and +20% EP recovery.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "helion",
+     "itemId": "supreme-elixir"
+    },
+    {
+     "unitId": "lunara",
+     "itemId": "vanguards-whistle"
+    },
+    {
+     "unitId": "turbo",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "gracewing",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "team-turf-marching-ep",
+   "name": "11. Turf Seeds + Marching Flask EP Battery",
+   "subtitle": "Leafy Turf + Seeds of Spring (0.5% HP/s) + Glameep Marching Flask (40% +10 EP)",
+   "bustedReasoning": "Anti-meta terrain & heal-proc slot machine: Leafy lays Grass Turf (12s-20s) so Seeds of Spring ticks 0.5% Max HP/s - negligible solo heal, but every tick can trigger Marching Flask (+15 doubles from 20% to 40% chance for +10 EP when REGEN Pot > 15). Glameep stays active to feed party EP/shields, Melloblum scales off ATK (+84% Grass Crit DMG), and Gachapus spams Basic-tagged Bubble Barrage + Fission Needles.",
+   "activeSlot": 1,
+   "slots": [
+    {
+     "unitId": "leafy",
+     "itemId": "seeds-of-spring"
+    },
+    {
+     "unitId": "glameep",
+     "itemId": "marching-flask"
+    },
+    {
+     "unitId": "melloblum",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "gachapus",
+     "itemId": "fission-needles"
+    }
+   ]
+  },
+  {
+   "id": "team-stationary-fortress",
+   "name": "12. Stationary Cannon & Counter Fortress",
+   "subtitle": "Bailite Cannon + Tuckin Rooted + Nature's Breath (25% DR) + Minespine Avenging Gear",
+   "bustedReasoning": "Turns a 'horrible' stand-still item into free defense: Nature's Breath (standing still 3s grants 25% DMG Reduction + skill-cast HP heal, breaking if you move) punishes mobile kits, so we give it to Bailite (grips ground in Cannon Mode) and Tuckin (Draw Nourishment roots firmly in soil for +20% BREAK & heals). Minespine wears Avenging Gear (+30% next BREAK DMG + 50% chance for +10 EP on Counter hits) while Coraliz refunds up to 36 EP off Minespine's Earth pulses.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "bailite",
+     "itemId": "natures-breath"
+    },
+    {
+     "unitId": "tuckin",
+     "itemId": "natures-breath"
+    },
+    {
+     "unitId": "minespine",
+     "itemId": "avenging-gear"
+    },
+    {
+     "unitId": "coraliz",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-puddle-wind-surge",
+   "name": "13. Infinite Puddle Wind & 0.5s Splash",
+   "subtitle": "Panpanta 0.5s Echo + Sherro Puddle Keep + Cornet Leaf Tornado (+100%) + Piopiota Surge",
+   "bustedReasoning": "Cross-element puddle theft: Sherro +15 Pact stops absorbing water from deleting puddles, Panpanta spawns puddles while Splash Shield echoes every skill hit at 0.5s ICD (Support ATK Exception: ATK direct when above 7 × min(Level,60) + 0.3 × ATK, unconfirmed in game)*, Cornet's Wind Leaf Tornado absorbs puddles for +100% extra damage, and Piopiota's Surge absorbs up to 4 puddles at once to double healing per puddle.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "panpanta",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "umbral-thunderstorm-sherro",
+     "itemId": "explosive-gloves"
+    },
+    {
+     "unitId": "cornet",
+     "itemId": "breathbinder-sash"
+    },
+    {
+     "unitId": "piopiota",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "team-owl-bounce-battery",
+   "name": "14. 5-Bounce Owl Heal -> Marching Flask EP",
+   "subtitle": "Mesmerowl Marching Flask (5x bounces) + Gachapus Fission Needles + Eklue + Sparkelf",
+   "bustedReasoning": "Turns a single 10-EP Wind cast into 5 heal rolls for Marching Flask (+40% chance for +10 EP at REGEN > 15): Mesmerowl's Wind Bomb Therapy bounces up to 5 times healing the whole team 5% Max HP each return while Mesmerwave Recharge adds +42% EP recovery. Feeds Basic-tagged Gachapus (Bubble Barrage + Fission Needles), Eklue (-35% Wind RES / -21% Crit RES / ATK scaler), and Sparkelf (+100% vs shielded targets).",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "mesmerowl",
+     "itemId": "marching-flask"
+    },
+    {
+     "unitId": "gachapus",
+     "itemId": "fission-needles"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "sparkelf",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-self-debuff-shield-melt",
+   "name": "15. Self-Debuff Flood & Shield Melt",
+   "subtitle": "Dewple Own-Debuff Jet + Piopiota Puddles + Sparkelf (+100% vs Shield) + Waleetle (5x)",
+   "bustedReasoning": "Asshole-dev loophole squad #1: Dewple's Current Jet consumes stacks of its OWN [Water Debuff] for +50% Might per hit instead of cleansing them - so Piopiota lays 4 wet puddles via Surf while surging team heals. Meanwhile Sparkelf drops Leaping Sparks (+100% increased DMG while shielded for 20s) so Waleetle's Darkwheel Slash (+400% vs shields) + Explosive Gloves melts shielded bosses instantly.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "dewple",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "sparkelf",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "waleetle",
+     "itemId": "explosive-gloves"
+    },
+    {
+     "unitId": "piopiota",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "team-ally-bounce-laser-web",
+   "name": "16. Ally-Bounce, 0.2s Counter & 0.3s Web",
+   "subtitle": "Rookey Avenging Ballistic Guard + Hypnyto 0.3s Laser Web + Ekrim Distance-Crit + Gracewing",
+   "bustedReasoning": "Turns positioning & friendly fire into DPS: Rookey bounces Bouncy Sling (+15% BREAK DMG taken) off your own teammates and stands in Ballistic Guard (20% DR + 0.2s counter shockwaves) fueling Avenging Gear (+30% next BREAK + 50% +10 EP). Hypnyto relocates a 0.3s-tick 3-feather laser web beneath enemies, Ekrim blinks out for 0%-30% distance-scaled Crit Rate (+20% BREAK steal), and Gracewing auto-cleanses off-field.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "rookey",
+     "itemId": "avenging-gear"
+    },
+    {
+     "unitId": "hypnyto",
+     "itemId": "breathbinder-sash"
+    },
+    {
+     "unitId": "ekrim",
+     "itemId": "vanguards-whistle"
+    },
+    {
+     "unitId": "gracewing",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-chaos-ep-prison",
+   "name": "17. Chaos EP-Drain & No-Escape Prison",
+   "subtitle": "Royalby (-10/switch + 5x Crown) + Dewple (-60 EP) + Mesmerowl (-36% regen) + Scorchhowl (8s Lock)",
+   "bustedReasoning": "Built specifically for Chaos Egg Heist (not Overworld dummies): Royalby equips Rekindling Feather wipe-insurance while draining 8-12 EP/s from 5 targets + taxing enemy switches -10 EP (Puff Lightshot). Dewple's Rapids Dewdrop pulls and strips another -60 EP over 6s, Mesmerowl cuts enemy EP recovery -36%, and Scorchhowl lands 0-EP Dodge counters (Pebble Kick 8s Lockdown / Lightning Kick 5s Paralysis) + 6m Pact dash.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "royalby",
+     "itemId": "rekindling-feather"
+    },
+    {
+     "unitId": "dewple",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "mesmerowl",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "scorchhowl",
+     "itemId": "explosive-gloves"
+    }
+   ]
+  },
+  {
+   "id": "team-move-tax-rupture",
+   "name": "18. Move-Tax Rupture & 7-Pickup Turbo",
+   "subtitle": "Turbo Marching Flask (7 collectibles) + Whirlbite Dual-Tax + Hexxin Black Hole + Gracewing",
+   "bustedReasoning": "DotA-style Rupture trap paired with pickup EP farming: Whirlbite applies both Bone-Splitting Bite (12.5 Might every attack/cast) AND Serrated Bite (12.5 Might every 5m moved) while Hexxin's Black Hole Domain pulls targets (-78% heal/shield too). Turbo runs active Marching Flask to shake 7 collectibles (6% HP each = 7 heal-proc rolls at 40% +10 EP) + +30% Team DMG/BRK + +36% Dark Boost for Hexxin.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "turbo",
+     "itemId": "marching-flask"
+    },
+    {
+     "unitId": "whirlbite",
+     "itemId": "vanguards-whistle"
+    },
+    {
+     "unitId": "hexxin",
+     "itemId": "gargantuan-horn"
+    },
+    {
+     "unitId": "gracewing",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-s2-tempestra-break-pause",
+   "name": "19. [S2] Tempestra Break-Pause & Tidal Echo EP",
+   "subtitle": "Tempestra (2s Time Stop + 35% True DMG) + Tempelody (+43.2 EP/cast) + Gachapus + Eklue",
+   "bustedReasoning": "Season 2 Keepsake exploit: Tempestra's Hold the Note (200 Ult) freezes time for 2s and PAUSES the 2.5x Break state timer while extending On the Record (35% of all skill/Ult damage dealt as True DMG). Avoid Crit-Rate items on Tempestra because Tidal Rhythm locks her Crit Rate at 20% (+40% Crit DMG), and pair her guaranteed-crit Slow the Tempo + Gachapus Bubble Barrage crits with Tempelody's Tidal Echo (+43.2 EP per skill cast) + Breaking Wave puddles!",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "tempestra",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "tempelody",
+     "itemId": "marching-flask"
+    },
+    {
+     "unitId": "gachapus",
+     "itemId": "fission-needles"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "vanguards-whistle"
+    }
+   ]
+  },
+  {
+   "id": "team-s2-shielded-ice-self-harm",
+   "name": "20. [S2] Self-Harm Shielded-Ice (Malevsera + Conchkid + Wavwal)",
+   "subtitle": "Malevsera 10% HP Drain -> Conchkid Victory Cry & +42% Shielded Ice + Wavwal +36% EP",
+   "bustedReasoning": "Cross-kit self-harm loop: Malevsera's Unmasked (+20% Ice) drains 10% current HP per skill cast above 50% HP - simultaneously maxing Vicious Streak (+50% BREAK Eff @ 50% HP) AND triggering Conchkid's Victory Cry (8% Shield + Fervor on 10 ally HP losses). Wavwal's Weather the Storm gives a 15% team shield so Conchkid's Winter's Howl grants the full +42% Ice Boost (shielded bonus) while Wavwal's Cold Current gives +36% Energy Regen to shielded Ice allies!",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "malevsera",
+     "itemId": "gargantuan-horn"
+    },
+    {
+     "unitId": "conchkid",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "wavwal",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "frostwingel",
+     "itemId": "omenbone-flute"
+    }
+   ]
+  },
+  {
+   "id": "team-s2-earth-alternating-factory",
+   "name": "21. [S2] Alternating-Skill Earth & 3-Minion Factory",
+   "subtitle": "Jargoyle (+54.6% Earth) + Jartillary (+25% Form Swap) + Stashix (+40% BREAK) + Coraliz",
+   "bustedReasoning": "Double-dips on alternating skills: Every time you rotate different skills, Jargoyle's Shard by Shard gains Pottery Shards (+54.6% Earth Boost via 0-EP Every Piece Counts) AND Stashix's Gold Rush drops Kim coins (+40% BREAK Eff + 3 Tressix minions via Ult + -40% enemy DMG). Jartillary switches [Suppression] <-> [Bombardment] for +25% Amp & -15% Earth RES while Coraliz refunds up to 36 EP off Earth hits.",
+   "activeSlot": 1,
+   "slots": [
+    {
+     "unitId": "jargoyle",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "jartillary",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "stashix",
+     "itemId": "gargantuan-horn"
+    },
+    {
+     "unitId": "coraliz",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-s2-fire-furnace-dot",
+   "name": "22. [S2] 20-Stack Steam Furnace Fire DoT Loop",
+   "subtitle": "Streap (+44.8% Party Fire DoT) + Infergon (12 Fire) + Flamerion (REGEN) + Sparkelf",
+   "bustedReasoning": "Streap's Steam Furnace gains Thermal Pressure whenever ANY teammate applies Fire Debuff (max 20 stacks). Infergon's +15 Pact (12 Fire stacks) and Flamerion's 12-stack Ult cap Streap's 20 stacks instantly so 0-EP Flaming Trail converts them into +44.8% party Fire DoT (20s) on top of Scorching Rush (+28% Fire) and Sparkelf (+48% Fire / +100% vs shields).",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "streap",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "infergon",
+     "itemId": "ferocious-fang"
+    },
+    {
+     "unitId": "flamerion",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "sparkelf",
+     "itemId": "auspicious-bell"
+    }
+   ]
+  },
+  {
+   "id": "team-box-eepy-laser-cage",
+   "name": "23. [My Box] eepyKITTEH Laser Cage (Overworld)",
+   "subtitle": "Prismana Hypnyto (Explosive Gloves) + Prismana Eklue + Somniwing + Panpanta",
+   "bustedReasoning": "Built directly from your confirmed 30-slot box: every Hypnyto skill costs only 20 EP while eepyKITTEH carries a 414 REGEN Crown + 933 ATK Crown, letting Explosive Gloves +15 stay high-EP (beating Fang & Dice in calc.js). Gale Bind locks bosses for 12s inside Dazzling Prismglare's 0.3s beam edges while Eklue (-21% Crit RES / -35% Wind RES + Whistle), Somniwing (Sleep +25% DMG taken & +36% EP regen), and Panpanta (0.5s Splash Shield echo) multiply every tick.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "hypnyto",
+     "itemId": "explosive-gloves"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "vanguards-whistle"
+    },
+    {
+     "unitId": "somniwing",
+     "itemId": "auspicious-bell"
+    },
+    {
+     "unitId": "panpanta",
+     "itemId": "gargantuan-horn"
+    }
+   ]
+  },
+  {
+   "id": "team-box-double-clone-loop",
+   "name": "24. [My Box] Prismana Stellarys + Irisalis Clone Loop",
+   "subtitle": "Irisalis (Floral Feather) + Prismana Stellarys + Somniwing (REGEN) + Prismana Eklue",
+   "bustedReasoning": "Once evolution/alpha icons confirmed 2936 is Prismana Stellarys (#006) alongside Irisalis (3760), your box owns BOTH clone engines: Irisalis (+15 Pact extra clones + Floral Rainbow Feather +5 EP/Ult battery) swaps with Prismana Stellarys (+15% Shooting Stars + Shadow Magic clones) while Somniwing (+36% EP + Sleep) and Eklue (-21% Crit RES) amplify every clone crit.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "irisalis",
+     "itemId": "floral-rainbow-feather"
+    },
+    {
+     "unitId": "stellarys",
+     "itemId": "supreme-elixir"
+    },
+    {
+     "unitId": "somniwing",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "vanguards-whistle"
+    }
+   ]
+  }
+ ],
+ "eggHeistPartnerRules": {
+  "sugartini": {
+   "coreSkill": "Sugarfish Wave (0 EP, 30s CD)",
+   "coreEffect": "Inheritable buff: Slot 1 skill casts spawn up to 6 Sugarfish (+2 Ice Debuff every 2s).",
+   "partnerBuffs": {},
+   "blockedUlt": "Pudding Storm (+56% Ice Boost) is a 100-Ult - CANNOT be cast from Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "erlath": {
+   "coreSkill": "Bubbles (0 EP, 20s CD)",
+   "coreEffect": "15s Bubble field: Water skills spawn up to 6 bubbles (4-7 EP each) + +10 EP on puddle absorb.",
+   "partnerBuffs": {},
+   "blockedUlt": "Crazy Bubbles (+28% Water Boost) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "glacy": {
+   "coreSkill": "Healing Water (20 EP, 20s CD)",
+   "coreEffect": "Restores 8% Max HP to party + 10% HoT over 5s.",
+   "partnerBuffs": {},
+   "blockedUlt": "Spring of Life (36% Ult) & Glimmer Shot (+15% sub-skill) aren't cast in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "luminelle": {
+   "coreSkill": "Lightning Surge (0 EP, 18s CD)",
+   "coreEffect": "Boosts Lightning Basic Attack DMG by +28%-49% & BREAK efficiency by +16%-28% (20s).",
+   "partnerBuffs": {
+    "basicAtkDmgPct": 49,
+    "breakEffPct": 28
+   },
+   "blockedUlt": "Self-Destruction (+35% Lightning Boost) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "fragrancier": {
+   "coreSkill": "Secret Fragrance Mark (0 EP, 18s CD)",
+   "coreEffect": "Dark Basic Attacks deal +50% extra damage to marked targets (20s).",
+   "partnerBuffs": {
+    "basicAtkDmgPct": 50
+   },
+   "blockedUlt": "Fragrance Bomb (+35% Dark Boost) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "eklue": {
+   "coreSkill": "Detect Weakness (0 EP, 15s CD)",
+   "coreEffect": "Applies Weakness Mark, shredding enemy CRIT Resistance by 12%-21% (20s).",
+   "partnerBuffs": {
+    "critResShredPct": 21
+   },
+   "blockedUlt": "Target Weakness (-35% Wind RES) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "tromber": {
+   "coreSkill": "Waltz (0 EP, 15s CD)",
+   "coreEffect": "Grants Movement buff increasing Crit DMG by +28%-49% for 20s (+30% w/ 3 Movements).",
+   "partnerBuffs": {
+    "movementBuff": true,
+    "critDmgPct": 49
+   },
+   "blockedUlt": "Zephyr's Breath (+25% Wind Ult) & Spiral Blade (-15% Wind RES sub-skill) blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "chirpi": {
+   "coreSkill": "March (20 EP, 15s CD)",
+   "coreEffect": "Movement-series HoT restoring 0.8% Max HP/s for 20s (+30% w/ 3 Movements).",
+   "partnerBuffs": {
+    "movementBuff": true
+   },
+   "blockedUlt": "",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "royalby": {
+   "coreSkill": "Royal Pressure (0 EP, 18s CD)",
+   "coreEffect": "Expands Queen's Domain for 20s (0.5s ICD bonus damage on Wind skill triggers).",
+   "partnerBuffs": {},
+   "blockedUlt": "All Shall Bow to the Crown (5-target EP siphon) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "somniwing": {
+   "coreSkill": "Ethereal Light Wave (0 EP, 15s CD)",
+   "coreEffect": "Absorbs incoming enemy projectiles and boosts team EP recovery by +24%-36% (20s).",
+   "partnerBuffs": {
+    "epRecoveryPct": 36
+   },
+   "blockedUlt": "Hypnotic Spores (+25% Sleep sub-skill) & Butterfly Dance Ult aren't cast in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "dreaple": {
+   "coreSkill": "Nightmare Devourer (20 EP)",
+   "coreEffect": "Restores 5%-11% HP absorbing Nightmare stacks.",
+   "partnerBuffs": {},
+   "blockedUlt": "Dream Blast (+35% Dark Boost) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "melloblum": {
+   "coreSkill": "Thorny Blessing (30 EP, 18s CD)",
+   "coreEffect": "Grass crits spawn thorns under targets every 0.5s for 15s.",
+   "partnerBuffs": {},
+   "blockedUlt": "Rose Garden (+84% Grass Crit DMG) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "glameep": {
+   "coreSkill": "Blooming Drift (15 EP, 20s CD)",
+   "coreEffect": "Healing pulse restoring 12% Max HP (24% on Grass allies at Energy Full).",
+   "partnerBuffs": {},
+   "blockedUlt": "Leafwave Bubble Ult & Baa-Baa RES-shred/shield-siphon sub-skills require Slot 1.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "leafy": {
+   "coreSkill": "Vitality Blooms (10 EP, 20s CD)",
+   "coreEffect": "Restores 2.4-3.6 EP/s & upgrades Turf for 1% HP/s on Grass allies (12s).",
+   "partnerBuffs": {},
+   "blockedUlt": "Lotus Bloom (+15% Grass Boost) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "flamerion": {
+   "coreSkill": "Phantom Barrage (0 EP, 18s CD)",
+   "coreEffect": "Strikes Fire-debuffed targets and restores up to 28.8-43.2 EP.",
+   "partnerBuffs": {},
+   "blockedUlt": "Phantom Flame Cannon (12 Fire stacks) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "sparkelf": {
+   "coreSkill": "Inspiration (0 EP, 10s CD)",
+   "coreEffect": "Increases party Fire Damage by +15%-18% for 12s.",
+   "partnerBuffs": {
+    "elemBoostElement": "Fire",
+    "elemBoostPct": 18
+   },
+   "blockedUlt": "Keep the Fire Bolt Going (+30% Fire Ult) & Leaping Sparks sub-skill require Slot 1.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "besauce": {
+   "coreSkill": "Charged Geyser (0 EP, 18s CD)",
+   "coreEffect": "Restores 15 EP immediately + 0.8-1.2 EP/s for 12s.",
+   "partnerBuffs": {},
+   "blockedUlt": "Electric Dance Frenzy (-42% Lightning RES) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "coraliz": {
+   "coreSkill": "Coral Spike Growth (0 EP, 18s CD)",
+   "coreEffect": "6s mark: each Earth hit deals 3 Might & refunds 0.8-1.2 EP (up to 36 EP).",
+   "partnerBuffs": {},
+   "blockedUlt": "Coral Prison (30 EP + stun) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "turbo": {
+   "coreSkill": "Nimbi Burst (10 EP, 18s CD)",
+   "coreEffect": "AoE burst increasing team Damage & BREAK efficiency by 15% (30% in Mist) for 20s.",
+   "partnerBuffs": {
+    "teamAmpPct": 30,
+    "breakEffPct": 30
+   },
+   "blockedUlt": "Collectible Drop (7 healing pickups) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "gracewing": {
+   "coreSkill": "Purifying / Healing Dance (20 EP, 15s-20s CD)",
+   "coreEffect": "Off-field Phantom Dance auto-cleanses active main; Core heals/cleanses (+20% EP regen).",
+   "partnerBuffs": {
+    "epRecoveryPct": 20
+   },
+   "blockedUlt": "Help! Gracewing! (30% instant heal) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "tuckin": {
+   "coreSkill": "Draw Nourishment (30 EP, 15s CD)",
+   "coreEffect": "Grants +20% BREAK efficiency & heals Hummins.",
+   "partnerBuffs": {
+    "breakEffPct": 20
+   },
+   "blockedUlt": "Breaking Roar (165 Might) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "panpanta": {
+   "coreSkill": "Splash Shield (20 EP, 15s CD)",
+   "coreEffect": "11% Max HP Water Shield (15s) that echoes every skill hit once per 0.5s.",
+   "partnerBuffs": {},
+   "blockedUlt": "Home Run (176 Might) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "piopiota": {
+   "coreSkill": "Surge (20 EP)",
+   "coreEffect": "Restores 4% Max HP to team (absorbs up to 4 puddles to double healing per puddle).",
+   "partnerBuffs": {},
+   "blockedUlt": "Wrath of the Sea (+35% Water Boost) is a 100-Ult - blocked in Slots 2-4!",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "mesmerowl": {
+   "coreSkill": "Mesmerwave Recharge (0 EP, 18s CD)",
+   "coreEffect": "Increases team EP recovery rate by +16%-24% (+28%-42% vs Bewildered/Broken).",
+   "partnerBuffs": {
+    "epRecoveryPct": 42
+   },
+   "blockedUlt": "Scatterbrained (AoE Confuse + EP) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "dewple": {
+   "coreSkill": "Tide Resonance (0 EP, 18s CD)",
+   "coreEffect": "Grants +8%-14% team Water Damage Boost & ticks 1 Water Debuff/s for 15s.",
+   "partnerBuffs": {
+    "elemBoostElement": "Water",
+    "elemBoostPct": 14
+   },
+   "blockedUlt": "Super Water Overload (12 Water stacks) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "sugarslime": {
+   "coreSkill": "Sugar-Rush Tackle (0 EP, 18s CD)",
+   "coreEffect": "Applies 5 Ice Debuff stacks & drops 2 Sweet Blobs (+5.6-8.4 EP each).",
+   "partnerBuffs": {},
+   "blockedUlt": "Sugary Downpour is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "conchkid": {
+   "coreSkill": "Sound the Charge (0 EP, 18s CD)",
+   "coreEffect": "ATK-scaled +20%-35% Team Damage Amp (20s); consumes 2 Momentum for +16%-28% Ice Boost.",
+   "partnerBuffs": {
+    "teamAmpPct": 35,
+    "elemBoostElement": "Ice",
+    "elemBoostPct": 28
+   },
+   "blockedUlt": "Winter's Howl (+42% shielded Ice Boost) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "wavwal": {
+   "coreSkill": "Cold Snap (15 EP) / Cold Current Trait",
+   "coreEffect": "Wave Surge shield (10% HP) + 16-24 EP; Cold Current gives +24%-36% EP Regen to shielded Ice allies.",
+   "partnerBuffs": {
+    "epRecoveryPct": 36
+   },
+   "blockedUlt": "Weather the Storm (15% team shield) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "tempelody": {
+   "coreSkill": "Call and Response (0 EP, 18s CD)",
+   "coreEffect": "3-bounce 2% team heal (3 Marching Flask rolls) + Tidal Echo (+43.2 EP on Water crits).",
+   "partnerBuffs": {},
+   "blockedUlt": "For Old Times' Sake (Music Hall +30% Energy Recharge) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": true
+  },
+  "jargoyle": {
+   "coreSkill": "Every Piece Counts (0 EP, 30s CD)",
+   "coreEffect": "Consumes up to 6 Pottery Shards for up to +54.6% Earth Boost (20s).",
+   "partnerBuffs": {
+    "elemBoostElement": "Earth",
+    "elemBoostPct": 54.6
+   },
+   "blockedUlt": "Got You Covered (+35% Earth + projectile destroy) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "streap": {
+   "coreSkill": "Flaming Trail (0 EP, 20s CD)",
+   "coreEffect": "Pulls enemies & consumes 20 Thermal Pressure for +44.8% party Fire DoT (20s).",
+   "partnerBuffs": {},
+   "blockedUlt": "Scorching Rush (+28% Fire) is a 100-Ult - blocked in Slots 2-4.",
+   "isPartnerFit": true,
+   "isHealer": false
+  },
+  "hypnyto": {
+   "coreSkill": "Slot 1 Main Carry Only (Refracted Feather Array + Dazzling Prismglare)",
+   "coreEffect": "Needs Basic Attacks + Featherblade/Gleamwing Chase weaving on-field to form 0.3s Laser Arrays.",
+   "partnerBuffs": {},
+   "blockedUlt": "Keep eepyKITTEH in Slot 1; Slots 2-4 won't stay out to drop 3 Refracting Feathers.",
+   "isPartnerFit": false,
+   "isHealer": false
+  }
+ },
+ "eggHeistPresets": [
+  {
+   "id": "eh-irisalis-safe-clear",
+   "name": "EH-1. Irisalis Double-Revive & Turf Core Meta",
+   "subtitle": "Slot 1 Irisalis + Leafy/Glacy/Tromber Gold-Border Core Assists (20% CDR Feathers)",
+   "bustedReasoning": "True Chaos Egg Heist rules: Slot 1 Irisalis stays Twined full-time with her 3-min passive self-revive + Irisalis Bonded Floral Rainbow Feather clone battery (clones & Ults save BINI #9 Amplifier durability!). Slots 2-4 never cast Ultimates, so Leafy (Vitality Blooms), Glacy (Healing Water + Miraculous Fleece overheal triage), and Tromber (0-EP Waltz +49% Crit DMG) stack Spirited Feather +15 for 20% faster Core Skill cooldowns.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "irisalis",
+     "itemId": "floral-rainbow-feather"
+    },
+    {
+     "unitId": "leafy",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "glacy",
+     "itemId": "miraculous-fleece"
+    },
+    {
+     "unitId": "tromber",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "eh-nova-glynsera-heist",
+   "name": "EH-2. My Nova Glynsera Sanctum Carry",
+   "subtitle": "Slot 1 Umbral Glynsera + Sugartini Inheritable Sugarfish + Somniwing + Gracewing",
+   "bustedReasoning": "Even without Sugartini's 100-Ult Pudding Storm in Slot 2, Sugartini's 0-EP Core Skill (Sugarfish Wave) is INHERITABLE - making Glynsera's 1s Frost Tail Strike (+15 Pact 10->5 stacks) spawn Sugarfish (+2 Ice Debuff/2s) to keep Omenbone Flute maxed! Somniwing eats projectiles (+36% EP regen) at 20% CDR while Gracewing auto-cleanses from off-field.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "umbral-glynsera",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "sugartini",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "somniwing",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "gracewing",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "eh-hexxin-cc-lockdown",
+   "name": "EH-3. Hexxin Black Hole Crowd-Lock Meta",
+   "subtitle": "Slot 1 Hexxin (Rekindling Insurance) + Panpanta 0.5s Splash + Tromber + Leafy",
+   "bustedReasoning": "Chaos mob waves punish melee carries, so Hexxin locks entire rooms inside Black Hole Domain + Shard Impact while Rekindling Feather insures your Purple/Gold BINI #9 gear & backpack against wipes. Panpanta's Core Skill (Splash Shield) adds an 11% HP shield + 0.5s bonus skill-damage echo on Hexxin's multi-hits, backed by 20%-CDR Waltz & Vitality Blooms.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "hexxin",
+     "itemId": "rekindling-feather"
+    },
+    {
+     "unitId": "panpanta",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "tromber",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "leafy",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "eh-gachapus-zero-durability",
+   "name": "EH-4. Gachapus Basic-Hijack & Core Buffers",
+   "subtitle": "Slot 1 Gachapus (Fission Needles) + Luminelle/Eklue 0-EP Core Buffers + Glacy",
+   "bustedReasoning": "Luminelle's +49% Basic DMG (Lightning Surge) and Eklue's -21% Crit RES (Detect Weakness) are BOTH 0-EP Gold-Border Core Skills - meaning they fire at full power from Partner Slots 2 & 3 without needing Ultimates! Gachapus stays Slot 1 converting Bubble Barrage into Basic Attack Damage with Fission Needles while weaving 0-durability basics/Ults.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "gachapus",
+     "itemId": "fission-needles"
+    },
+    {
+     "unitId": "luminelle",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "glacy",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "eh-nova-sherro-flood",
+   "name": "EH-5. My Nova Thunderstorm Sherro Flood",
+   "subtitle": "Slot 1 Umbral Thunderstorm Sherro + Dewple Tide Resonance + Erlath Bubbles + Gracewing",
+   "bustedReasoning": "Built around Partner Core Skills that actually work off-field: Dewple's 0-EP Tide Resonance grants +14% Water DMG & ticks Water Debuff every 1s, while Erlath's 0-EP Bubbles spawns EP orbs off Sherro's Water casts and absorbs Sherro's unconsumable +15 Pact puddles for +10 EP - all cycling 20% faster with Spirited Feathers.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "umbral-thunderstorm-sherro",
+     "itemId": "explosive-gloves"
+    },
+    {
+     "unitId": "dewple",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "erlath",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "gracewing",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "eh-lunara-ranged-kiter",
+   "name": "EH-6. Lunara Ranged Sanctum Kiter (No-Melee Safe)",
+   "subtitle": "Slot 1 Lunara Ranged AoE Pull + Turbo (+30% DMG Core) + Somniwing + Glacy",
+   "bustedReasoning": "Follows the #1 Nightmare/Chaos survival rule (stay ranged to dodge multi-mob melee cleaves): Lunara transforms into Fennelun (+15% Amp + +15 Pact AoE pull), Turbo pops Nimbi Burst Core (+30% Team DMG at 20% CDR), Somniwing eats enemy projectiles (+36% EP regen), and Glacy + Miraculous Fleece covers sustain.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "lunara",
+     "itemId": "vanguards-whistle"
+    },
+    {
+     "unitId": "turbo",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "somniwing",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "glacy",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "eh-s2-tempestra-conchkid",
+   "name": "EH-7. [S2] Tempestra Break-Pause & 0-EP Core Squad",
+   "subtitle": "Slot 1 Tempestra (Omenbone) + Conchkid (0-EP Amp+Ice) + Tempelody + Eklue",
+   "bustedReasoning": "Egg Heist optimized for Season 2: Tempestra stays Slot 1 so Hold the Note (200 Ult, 0 BINI #9 durability) pauses Sanctum Break timers while On the Record banks 35% True DMG. Conchkid's Sound the Charge (+35% Team Amp + +28% Ice), Tempelody's Call and Response (0-EP 3-bounce heal), and Eklue's Detect Weakness (-21% Crit RES) are ALL 0-EP Gold-Border Core Skills cycling 20% faster with Spirited Feathers!",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "tempestra",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "conchkid",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "tempelody",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "spirited-feather"
+    }
+   ]
+  },
+  {
+   "id": "eh-s2-malevsera-ice-drain",
+   "name": "EH-8. [S2] Malevsera Self-Drain & Shielded-Ice Heist",
+   "subtitle": "Slot 1 Malevsera + Conchkid (0-EP Amp+Ice) + Wavwal (+36% EP) + Glacy",
+   "bustedReasoning": "Malevsera weaves Unmasked HP drain (+20% Ice + +50% Vicious Streak BREAK Eff) and <10% executes on Sanctum mobs while Conchkid's 0-EP Sound the Charge (+35% Team Amp + +28% Ice) and Wavwal's Cold Current (+36% Energy Regen for shielded Ice allies) fire from Partner Slots 2 & 3 at 20% CDR.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "malevsera",
+     "itemId": "omenbone-flute"
+    },
+    {
+     "unitId": "conchkid",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "wavwal",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "glacy",
+     "itemId": "miraculous-fleece"
+    }
+   ]
+  },
+  {
+   "id": "eh-box-eepy-heist",
+   "name": "EH-9. [My Box] eepyKITTEH Sanctum Carry",
+   "subtitle": "Slot 1 Prismana Hypnyto (Gloves/Feather) + Eklue + Panpanta + Somniwing Cores",
+   "bustedReasoning": "Built for your Lv.70 eepyKITTEH + confirmed box partners: Slot 1 weaves 0-durability Basic Attacks to plant 3 Feathers (+18% Crit) before dropping 20-EP Dazzling Prismglare + Gale Bind (Explosive Gloves +15, or Spirited Feather +15 if REGEN Pot > 15 for 20% CDR + on-field EP). Slots 2-4 fire Eklue (-21% Crit RES Core), Panpanta (11% HP shield + 0.5s laser-tick echo), and Somniwing (+36% EP + projectile wall) at 20% faster cooldowns.",
+   "activeSlot": 0,
+   "slots": [
+    {
+     "unitId": "hypnyto",
+     "itemId": "explosive-gloves"
+    },
+    {
+     "unitId": "eklue",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "panpanta",
+     "itemId": "spirited-feather"
+    },
+    {
+     "unitId": "somniwing",
+     "itemId": "spirited-feather"
+    }
+   ]
+  }
+ ]
+}

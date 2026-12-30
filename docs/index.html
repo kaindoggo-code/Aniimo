@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniimo Research Hub: mechanics, builds, and damage lab</title>
+<meta name="description" content="Fan research for Aniimo Season 2: hidden damage mechanics, held items and pacts, busted team builds, Egg Heist rules, and an in-browser damage lab. LLM friendly.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aniimo Research Hub: mechanics, builds, and damage lab">
+<meta property="og:description" content="Fan research for Aniimo Season 2: hidden damage mechanics, held items and pacts, busted team builds, Egg Heist rules, and an in-browser damage lab. LLM friendly.">
+<meta property="og:image" content="https://kaindoggo-code.github.io/Aniimo/assets/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">Aniimo Research Hub</a><nav><a href="index.html" class="active">Home</a><a href="lab.html">Mechanics Lab</a><a href="mechanics.html">Mechanics</a><a href="icon-guide.html">Icon Guide</a><a href="element-chart.html">Element Chart</a><a href="index.html#downloads">PDFs</a><a href="index.html#llm">For LLMs</a></nav></div></header>
+
+<main class="home">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Season 2 &middot; Echoes of the Singing Sea</p>
+      <h1>Aniimo Research Hub</h1>
+      <p class="lead">Hidden damage mechanics, held items and pacts, busted team builds, Egg Heist rules, and a damage lab you can run in your browser. Fan research by Vilefox, written to be read by people and by LLMs.</p>
+      <div class="cta">
+        <a class="btn primary" href="lab.html">Open the Mechanics Lab</a>
+        <a class="btn" href="mechanics.html">Read the Mechanics</a>
+        <a class="btn ghost" href="#llm">Use with an LLM</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Contents at a glance">
+    <div class="stat"><strong>31</strong><span>held items documented</span></div><div class="stat"><strong>23 / 49</strong><span>pact families written up</span></div><div class="stat"><strong>47</strong><span>skills with Might and EP data</span></div><div class="stat"><strong>33</strong><span>caps and breakpoints</span></div><div class="stat"><strong>23</strong><span>hidden terms</span></div><div class="stat"><strong>33</strong><span>team and Egg Heist presets</span></div>
+  </section>
+
+  <section>
+    <h2>Start here</h2>
+    <div class="cards">
+      <a class="card" href="lab.html"><span class="tag">Interactive</span><h3>Aniimo Mechanics Lab</h3><p>Damage calculator and build comparator with held items, pacts, caps tables, and team presets. Runs fully in your browser (356 KB, no install).</p></a>
+      <a class="card" href="mechanics.html"><span class="tag">Reference</span><h3>Mechanics Compendium</h3><p>Hidden terms, role scaling rules, caps and breakpoints, Egg Heist rules, patch notes, and the build writeups. Filterable.</p></a>
+      <a class="card" href="icon-guide.html"><span class="tag">Reference</span><h3>Portrait and Held Item Icon Guide</h3><p>Identify Aniimo by their box portraits and decode the purple pact badges in the held item bag.</p></a>
+      <a class="card" href="element-chart.html"><span class="tag">Tool</span><h3>Element Chart</h3><p>Type matchup chart for quick lookups.</p></a>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <h2>Guides (PDF)</h2>
+    <div class="cards">
+      <a class="card card-art" href="Aniimo-10-Busted-Builds-Guide.pdf">
+        <img src="assets/banner.jpg" alt="10 Busted Builds, Broken Teams, Broken Metas" loading="lazy">
+        <span class="tag">PDF &middot; 645 KB</span>
+        <h3>10 Busted Builds</h3>
+        <p>Ten team builds with schemas to recreate them and a step by step battle flow for each.</p>
+      </a>
+      <a class="card" href="Aniimo-Broken-Teams-Playbook.pdf"><span class="tag">PDF · 59 KB</span><h3>Broken Teams Playbook</h3><p>Earlier playbook of strong team combinations and why they work.</p></a>
+    </div>
+  </section>
+
+  <section id="llm">
+    <h2>Use this with another LLM</h2>
+    <p>Everything here is plain text on purpose. Pick the option that fits the chat tool you are using.</p>
+    <div class="llm-grid">
+      <div class="panel">
+        <h3>1. Paste a prompt (tools that can open links)</h3>
+        <pre id="prompt-box">You are helping me with the game Aniimo. Before answering, read this reference: https://kaindoggo-code.github.io/Aniimo/llms-full.txt
+Rules: use its formulas and caps for damage math, treat anything marked 'unconfirmed in game' as an estimate, and say when something is not covered by the reference. Structured data (held items, pacts, skills, teams) is at https://kaindoggo-code.github.io/Aniimo/aniimo-data.json.</pre>
+        <button class="btn small" data-copy="prompt-box">Copy prompt</button>
+      </div>
+      <div class="panel">
+        <h3>2. Upload files (tools that cannot browse)</h3>
+        <ul class="files">
+          <li><a href="llms-full.txt">llms-full.txt</a> <span class="muted">everything in one text file (78 KB)</span></li>
+          <li><a href="raw/ANIIMO_MECHANICS.md">raw/ANIIMO_MECHANICS.md</a> <span class="muted">mechanics compendium</span></li>
+          <li><a href="raw/ANIIDEX_ICON_GUIDE.md">raw/ANIIDEX_ICON_GUIDE.md</a> <span class="muted">portrait and icon guide</span></li>
+          <li><a href="aniimo-data.json">aniimo-data.json</a> <span class="muted">structured data (179 KB)</span></li>
+          <li><a href="llms.txt">llms.txt</a> <span class="muted">index for crawlers and agents</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted">Tip: ask the model to quote the section it used. If it cannot find a rule in these files, treat its answer as a guess.</p>
+  </section>
+
+  <section class="notes">
+    <h2>About the numbers</h2>
+    <ul>
+      <li>Rules and values tagged <em>unconfirmed in game</em> are modeled from live tests and community data, not confirmed by the developers.</li>
+      <li>Creature and item reference data is cross-checked against the community databases <a href="https://aniidex.com/aniimo/" target="_blank" rel="noopener">aniidex.com</a> and <a href="https://aniimotools.dev/creatures/" target="_blank" rel="noopener">aniimotools.dev</a>.</li>
+      <li>This is an unofficial fan project and is not affiliated with the Aniimo developers or publisher.</li>
+    </ul>
+  </section>
+</main>
+<footer class="footer"><p>Fan-made research for the game Aniimo. Not affiliated with the game developers. Values marked <em>unconfirmed in game</em> are modeled estimates. Site built 2026-12-30.</p></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Aniimo Research Hub
+
+> Fan-made research on the game Aniimo (Season 2, Echoes of the Singing Sea): hidden damage mechanics and role scaling, held items and pacts, team builds, Egg Heist rules, and patch notes. Anything marked "unconfirmed in game" is a modeled estimate. Not affiliated with the developers.
+
+## Core documents
+- [Mechanics compendium (markdown)](https://kaindoggo-code.github.io/Aniimo/raw/ANIIMO_MECHANICS.md): hidden terms, damage formulas, caps and breakpoints, Egg Heist rules, build writeups, patch notes
+- [Portrait and held item icon guide (markdown)](https://kaindoggo-code.github.io/Aniimo/raw/ANIIDEX_ICON_GUIDE.md): identify Aniimo from box portraits, decode pact badges, full Aniidex directory
+- [Structured data (JSON)](https://kaindoggo-code.github.io/Aniimo/aniimo-data.json): held items, pacts, skills, caps table, hidden terms, formulas, team units, team presets, Egg Heist presets
+
+## Everything in one file
+- [llms-full.txt](https://kaindoggo-code.github.io/Aniimo/llms-full.txt): mechanics compendium followed by the icon guide
+
+## For humans
+- [Mechanics Lab (interactive calculator)](https://kaindoggo-code.github.io/Aniimo/lab.html)
+- [Mechanics compendium (web)](https://kaindoggo-code.github.io/Aniimo/mechanics.html)
+- [Icon guide (web)](https://kaindoggo-code.github.io/Aniimo/icon-guide.html)
+- [Element chart](https://kaindoggo-code.github.io/Aniimo/element-chart.html)
+
+## Optional
+- [10 Busted Builds guide (PDF)](https://kaindoggo-code.github.io/Aniimo/Aniimo-10-Busted-Builds-Guide.pdf)
+- [Broken Teams playbook (PDF)](https://kaindoggo-code.github.io/Aniimo/Aniimo-Broken-Teams-Playbook.pdf)

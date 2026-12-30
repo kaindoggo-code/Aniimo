@@ -1377,9 +1377,10 @@ tr:hover td {
       condition: "Applies to basic attacks only (not active skills/Ultimates).",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "50% chance for basic attacks to deal 2x damage and +30% Amp at full EP.",
-      engineReality: "Does 0% for active skill spam (Frost Tail Strike, Flowing Water Slash) unless weaving basics—e.g. Stellarys, Fenmane, or Thornblade Pact skipping to 3rd basic hit.",
+      engineReality: "Does 0% for active skill spam (Frost Tail Strike, Flowing Water Slash) unless weaving basics—e.g. Stellarys, Fenmane, or Thornblade Pact skipping to 3rd basic hit. Live video confirmed (2026-12-11, gahapustest.mp4): Gachapus Bubble Barrage DOES trigger 2x procs (620 -> 1240 / 1860, 1002 -> 2003 / 3004, 1416 -> 2832) and climbs EP orbs (4 -> 7) during channel; Jaguaraun Overcharged Thunder Rush Claw remains unverified live.",
       hiddenSecrets: [
-        "Comparator models active skill scaling; basic-attack weavers gain an extra ~1.5x expected basic-hit multiplier from the 50% double-damage proc."
+        "Comparator models active skill scaling; basic-attack weavers gain an extra ~1.5x expected basic-hit multiplier from the 50% double-damage proc.",
+        "Verified live on Gachapus Bubble Barrage (note: Rigged Draw is locked out mid-channel, so rig [Jackpot] with ATK Basics first)."
       ]
     },
     {
@@ -1387,12 +1388,12 @@ tr:hover td {
       name: "Riftbreaker Goggles",
       role: "Crit-Break Specialist (Season 1 Pt 2)",
       bucket: "Break",
-      maxCapPct: 30,
-      maxCapLabel: "+30% BREAK DMG / +20% Crit Rate / Break Amp",
-      baseStat: "BREAK (+10% BREAK; +20% Crit Rate on [BREAK] at +15)",
-      coreEffect: "Landing a Crit restores 30% of BREAK dealt to your own BREAK bar (or deals +30% extra BREAK DMG if already full).",
-      tier1Plus10: "Enhanced Break & Crit synergy (Alpha Jabster / S1 Pt 2 pool).",
-      tier2Plus15: "When equipped by a [BREAK] Aniimo, increases Crit Rate by +20% and boosts Final Damage taken by targets put into Break State.",
+      maxCapPct: 25,
+      maxCapLabel: "+25% BREAK Restore/DMG / +20% Crit Rate / Break Amp",
+      baseStat: "BREAK (+20.0% BREAK at +15 Legendary)",
+      coreEffect: "Landing a Crit restores 25% of BREAK damage dealt to your own BREAK bar (or deals +25% additional BREAK DMG if already full; verified live +15 tooltip).",
+      tier1Plus10: "When equipped by a [BREAK] Aniimo, increases Crit Rate by +20% (verified live +15 tooltip).",
+      tier2Plus15: "When putting a target into [Break State], increases Final Damage taken.",
       condition: "Best on high-crit [BREAK] role Aniimo; stacks with 250% Break Stun vulnerability.",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Restores Break on crits and boosts Break vulnerability.",
@@ -1431,7 +1432,7 @@ tr:hover td {
       baseStat: "Damage Amp (+20% Legendary at +15)",
       coreEffect: "Using the same skill consecutively increases damage dealt by +5% per stack (max 5 stacks = +25%).",
       tier1Plus10: "Grants an additional +15% Damage Amp after casting the same skill 3 times consecutively.",
-      tier2Plus15: "Max-stack bonus grants extra Crit Rate for sustained single-skill spam.",
+      tier2Plus15: "Grants an additional +30% Crit Rate at max stacks (5 consecutive casts; verified live +15 tooltip).",
       condition: "Resets if you weave a different skill; rewards 1s-CD spam (e.g. Frost Tail Strike).",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Increases damage when casting the same skill repeatedly.",
@@ -1447,14 +1448,14 @@ tr:hover td {
       bucket: "Break",
       maxCapPct: 30,
       maxCapLabel: "+30% Next BREAK DMG / 50% +10 EP",
-      baseStat: "BREAK (+10% BREAK Legendary)",
+      baseStat: "BREAK (+20.0% BREAK at +15 Legendary)",
       coreEffect: "Taking damage grants a Counter Mark increasing the next BREAK damage dealt by +30%.",
-      tier1Plus10: "Grants Combat Power / counter-scaling enhancements.",
+      tier1Plus10: "BREAK +2 (verified live +15 tooltip).",
       tier2Plus15: "50% chance to instantly gain +10 EP when consuming a Counter Mark to deal damage.",
       condition: "Requires taking a hit to generate Counter Mark; pairs with Minespine +15 Pact (shockwave on hit).",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Grants Counter Mark on taking damage for +30% next BREAK damage.",
-      engineReality: "Needs incoming hits to trigger—0% uptime on pure ranged/sleep-locked rotations, but feeds Minespine +15 Pact & Coraliz EP loops.",
+      engineReality: "Calculator applies +30% BREAK stat before the Break-role formula (not +30% BREAK damage multiplier). Does not simulate incoming-hit triggering, mark consumption/reset, or +15 EP gain. Actual game behavior and lifecycle unverified.",
       hiddenSecrets: [
         "Pairs with Minespine +15 Pact (taking damage during Seismic Wave releases extra shockwaves) and Helgon / Rookey Ballistic Guard."
       ]
@@ -1523,10 +1524,10 @@ tr:hover td {
       bucket: "Defensive",
       maxCapPct: 6,
       maxCapLabel: "4%-6% Max HP Shield -> Team Heal",
-      baseStat: "HP (+10% Max HP Legendary)",
-      coreEffect: "Grants a 4%-6% Max HP shield after taking damage a set number of times.",
-      tier1Plus10: "Improves shield strength and trigger cadence.",
-      tier2Plus15: "Converts remaining unbroken shield into team-wide healing when the shield duration expires.",
+      baseStat: "HP (+20.0% Max HP at +15 Legendary)",
+      coreEffect: "Grants a shield equal to 4% of max HP for 5s after taking damage 10 times (verified live +15 tooltip).",
+      tier1Plus10: "Increases the shield to 6% of max HP.",
+      tier2Plus15: "Converts 100% of the remaining shield into healing for the whole team if the shield remains unbroken when its duration ends.",
       condition: "Requires taking damage without breaking the shield completely.",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Grants a shield after taking hits and heals teammates if unbroken.",
@@ -1542,10 +1543,10 @@ tr:hover td {
       bucket: "Defensive",
       maxCapPct: 2,
       maxCapLabel: "2% Max HP Passive Lightning Aura (3m)",
-      baseStat: "HP (+10% Max HP Legendary)",
-      coreEffect: "Continuously deals passive Lightning damage equal to 2% of Max HP to enemies within 3 meters.",
-      tier1Plus10: "Adds Damage Reduction utility.",
-      tier2Plus15: "Adds Damage Reduction and target taunt after casting skills.",
+      baseStat: "HP (+20.0% Max HP at +15 Legendary)",
+      coreEffect: "Continuously deals passive Lightning damage equal to 2% of max HP to enemies within 3m (verified live +15 tooltip).",
+      tier1Plus10: "HP +2 (verified live +15 tooltip).",
+      tier2Plus15: "After casting a skill, gains 10% DMG reduction for 5s and taunts all targets within 10m.",
       condition: "Scales off Max HP and requires staying within 3m melee range.",
       enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
       tooltipClaim: "Deals 2% Max HP Lightning AoE around you and taunts at +15.",
@@ -1590,6 +1591,102 @@ tr:hover td {
       engineReality: "Negligible solo healing, but pairs directly with Leafy (Turf creator) and provides constant HP recovery ticks.",
       hiddenSecrets: [
         "Leafy's Cyclone of Leaves & Vitality Blooms generate Turf on demand for 12s-20s."
+      ]
+    },
+    {
+      id: "ring-of-tidal-surge",
+      name: "Ring of Tidal Surge",
+      role: "Support/REGEN +10% ATK & Active +2 ATK/BRK Pot (S2 Alpha Stashix)",
+      bucket: "Energy / Utility",
+      maxCapPct: 10,
+      maxCapLabel: "+10% Carrier ATK + Active +2 ATK/BREAK Pot (+15)",
+      baseStat: "REGEN (+3% Rare / +5% Epic / +10% Legendary)",
+      coreEffect: "A deployed Support or REGEN Aniimo carrying this item gains +10% ATK.",
+      tier1Plus10: "The carrying Support or REGEN Aniimo gains +2 points in ALL SIX Potential stats (HP, ATK, P.DEF, M.DEF, REGEN, BREAK).",
+      tier2Plus15: "Increases the ACTIVE on-field Aniimo's ATK Potential and BREAK Potential by +2 points (non-stacking across multiple copies).",
+      condition: "Drops from Alpha Stashix (Sunset Shoals Coast, paired with Vanguard's Whistle) & Whisperwake chests; carrier must be Support or REGEN role.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "Boosts Support/REGEN carrier ATK by 10% and feeds +2 ATK & BREAK Potential to your active Aniimo at +15.",
+      engineReality: "Season 2 off-field damage & breakpoint amplifier: boosts ATK-scaled supports (Conchkid, Jargoyle, Streap, Eklue, Tromber) while feeding +2 ATK/BREAK Potential to your active carry (unconfirmed in game).",
+      hiddenSecrets: [
+        "Farms simultaneously with Vanguard's Whistle at Alpha Stashix in Sunset Shoals (30 Primegy/stamina claim).",
+        "+15's +2 active ATK/BREAK Potential can push a 14-Potential carry past the >15 Potential Doubling threshold without occupying the carry's own Held Item slot (unconfirmed in game)."
+      ]
+    },
+    {
+      id: "oceans-call",
+      name: "Ocean's Call",
+      role: "Water Guaranteed-Crit Chain & +20% Final DMG (S2 Tempestra)",
+      bucket: "Multiplicative",
+      maxCapPct: 20,
+      maxCapLabel: "Next Skill Auto-Crit + +20% Guaranteed-Crit Final DMG",
+      baseStat: "Crit Damage (+20% Legendary)",
+      coreEffect: "When casting a Water skill that is guaranteed to crit, the caster's next skill is also guaranteed to crit (cannot chain-trigger repeatedly).",
+      tier1Plus10: "Triggering the Core Effect immediately restores +10 EP.",
+      tier2Plus15: "Increases Final Damage dealt by guaranteed-crit skills by +20% and reduces Core Skill cooldown by 3s.",
+      condition: "Purchased for 30 Echoes of the Sea in Conch Companionship Event Shop (also in Alpha Jartillary / S2 drop pool); requires guaranteed-crit Water trigger.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "Chains a second guaranteed crit off guaranteed-crit Water skills and boosts guaranteed-crit Final Damage by +20% at +15.",
+      engineReality: "Built specifically to bypass Tempestra's fixed 20% Crit Rate trait (Tidal Rhythm): Slow the Tempo (4 Notes) and Hold the Note (200 Ult) force guaranteed crits, chaining auto-crit onto A Solo to Remember / Cue the Waves with +20% Final DMG (unconfirmed in game).",
+      hiddenSecrets: [
+        "Best purchased directly for 30 Echoes of the Sea in the Conch Companionship shop rather than relying on chest/Alpha RNG."
+      ]
+    },
+    {
+      id: "waveguard-shield",
+      name: "Waveguard Shield",
+      role: "Shielded-Ice Boost & -30% Slow Spike (S2 Alpha Jartillary)",
+      bucket: "Elemental Buff",
+      maxCapPct: 8,
+      maxCapLabel: "+8% Base Ice Boost + 3 Triggered Ice Stacks (+15)",
+      baseStat: "Ice Elemental Boost (+2% Rare / +4% Epic / +8% Legendary)",
+      coreEffect: "While shielded, dealing or taking damage has a 15% chance (1s ICD per target) to fire a 20-Might Ice Spike and reduce target Move Speed & Basic Attack Speed by 30% for 10s.",
+      tier1Plus10: "Increases Ice Spike trigger chance from 15% to 30%.",
+      tier2Plus15: "Grants up to 3 stacks of extra Ice Elemental Boost when triggered.",
+      condition: "Drops from Alpha Jartillary (Tidehaze Isle) & Whisperwake chests; requires an active shield on the wearer.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "Boosts Ice damage and fires slowing Ice Spikes while shielded.",
+      engineReality: "Synergizes directly with Season 2 shielded-Ice kits: Frostwingel (Glacial Ward 10% ATK shield), Malevsera (7% post-Umbral shield), Wavwal (15% team shield), and Conchkid (Victory Cry shield) (unconfirmed in game).",
+      hiddenSecrets: [
+        "Drops from Alpha Jartillary on Tidehaze Isle; keeps full uptime whenever Wavwal or Frostwingel shields stay active."
+      ]
+    },
+    {
+      id: "ambushers-cloak",
+      name: "Ambusher's Cloak",
+      role: "Back-Attack / Stealth Crit DPS",
+      bucket: "Additive",
+      maxCapPct: 45,
+      maxCapLabel: "+25% Back-Attack Amp (+20% Base) / +15% Crit / +30% Crit DMG",
+      baseStat: "Damage Amp (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+      coreEffect: "Damage Amp +25% for attacks in stealth or from behind.",
+      tier1Plus10: "Back attacks gain +15% Crit Rate.",
+      tier2Plus15: "Increases Crit Damage by +30% for 5s after landing a successful back attack. Refreshes duration on repeated triggers.",
+      condition: "Attacking from stealth or behind the target.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "+25% Damage Amp from stealth/behind, +15% Crit Rate (+10), and +30% Crit DMG for 5s (+15).",
+      engineReality: "Synced from Aniimo Companion (aniimotools.dev). Combines Additive Damage Amp with Crit Rate and Crit DMG (subject to global 300% Crit DMG cap; exact bucket split unconfirmed in game).",
+      hiddenSecrets: [
+        "Global Crit Damage is hard-capped at 300% (3.0x); keep total Crit DMG buffs below the cap on back-attack setups."
+      ]
+    },
+    {
+      id: "pearl-of-the-sea",
+      name: "Pearl of the Sea",
+      role: "Water Terrain DPS / REGEN Support",
+      bucket: "Elemental Buff",
+      maxCapPct: 15,
+      maxCapLabel: "+15% Water DMG / -20% Water RES / +15% REGEN",
+      baseStat: "REGEN (+3% Rare / +5% Epic / +10% base Legendary; +20% at +15)",
+      coreEffect: "Increases Movement Speed by +25% and REGEN by +15% while in water terrain. Lasts 2s after leaving.",
+      tier1Plus10: "While in a water field, increases Water damage dealt by +15%.",
+      tier2Plus15: "Reduces Water resistance by 20% for 3s when attacking targets in water terrain.",
+      condition: "Standing or attacking targets inside water terrain / puddles.",
+      enhancementLevels: "Rare +5 / Epic +10 / Legendary +15",
+      tooltipClaim: "+25% Move Speed and +15% REGEN in water, +15% Water DMG (+10), and -20% Water RES shred (+15).",
+      engineReality: "Synced from Aniimo Companion (aniimotools.dev). Water RES shred folds into the elemental multiplier bucket alongside Sherro/Tempestra puddle synergy (unconfirmed in game).",
+      hiddenSecrets: [
+        "Pair with puddle-creators (Panpanta, Erlath, Sherro) to keep the Water terrain uptime active away from shorelines."
       ]
     }
   ];
@@ -1961,6 +2058,82 @@ tr:hover td {
       baseRegen: 640,
       defaultItemId: "ferocious-fang",
       notes: "Unlisted Support ATK Exception: Tromber, Luminelle, Eklue, Melloblum, and Panpiota scale off ATK directly when it exceeds 7 × min(Level,60) + 0.3 × ATK (unconfirmed in game).*"
+    },
+    {
+      id: "eepy-kitteh-hypnyto",
+      name: "eepyKITTEH ♂ (Prismana + Sparkling Hypnyto, Lv.70 Box)",
+      stage: "Nova",
+      variant: "Prismana + Sparkling (Perfect / ISTP)",
+      element: "Wind L4 + Light L3",
+      role: "DPS",
+      level: 70,
+      atkPot: 20,
+      regenPot: 20,
+      breakPot: 9,
+      pdefPot: 7,
+      mdefPot: 5,
+      baseAtk: 846,
+      baseBreak: 316,
+      baseRegen: 414,
+      defaultItemId: "explosive-gloves",
+      notes: "Box Carry (CP 3735 w/ Hypnowl/Hypnyto-bonded Explosive Gloves +15; raw ATK 846 [20] without Fang, 933 w/ Fang; HP 13939 [10], P.DEF 303 [7], M.DEF 274 [5], REGEN 414 [20]). Current wheel: Dazzling Prismglare [S] + Gale Bind + Gust + Bewinged Kaleido-Eye [ULT] (swap Gust -> Featherblade/Gleamwing Chase to relocate the 3-feather 0.3s Laser Array). All 4 skills cost 20 EP so Gloves +15 outscale Fang/Dice in calc.js."
+    },
+    {
+      id: "asmodeus-scorchhowl-box",
+      name: "Asmodeus (Prismana + Sparkling Scorchhowl ♀, Lv.70 3-Crown Box)",
+      stage: "Nova",
+      variant: "Prismana + Sparkling (Perfect / ESTP)",
+      element: "Fire L4",
+      role: "DPS",
+      level: 70,
+      atkPot: 20,
+      regenPot: 20,
+      breakPot: 14,
+      pdefPot: 20,
+      mdefPot: 14,
+      baseAtk: 902,
+      baseBreak: 372,
+      baseRegen: 395,
+      defaultItemId: "ferocious-fang",
+      notes: "Box Top CP Carry (CP 4019, HP 16756 [19], P.DEF 494 [20 Crown], M.DEF 406 [14], ATK 902 [20 Crown], REGEN 395 [20 Crown]). Wears bonded Ferocious Fang +15 (Scorchhowl Pact: +6m dash, +40% Amp at ATK > 15)."
+    },
+    {
+      id: "leonidis-helion-box",
+      name: "Leonidis (Helion, Lv.70 Box)",
+      stage: "Lumin",
+      variant: "Basic (Perfect / ENFP)",
+      element: "Light L3",
+      role: "DPS",
+      level: 70,
+      atkPot: 20,
+      regenPot: 20,
+      breakPot: 18,
+      pdefPot: 13,
+      mdefPot: 10,
+      baseAtk: 858,
+      baseBreak: 474,
+      baseRegen: 392,
+      defaultItemId: "ferocious-fang",
+      notes: "Renamed Helion Box Carry (CP 3933, HP 17117 [17], BREAK 474 [18], P.DEF 392 [13], M.DEF 390 [10], ATK 858 [20 Crown], REGEN 392 [20 Crown]). Wears bonded Ferocious Fang +15 (Helion Pact)."
+    },
+    {
+      id: "vilefox-blazen-box",
+      name: "Blazen ♂ (Prismana + Sparkling, Lv.70 Triple-Crown Box)",
+      stage: "Nova",
+      variant: "Prismana + Sparkling (Perfect / ESFP)",
+      element: "Lightning L4 + Dark L3",
+      role: "Break",
+      level: 70,
+      atkPot: 20,
+      regenPot: 20,
+      breakPot: 20,
+      pdefPot: 18,
+      mdefPot: 10,
+      baseAtk: 617,
+      baseBreak: 962,
+      baseRegen: 395,
+      defaultItemId: "gargantuan-horn",
+      notes: "Live Raid Proof (2026-12-20, CP 3856, HP 16150 [12], P.DEF 404 [18], M.DEF 378 [10], Gargantuan Horn +15 Bolty Pact): Triple-Crowned ATK (20), BREAK (20), and REGEN (20) despite no UI thumbs-up on ATK—posted 1,384,400 BREAK Value (#1 Best Strike) + 12,718 Avg DPS alongside 2P Prismana Malevsera (14,090 DPS / 963,371 BREAK Value). Modeled EffATK = 891.5 vs 651.3 at 380 ATK (exact formula coefficients unconfirmed in game).*"
     }
   ];
 
@@ -2206,6 +2379,18 @@ tr:hover td {
       description: "With 3 Refracting Feathers active, teleports them into a closed beam Array for 8s that hits targets on edges every 0.3s for 9 Might."
     },
     {
+      id: "hypnyto-feathers-and-lockdown",
+      aniimo: "Hypnyto",
+      name: "Refracted Feather Array / Gale Bind / Chases",
+      category: "Magical / 12s Lockdown + Array Teleport",
+      might: 63,
+      epCost: 20,
+      cooldownSec: 5,
+      scaling: "3 Feathers (+18% Crit) + 12s Lockdown",
+      pactBonus: "Basic Attacks drop 1 Feather every 3s (+6% Crit Rate each, max 3); all skills cost only 20 EP to keep Explosive Gloves high.",
+      description: "Featherblade Chase (63 Might) & Gleamwing Chase (30 Might, cleanses caster) drop Feathers and drag the active Laser Array under targets; Gale Bind locks targets for 12s inside the 0.3s beam edges."
+    },
+    {
       id: "wind-bomb-therapy",
       aniimo: "Hypnowl / Mesmerowl",
       name: "Wind Bomb Therapy",
@@ -2312,9 +2497,5225 @@ tr:hover td {
       scaling: "-10 EP per Enemy Switch (20s)",
       pactBonus: "Recast early to drop Pollen Puff immediately; forces Chaos squads to pay -10 EP on swaps.",
       description: "Launches a Puffby dropping a Pollen Puff; for 20s, hit targets lose 10 EP whenever an Aniimo switches."
+    },
+    {
+      id: "hold-the-note",
+      aniimo: "Tempestra (S2)",
+      name: "Hold the Note",
+      category: "Magical / Time Stop & Break Pause",
+      might: 180,
+      epCost: "200 Ult",
+      cooldownSec: 20,
+      scaling: "Guaranteed Crit (+40% Tidal Rhythm Crit DMG)",
+      pactBonus: "Trait Tidal Rhythm fixes Tempestra Crit Rate at 20% (+40% Crit DMG); Hold the Note bypasses it with a guaranteed crit.",
+      description: "Stops time for 2s and pauses the target's Break state timer (once per Break state), deals guaranteed-crit Water DMG, and extends [On the Record] by 2s."
+    },
+    {
+      id: "a-solo-to-remember",
+      aniimo: "Tempestra (S2)",
+      name: "A Solo to Remember",
+      category: "Magical / 35% True DMG Bank",
+      might: 60,
+      epCost: 20,
+      cooldownSec: 12,
+      scaling: "35% Recorded Skill + Ult -> True DMG",
+      pactBonus: "Extend the 6s recording window to 8s by firing Hold the Note before [On the Record] expires.",
+      description: "Pulls nearby targets and enters [On the Record] for 6s, recording skill and Ultimate damage dealt and dealing 35% of accumulated damage as True DMG when it ends."
+    },
+    {
+      id: "cue-the-waves",
+      aniimo: "Tempestra (S2)",
+      name: "Cue the Waves / Slow the Tempo",
+      category: "Magical / Basic Empower -> Guaranteed Crit",
+      might: 70,
+      epCost: 30,
+      cooldownSec: 1,
+      scaling: "4 Notes -> Guaranteed Crit AoE",
+      pactBonus: "Bypasses Tidal Rhythm's fixed 20% Crit Rate cap once 4 Note stacks transform it into Slow the Tempo. [Patch v1.2.4192295 Dec 17]: Fixed floating mid-air projectile & changed 2nd projectile from homing to free-flying skillshot.",
+      description: "Deals Water damage, grants 2 Note, and empowers the next 2 Basic Attacks (+1 Note each). At 4 Note, upgrades into [Slow the Tempo] guaranteed-crit AoE. (Tempestra Rift Realm live Dec 18, 2026 – Mar 4, 2027 via 99 Echoes of the Sea)."
+    },
+    {
+      id: "sound-the-charge",
+      aniimo: "Conchkid (S2)",
+      name: "Sound the Charge",
+      category: "Magical / ATK-Scaled Team Amp",
+      might: 30,
+      epCost: 0,
+      cooldownSec: 18,
+      scaling: "20% + 1.88%/100 ATK (Cap 35% Amp + 28% Ice)",
+      pactBonus: "Trait Rallying Call starts combat with 2 Momentum & gains 1/s whenever any ally gains a shield.",
+      description: "0-EP horn blast granting +20%-35% Team Damage Amp for 20s; consumes 2 Momentum to widen AoE and add +16%-28% Team Ice Boost."
+    },
+    {
+      id: "winters-howl",
+      aniimo: "Conchkid (S2)",
+      name: "Winter's Howl",
+      category: "Magical / Shielded-Ally Ice Boost",
+      might: 80,
+      epCost: "100 Ult",
+      cooldownSec: 20,
+      scaling: "+16%-28% Ice (+8%-14% Extra if Shielded)",
+      pactBonus: "Pairs with Wavwal Weather the Storm (15% team shield) or Frostwingel Glacial Ward for up to +42% Ice Boost.",
+      description: "Summons an ice tornado granting +16%-28% Team Ice Boost for 30s; shielded allies gain an extra +8%-14% Ice Boost."
+    },
+    {
+      id: "unmasked",
+      aniimo: "Malevsera (S2)",
+      name: "Unmasked / Vicious Streak",
+      category: "Physical / HP-Drain Umbral & +50% BREAK",
+      might: 55,
+      epCost: 20,
+      cooldownSec: 10,
+      scaling: "+20% Ice Boost + Up to +50% BREAK Eff",
+      pactBonus: "Each skill cast >50% HP consumes 10% current HP (shields first)—feeding Conchkid Victory Cry (10 HP losses) & Vicious Streak (peaks @ 50% HP). [Patches v1.2.4168523 & v1.2.4192295]: Fixed damage-immunity logic and shrank collision body across all forms (incl. Egg Heist Umbral guard).",
+      description: "Enters Umbral (+20% Ice Boost). Above 50% Max HP, skill casts consume 10% current HP (draining shields first); ending Umbral grants a 7% Max HP shield."
+    },
+    {
+      id: "fiends-verdict",
+      aniimo: "Malevsera (S2)",
+      name: "Fiend's Verdict",
+      category: "Physical / <10% HP Execute Ult",
+      might: 155,
+      epCost: "100 Ult",
+      cooldownSec: 8,
+      scaling: "Instant Execute <10% HP (Non-Alpha/Omega)",
+      pactBonus: "Combines with Halo Hustle (-50% enemy healing for 15s, Prismana Form) to force targets into execute range.",
+      description: "Unleashes claw strikes; final blow instantly executes targets below 10% HP (Alpha and Omega immune)."
+    },
+    {
+      id: "weather-the-storm",
+      aniimo: "Wavwal (S2)",
+      name: "Weather the Storm / Cold Current",
+      category: "Support / Team Shield + +36% Ice EP",
+      might: 0,
+      epCost: "100 Ult",
+      cooldownSec: 20,
+      scaling: "15% Max HP Team Shield + +36% EP Regen",
+      pactBonus: "Trait Cold Current grants +24%-36% (+2.40%/100 REGEN) Energy Regen Rate to shielded Ice-type allies.",
+      description: "Grants all allies a 15% Max HP shield for 20s and restores 16-24 EP immediately, activating Cold Current on Ice teammates."
+    },
+    {
+      id: "tidal-echo-for-old-times",
+      aniimo: "Tempelody (S2)",
+      name: "Tidal Echo & For Old Times' Sake",
+      category: "Support / Water Crit -> +43.2 EP Battery",
+      might: 0,
+      epCost: "100 Ult",
+      cooldownSec: 20,
+      scaling: "9.6-14.4 EP x 3 per Cast + 20%-30% Recharge",
+      pactBonus: "Trait Tidal Echo gains Wavenotes on Water ally crits (up to 6) and spends 2/hit x 3 = +43.2 EP per skill cast; Breaking Wave (Coraldune) drops Puddles.",
+      description: "Restores 24-36 EP and creates a 10s Music Hall (+20%-30% Energy Recharge scaling with REGEN), paired with Call and Response (3-bounce 2% team heal)."
+    },
+    {
+      id: "every-piece-counts",
+      aniimo: "Jargoyle (S2)",
+      name: "Every Piece Counts / Got You Covered",
+      category: "Support / Alternating-Skill Earth Boost",
+      might: 0,
+      epCost: 0,
+      cooldownSec: 30,
+      scaling: "Up to +54.6% Earth Boost (6 Shards) + Projectile Wall",
+      pactBonus: "Trait Shard by Shard gains 1 Pottery Shard whenever any party member uses a different skill from the last one.",
+      description: "0-EP buff consuming up to 6 Pottery Shards for 4.8%-8.4% Earth Boost each (plus 2.4%-4.2% base); Got You Covered Ult destroys projectiles & grants +20%-35% Earth Boost."
+    },
+    {
+      id: "shards-of-fury",
+      aniimo: "Jartillary (S2)",
+      name: "Shards of Fury / Flexible Assembly",
+      category: "Physical / Dual-Mode +25% Amp & -15% RES",
+      might: 60,
+      epCost: 20,
+      cooldownSec: 1,
+      scaling: "+25% Amp on Form Swap + -15% Earth RES",
+      pactBonus: "Trait Flexible Assembly grants +25% DMG Amp (10s) on every [Suppression] <-> [Bombardment] switch; Prismana Form unlocks Dark Pot Assault.",
+      description: "Suppression Mode whirls pottery shards for 5s shredding Earth RES by 15% (15s); Bombardment Mode fires 25%-Might AoE shots."
+    },
+    {
+      id: "flaming-trail",
+      aniimo: "Streap (S2)",
+      name: "Flaming Trail / Steam Furnace",
+      category: "Physical / 20-Stack Fire DoT Engine",
+      might: 30,
+      epCost: 0,
+      cooldownSec: 20,
+      scaling: "20 Stacks x 1.28%-2.24% Party Fire DoT",
+      pactBonus: "Trait Steam Furnace gains Thermal Pressure whenever ANY teammate applies Fire Debuff (max 20); Scorching Rush Ult adds +16%-28% Fire DMG.",
+      description: "0-EP spin pulling targets and consuming all Thermal Pressure stacks to grant the party +1.28%-2.24% Fire DoT per stack for 20s."
+    },
+    {
+      id: "all-hands-on-deck",
+      aniimo: "Stashix (S2)",
+      name: "All Hands on Deck / Gold Rush",
+      category: "Physical / 3 Tressix Minions + +40% BREAK",
+      might: 12,
+      epCost: "100 Ult",
+      cooldownSec: 8,
+      scaling: "3 Minions + +40% BREAK Eff (5 Kim Coins)",
+      pactBonus: "Trait Gold Rush drops Kim coins on alternating skills (+8% BREAK Eff x 5 = +40%, 30s); Nighttime Form unlocks You've Been Warned (-40% enemy DMG dealt).",
+      description: "Summons 3 Tressix minions for 15s that attack, drop Kim coins, and auto-turn them in to boost Stashix's BREAK efficiency."
+    },
+    {
+      id: "glacial-ward-whiteout",
+      aniimo: "Frostwingel (S2)",
+      name: "Glacial Ward & Whiteout",
+      category: "Magical / 30-Stack Frostmark Detonation",
+      might: 110,
+      epCost: 20,
+      cooldownSec: 15,
+      scaling: "30 Frostmark + 10% ATK Shield + 2.5s Freeze",
+      pactBonus: "Trait Glacial Ward stacks Frostmark on Basic Attacks and grants a 10% ATK shield (8s) on detonation—feeding Conchkid Momentum. [Patch v1.2.4192295 Dec 17]: Shrank collision hitbox (2.0m/1.0m -> 1.8m/0.4m) to stop terrain snagging & scaled up captured model size.",
+      description: "Summons a 4s blizzard (-25% Move Speed) detonating Frostmark stacks for bonus AoE damage and 2.5s Freeze; Prismana Form (Ice + Light) unlocks Chilling Light (12s Lockdown)."
+    },
+    {
+      id: "irisalis-florae-descent",
+      aniimo: "Irisalis",
+      name: "Florae Descent (Ultimate)",
+      category: "Magical / Grass Clone Ultimate",
+      might: 240,
+      epCost: "200 Ult",
+      cooldownSec: 8,
+      scaling: "ATK (Clone Loop)",
+      pactBonus: "Coexists with the clone summoned by Irisalis Shadow; recasting resets the Ultimate clone.",
+      description: "Condenses energy into a massive phantom that dives down and slams for area damage, leaving 1 Irisalis clone for 30s."
+    },
+    {
+      id: "irisalis-shadow",
+      aniimo: "Irisalis",
+      name: "Irisalis Shadow",
+      category: "Magical / Grass Clone Summon",
+      might: 90,
+      epCost: 40,
+      cooldownSec: 3,
+      scaling: "ATK (Clone Loop)",
+      pactBonus: "Core clone engine for Egg Heist EH-1 and Rookey Bouncy Sling testing (unconfirmed in game).",
+      description: "After Iris Shot hits a target, summons 1 Iris Clone for 30s that immediately fires a Floral Gleam Beam. Recasting resets the clones."
+    },
+    {
+      id: "irisalis-whirling-blossom-rain",
+      aniimo: "Irisalis",
+      name: "Whirling Blossom Rain",
+      category: "Magical / Grass Homing Multi-Hit",
+      might: 60,
+      epCost: 20,
+      cooldownSec: 1,
+      scaling: "ATK (Clone Trigger)",
+      pactBonus: "Activates all active Iris clones to fire floral light beams together.",
+      description: "Spins and dashes in the chosen direction, firing multiple homing bolts in succession while triggering all Iris clones."
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+  <script>
+(function (global) {
+  const DB = (global.ANIIMO_DB = global.ANIIMO_DB || {});
+  DB.roster = DB.roster || [];
+
+  DB.vilefoxProfile = {
+  "name": "Vilefox",
+  "level": "66",
+  "adventureDays": 56,
+  "petValue": 306,
+  "fashionValue": 4125,
+  "rainbowCount": 38,
+  "shineCount": 62,
+  "campLevel": "15",
+  "badgeCount": 83,
+  "eggHeist": {
+    "gradeId": "7-1",
+    "evacuateCount": 493,
+    "successRate": "0.8514680483592401",
+    "robEggCount": 579
+  },
+  "syncedAt": "2026-12-24T05:17:36Z"
+};
+
+  DB.vilefoxBox = [
+  {
+    "id": "vf-auIKK69ONQJ0NoUI",
+    "uid": "auIKK69ONQJ0NoUI",
+    "name": "Scorchhowl",
+    "level": 70,
+    "cp": 4040,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Scorching Flames",
+    "potentials": {
+      "hp": 20,
+      "atk": 20,
+      "pdef": 20,
+      "regen": 20,
+      "mdef": 15,
+      "break": 15
+    },
+    "stats": {
+      "hp": 17409,
+      "atk": 902,
+      "pdef": 494,
+      "regen": 395,
+      "mdef": 409,
+      "break": 375
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-au4nAwy6T4t04Mh7",
+    "uid": "au4nAwy6T4t04Mh7",
+    "name": "Blazen",
+    "level": 70,
+    "cp": 3886,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Electric",
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Power Sustain",
+    "potentials": {
+      "hp": 12,
+      "atk": 20,
+      "pdef": 18,
+      "regen": 20,
+      "mdef": 10,
+      "break": 20
+    },
+    "stats": {
+      "hp": 16515,
+      "atk": 617,
+      "pdef": 404,
+      "regen": 404,
+      "mdef": 378,
+      "break": 962
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awkz-FoXDd_3EBvB",
+    "uid": "awkz-FoXDd_3EBvB",
+    "name": "Hypnyto",
+    "level": 70,
+    "cp": 3735,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Wind",
+      "Holy"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "折光羽阵",
+    "potentials": {
+      "hp": 10,
+      "atk": 20,
+      "pdef": 7,
+      "regen": 20,
+      "mdef": 5,
+      "break": 9
+    },
+    "stats": {
+      "hp": 13939,
+      "atk": 846,
+      "pdef": 303,
+      "regen": 414,
+      "mdef": 274,
+      "break": 316
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avGHOPNF8LM5M1T4",
+    "uid": "avGHOPNF8LM5M1T4",
+    "name": "Irisalis",
+    "level": 70,
+    "cp": 3732,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Grass"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Bloom Cluster",
+    "potentials": {
+      "hp": 8,
+      "atk": 20,
+      "pdef": 8,
+      "regen": 17,
+      "mdef": 6,
+      "break": 6
+    },
+    "stats": {
+      "hp": 12062,
+      "atk": 846,
+      "pdef": 336,
+      "regen": 418,
+      "mdef": 314,
+      "break": 349
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avkqX0cnN_jJKbKI",
+    "uid": "avkqX0cnN_jJKbKI",
+    "name": "Ekrim",
+    "level": 69,
+    "cp": 3434,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Dark",
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Heart Spike",
+    "potentials": {
+      "hp": 14,
+      "atk": 10,
+      "pdef": 10,
+      "regen": 17,
+      "mdef": 9,
+      "break": 20
+    },
+    "stats": {
+      "hp": 15960,
+      "atk": 482,
+      "pdef": 368,
+      "regen": 387,
+      "mdef": 326,
+      "break": 751
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayGMJZB0EO_8XHBc",
+    "uid": "ayGMJZB0EO_8XHBc",
+    "name": "Malevsera",
+    "level": 70,
+    "cp": 3297,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Ice",
+      "Holy"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Vicious Streak",
+    "potentials": {
+      "hp": 8,
+      "atk": 17,
+      "pdef": 5,
+      "regen": 5,
+      "mdef": 10,
+      "break": 17
+    },
+    "stats": {
+      "hp": 13513,
+      "atk": 526,
+      "pdef": 329,
+      "regen": 275,
+      "mdef": 433,
+      "break": 831
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avDX1NyDYSGqf1I4",
+    "uid": "avDX1NyDYSGqf1I4",
+    "name": "Glameep",
+    "level": 66,
+    "cp": 3052,
+    "rating": 4,
+    "position": "HEAL",
+    "role": "Support",
+    "elements": [
+      "Grass",
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Bubble Energy",
+    "potentials": {
+      "hp": 20,
+      "atk": 5,
+      "pdef": 7,
+      "regen": 20,
+      "mdef": 4,
+      "break": 5
+    },
+    "stats": {
+      "hp": 18287,
+      "atk": 446,
+      "pdef": 300,
+      "regen": 342,
+      "mdef": 276,
+      "break": 259
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-au3st8wRa3xzkjw0",
+    "uid": "au3st8wRa3xzkjw0",
+    "name": "Somniwing",
+    "level": 70,
+    "cp": 3046,
+    "rating": 4,
+    "position": "ENERGY",
+    "role": "RegenScaler",
+    "elements": [
+      "Grass",
+      "Wind"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Energy Full",
+    "potentials": {
+      "hp": 19,
+      "atk": 4,
+      "pdef": 4,
+      "regen": 16,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 15294,
+      "atk": 439,
+      "pdef": 313,
+      "regen": 544,
+      "mdef": 296,
+      "break": 270
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-au-FmL8zQqZE2bYW",
+    "uid": "au-FmL8zQqZE2bYW",
+    "name": "Stellarys",
+    "level": 65,
+    "cp": 2996,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark",
+      "Ice"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Grand Sorcerer",
+    "potentials": {
+      "hp": 6,
+      "atk": 19,
+      "pdef": 5,
+      "regen": 15,
+      "mdef": 5,
+      "break": 4
+    },
+    "stats": {
+      "hp": 10658,
+      "atk": 726,
+      "pdef": 244,
+      "regen": 324,
+      "mdef": 233,
+      "break": 285
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avlOr9IbgfOfH5Oi",
+    "uid": "avlOr9IbgfOfH5Oi",
+    "name": "Glacy",
+    "level": 70,
+    "cp": 2885,
+    "rating": 4,
+    "position": "HEAL",
+    "role": "Support",
+    "elements": [
+      "Water",
+      "Holy"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Water Spirit",
+    "potentials": {
+      "hp": 20,
+      "atk": 4,
+      "pdef": 4,
+      "regen": 20,
+      "mdef": 8,
+      "break": 4
+    },
+    "stats": {
+      "hp": 16403,
+      "atk": 441,
+      "pdef": 257,
+      "regen": 336,
+      "mdef": 395,
+      "break": 264
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayCw9ZcfhVzfJdFP",
+    "uid": "ayCw9ZcfhVzfJdFP",
+    "name": "Frostwingel",
+    "level": 67,
+    "cp": 2871,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Ice",
+      "Holy"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Glacial Ward",
+    "potentials": {
+      "hp": 5,
+      "atk": 18,
+      "pdef": 5,
+      "regen": 11,
+      "mdef": 5,
+      "break": 5
+    },
+    "stats": {
+      "hp": 9966,
+      "atk": 800,
+      "pdef": 218,
+      "regen": 308,
+      "mdef": 295,
+      "break": 267
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avzPlVwiJ58pdqfw",
+    "uid": "avzPlVwiJ58pdqfw",
+    "name": "sparkelf",
+    "level": 66,
+    "cp": 2776,
+    "rating": 4,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Fire"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Reliable Fire Companion",
+    "potentials": {
+      "hp": 20,
+      "atk": 20,
+      "pdef": 6,
+      "regen": 12,
+      "mdef": 5,
+      "break": 5
+    },
+    "stats": {
+      "hp": 14891,
+      "atk": 674,
+      "pdef": 228,
+      "regen": 337,
+      "mdef": 300,
+      "break": 271
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayjEtB5ykeNH1a7v",
+    "uid": "ayjEtB5ykeNH1a7v",
+    "name": "Tempestra",
+    "level": 70,
+    "cp": 2525,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Water"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Tidal Rhythm",
+    "potentials": {
+      "hp": 9,
+      "atk": 18,
+      "pdef": 6,
+      "regen": 18,
+      "mdef": 6,
+      "break": 6
+    },
+    "stats": {
+      "hp": 12889,
+      "atk": 740,
+      "pdef": 207,
+      "regen": 360,
+      "mdef": 278,
+      "break": 326
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayjmcb0izwf0Mfyk",
+    "uid": "ayjmcb0izwf0Mfyk",
+    "name": "Scorchhowl",
+    "level": 60,
+    "cp": 2367,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Fire",
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Scorching Flames",
+    "potentials": {
+      "hp": 5,
+      "atk": 8,
+      "pdef": 3,
+      "regen": 8,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 10142,
+      "atk": 520,
+      "pdef": 276,
+      "regen": 251,
+      "mdef": 259,
+      "break": 245
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axSwbp0lnKeMj77j",
+    "uid": "axSwbp0lnKeMj77j",
+    "name": "Pouchwisp",
+    "level": 68,
+    "cp": 2278,
+    "rating": 4,
+    "position": "ENERGY",
+    "role": "Support",
+    "elements": [
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "The More, the Merrier",
+    "potentials": {
+      "hp": 5,
+      "atk": 9,
+      "pdef": 5,
+      "regen": 9,
+      "mdef": 5,
+      "break": 5
+    },
+    "stats": {
+      "hp": 10808,
+      "atk": 551,
+      "pdef": 272,
+      "regen": 340,
+      "mdef": 255,
+      "break": 270
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-au4c2qIqHsd8u10Y",
+    "uid": "au4c2qIqHsd8u10Y",
+    "name": "Inferlupa",
+    "level": 60,
+    "cp": 2164,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Dark",
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Full Energy",
+    "potentials": {
+      "hp": 4,
+      "atk": 5,
+      "pdef": 4,
+      "regen": 17,
+      "mdef": 4,
+      "break": 16
+    },
+    "stats": {
+      "hp": 10068,
+      "atk": 372,
+      "pdef": 240,
+      "regen": 300,
+      "mdef": 283,
+      "break": 612
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axyFFdG3rOc_aKyk",
+    "uid": "axyFFdG3rOc_aKyk",
+    "name": "Eklue",
+    "level": 70,
+    "cp": 2160,
+    "rating": 4,
+    "position": "SUP",
+    "role": "SupportAtk",
+    "elements": [
+      "Wind",
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Judgment Storm",
+    "potentials": {
+      "hp": 13,
+      "atk": 13,
+      "pdef": 4,
+      "regen": 6,
+      "mdef": 7,
+      "break": 4
+    },
+    "stats": {
+      "hp": 12428,
+      "atk": 645,
+      "pdef": 289,
+      "regen": 256,
+      "mdef": 227,
+      "break": 260
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-augNyUPzG4GLBjD4",
+    "uid": "augNyUPzG4GLBjD4",
+    "name": "Blazen",
+    "level": 60,
+    "cp": 2154,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Power Sustain",
+    "potentials": {
+      "hp": 5,
+      "atk": 3,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 8
+    },
+    "stats": {
+      "hp": 11775,
+      "atk": 357,
+      "pdef": 251,
+      "regen": 269,
+      "mdef": 265,
+      "break": 526
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awIF3IAj9qcyPa1i",
+    "uid": "awIF3IAj9qcyPa1i",
+    "name": "Turbo",
+    "level": 64,
+    "cp": 2090,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Wind",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Shrouded in Mist",
+    "potentials": {
+      "hp": 3,
+      "atk": 7,
+      "pdef": 3,
+      "regen": 4,
+      "mdef": 6,
+      "break": 3
+    },
+    "stats": {
+      "hp": 9134,
+      "atk": 496,
+      "pdef": 255,
+      "regen": 247,
+      "mdef": 307,
+      "break": 239
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axsQ7xte7i0NI7pL",
+    "uid": "axsQ7xte7i0NI7pL",
+    "name": "Stashix",
+    "level": 65,
+    "cp": 1894,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Gold Rush",
+    "potentials": {
+      "hp": 8,
+      "atk": 3,
+      "pdef": 5,
+      "regen": 4,
+      "mdef": 4,
+      "break": 8
+    },
+    "stats": {
+      "hp": 12200,
+      "atk": 346,
+      "pdef": 299,
+      "regen": 216,
+      "mdef": 280,
+      "break": 543
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-aveaEJirqD0RJpla",
+    "uid": "aveaEJirqD0RJpla",
+    "name": "Hoptail",
+    "level": 65,
+    "cp": 1894,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Wind",
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Elastic Potential",
+    "potentials": {
+      "hp": 5,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 3
+    },
+    "stats": {
+      "hp": 10690,
+      "atk": 558,
+      "pdef": 250,
+      "regen": 231,
+      "mdef": 295,
+      "break": 237
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awD4nf6qS-CcZT2m",
+    "uid": "awD4nf6qS-CcZT2m",
+    "name": "Fenmane",
+    "level": 65,
+    "cp": 1863,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Electric",
+      "Holy"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Thunderbond",
+    "potentials": {
+      "hp": 5,
+      "atk": 18,
+      "pdef": 5,
+      "regen": 11,
+      "mdef": 5,
+      "break": 5
+    },
+    "stats": {
+      "hp": 9689,
+      "atk": 628,
+      "pdef": 204,
+      "regen": 250,
+      "mdef": 216,
+      "break": 240
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awwTxecvypScKc7y",
+    "uid": "awwTxecvypScKc7y",
+    "name": "Bailite",
+    "level": 64,
+    "cp": 1845,
+    "rating": 4,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Potent Erosion",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 8,
+      "regen": 3,
+      "mdef": 4,
+      "break": 5
+    },
+    "stats": {
+      "hp": 8816,
+      "atk": 510,
+      "pdef": 315,
+      "regen": 182,
+      "mdef": 259,
+      "break": 246
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-autpYOHOfHSAIf-A",
+    "uid": "autpYOHOfHSAIf-A",
+    "name": "Grizbo",
+    "level": 65,
+    "cp": 1744,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Raging Rampage",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 11136,
+      "atk": 522,
+      "pdef": 300,
+      "regen": 211,
+      "mdef": 246,
+      "break": 228
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awh70LPrUu96gUw9",
+    "uid": "awh70LPrUu96gUw9",
+    "name": "Panpanta",
+    "level": 61,
+    "cp": 1742,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Water"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Appeal",
+    "potentials": {
+      "hp": 5,
+      "atk": 4,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 9,
+      "break": 8
+    },
+    "stats": {
+      "hp": 10262,
+      "atk": 332,
+      "pdef": 248,
+      "regen": 198,
+      "mdef": 357,
+      "break": 493
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayMuQM4hAUxUc-8L",
+    "uid": "ayMuQM4hAUxUc-8L",
+    "name": "Eklue",
+    "level": 66,
+    "cp": 1697,
+    "rating": 4,
+    "position": "SUP",
+    "role": "SupportAtk",
+    "elements": [
+      "Wind",
+      "Ice"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Judgment Storm",
+    "potentials": {
+      "hp": 9,
+      "atk": 8,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 5,
+      "break": 4
+    },
+    "stats": {
+      "hp": 10641,
+      "atk": 528,
+      "pdef": 233,
+      "regen": 236,
+      "mdef": 211,
+      "break": 231
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-av91P3WSKzlDrPf4",
+    "uid": "av91P3WSKzlDrPf4",
+    "name": "Magmarex",
+    "level": 60,
+    "cp": 1697,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Pyro Charge",
+    "potentials": {
+      "hp": 8,
+      "atk": 5,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 3,
+      "break": 8
+    },
+    "stats": {
+      "hp": 11172,
+      "atk": 351,
+      "pdef": 219,
+      "regen": 185,
+      "mdef": 284,
+      "break": 501
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avCQdBuMsWsm8hdC",
+    "uid": "avCQdBuMsWsm8hdC",
+    "name": "Tubster",
+    "level": 62,
+    "cp": 1689,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Wind"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Victory Concerto",
+    "potentials": {
+      "hp": 4,
+      "atk": 5,
+      "pdef": 3,
+      "regen": 4,
+      "mdef": 8,
+      "break": 17
+    },
+    "stats": {
+      "hp": 9362,
+      "atk": 300,
+      "pdef": 183,
+      "regen": 194,
+      "mdef": 323,
+      "break": 588
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-av1t8nohqc77nvW2",
+    "uid": "av1t8nohqc77nvW2",
+    "name": "Fragrancier",
+    "level": 57,
+    "cp": 1673,
+    "rating": 4,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Dangerous Fragrance",
+    "potentials": {
+      "hp": 9,
+      "atk": 10,
+      "pdef": 4,
+      "regen": 5,
+      "mdef": 5,
+      "break": 5
+    },
+    "stats": {
+      "hp": 7986,
+      "atk": 436,
+      "pdef": 188,
+      "regen": 259,
+      "mdef": 171,
+      "break": 347
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax4PMhypqFALPHs6",
+    "uid": "ax4PMhypqFALPHs6",
+    "name": "Squashel",
+    "level": 64,
+    "cp": 1641,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Blaze",
+    "potentials": {
+      "hp": 8,
+      "atk": 5,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 4,
+      "break": 8
+    },
+    "stats": {
+      "hp": 11873,
+      "atk": 320,
+      "pdef": 285,
+      "regen": 220,
+      "mdef": 270,
+      "break": 544
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayCE2KZfDrMj-Jpk",
+    "uid": "ayCE2KZfDrMj-Jpk",
+    "name": "Scrubbit",
+    "level": 64,
+    "cp": 1630,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Water",
+      "Holy"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Sludge Clearing",
+    "potentials": {
+      "hp": 8,
+      "atk": 5,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 3,
+      "break": 8
+    },
+    "stats": {
+      "hp": 11926,
+      "atk": 336,
+      "pdef": 244,
+      "regen": 222,
+      "mdef": 257,
+      "break": 530
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax3Jt6Twn5MZUrgQ",
+    "uid": "ax3Jt6Twn5MZUrgQ",
+    "name": "Luminelle",
+    "level": 64,
+    "cp": 1630,
+    "rating": 4,
+    "position": "SUP",
+    "role": "SupportAtk",
+    "elements": [
+      "Electric",
+      "Holy"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Arc Surge",
+    "potentials": {
+      "hp": 8,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 3,
+      "mdef": 4,
+      "break": 5
+    },
+    "stats": {
+      "hp": 10937,
+      "atk": 488,
+      "pdef": 225,
+      "regen": 214,
+      "mdef": 213,
+      "break": 231
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayd7_tojVJ_45Qfd",
+    "uid": "ayd7_tojVJ_45Qfd",
+    "name": "Eklue",
+    "level": 64,
+    "cp": 1617,
+    "rating": 3,
+    "position": "SUP",
+    "role": "SupportAtk",
+    "elements": [
+      "Wind",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Judgment Storm",
+    "potentials": {
+      "hp": 7,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 3,
+      "break": 4
+    },
+    "stats": {
+      "hp": 9752,
+      "atk": 500,
+      "pdef": 236,
+      "regen": 236,
+      "mdef": 192,
+      "break": 220
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avB9cNyDYSGqfGsr",
+    "uid": "avB9cNyDYSGqfGsr",
+    "name": "Waleetle",
+    "level": 60,
+    "cp": 1607,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Rock",
+      "Ice"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Overloaded Engine",
+    "potentials": {
+      "hp": 5,
+      "atk": 9,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 3,
+      "break": 5
+    },
+    "stats": {
+      "hp": 8901,
+      "atk": 481,
+      "pdef": 267,
+      "regen": 252,
+      "mdef": 240,
+      "break": 232
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax39W1GCMLxx_x0l",
+    "uid": "ax39W1GCMLxx_x0l",
+    "name": "Scorchhowl",
+    "level": 61,
+    "cp": 1574,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Scorching Flames",
+    "potentials": {
+      "hp": 5,
+      "atk": 8,
+      "pdef": 5,
+      "regen": 8,
+      "mdef": 4,
+      "break": 2
+    },
+    "stats": {
+      "hp": 9417,
+      "atk": 474,
+      "pdef": 258,
+      "regen": 241,
+      "mdef": 257,
+      "break": 211
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-av_PaaNcxVWBOPsx",
+    "uid": "av_PaaNcxVWBOPsx",
+    "name": "Ignitis",
+    "level": 60,
+    "cp": 1565,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark",
+      "Fire"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Battle Fervor",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 5,
+      "regen": 9,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 9172,
+      "atk": 494,
+      "pdef": 246,
+      "regen": 234,
+      "mdef": 238,
+      "break": 224
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-av5bS2SH_MZqEyrj",
+    "uid": "av5bS2SH_MZqEyrj",
+    "name": "Gachapus",
+    "level": 60,
+    "cp": 1561,
+    "rating": 2,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Water",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Bubble Gachapon",
+    "potentials": {
+      "hp": 2,
+      "atk": 4,
+      "pdef": 2,
+      "regen": 4,
+      "mdef": 2,
+      "break": 2
+    },
+    "stats": {
+      "hp": 8224,
+      "atk": 490,
+      "pdef": 186,
+      "regen": 224,
+      "mdef": 185,
+      "break": 223
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avEkrBd-keIRfBAy",
+    "uid": "avEkrBd-keIRfBAy",
+    "name": "Waleetle",
+    "level": 60,
+    "cp": 1560,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Overloaded Engine",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 5,
+      "regen": 8,
+      "mdef": 3,
+      "break": 4
+    },
+    "stats": {
+      "hp": 8832,
+      "atk": 458,
+      "pdef": 253,
+      "regen": 261,
+      "mdef": 255,
+      "break": 220
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awo8jiykTQmoIgyv",
+    "uid": "awo8jiykTQmoIgyv",
+    "name": "Pawney",
+    "level": 60,
+    "cp": 1547,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Pursuit",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 3,
+      "break": 5
+    },
+    "stats": {
+      "hp": 9172,
+      "atk": 494,
+      "pdef": 263,
+      "regen": 207,
+      "mdef": 227,
+      "break": 239
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-aut19RuMsWsmwINQ",
+    "uid": "aut19RuMsWsmwINQ",
+    "name": "Geoclaw",
+    "level": 60,
+    "cp": 1545,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Ice"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Frostbite Sunder",
+    "potentials": {
+      "hp": 4,
+      "atk": 4,
+      "pdef": 8,
+      "regen": 5,
+      "mdef": 4,
+      "break": 9
+    },
+    "stats": {
+      "hp": 9392,
+      "atk": 282,
+      "pdef": 384,
+      "regen": 202,
+      "mdef": 249,
+      "break": 471
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axmQZDqaZlTA8RJY",
+    "uid": "axmQZDqaZlTA8RJY",
+    "name": "Sherro",
+    "level": 60,
+    "cp": 1542,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Water",
+      "Holy"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Tidal Heart",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 9905,
+      "atk": 478,
+      "pdef": 239,
+      "regen": 222,
+      "mdef": 252,
+      "break": 216
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avP5jwtQGZHQFI8p",
+    "uid": "avP5jwtQGZHQFI8p",
+    "name": "Luminelle",
+    "level": 60,
+    "cp": 1542,
+    "rating": 4,
+    "position": "SUP",
+    "role": "SupportAtk",
+    "elements": [
+      "Electric",
+      "Holy"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Arc Surge",
+    "potentials": {
+      "hp": 8,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 5,
+      "mdef": 4,
+      "break": 3
+    },
+    "stats": {
+      "hp": 9835,
+      "atk": 447,
+      "pdef": 199,
+      "regen": 222,
+      "mdef": 211,
+      "break": 202
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-aysmc3dE9MLWVwpI",
+    "uid": "aysmc3dE9MLWVwpI",
+    "name": "Jartillary",
+    "level": 65,
+    "cp": 1535,
+    "rating": 2,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Rock",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Flexible Assembly",
+    "potentials": {
+      "hp": 3,
+      "atk": 5,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 1,
+      "break": 3
+    },
+    "stats": {
+      "hp": 9416,
+      "atk": 480,
+      "pdef": 179,
+      "regen": 239,
+      "mdef": 274,
+      "break": 217
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awwjoARN7arrLEel",
+    "uid": "awwjoARN7arrLEel",
+    "name": "Jaguaraun",
+    "level": 60,
+    "cp": 1527,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Thundercloud Surge",
+    "potentials": {
+      "hp": 8,
+      "atk": 5,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 3,
+      "break": 8
+    },
+    "stats": {
+      "hp": 11375,
+      "atk": 327,
+      "pdef": 258,
+      "regen": 200,
+      "mdef": 219,
+      "break": 490
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axpNPpjNPnFS2kUV",
+    "uid": "axpNPpjNPnFS2kUV",
+    "name": "Sugartini",
+    "level": 59,
+    "cp": 1515,
+    "rating": 4,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Ice",
+      "Water"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Sugar Overload",
+    "potentials": {
+      "hp": 8,
+      "atk": 8,
+      "pdef": 5,
+      "regen": 5,
+      "mdef": 4,
+      "break": 2
+    },
+    "stats": {
+      "hp": 10430,
+      "atk": 436,
+      "pdef": 197,
+      "regen": 207,
+      "mdef": 206,
+      "break": 197
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avMTn9yDYSGqj-iU",
+    "uid": "avMTn9yDYSGqj-iU",
+    "name": "Hexxin",
+    "level": 60,
+    "cp": 1495,
+    "rating": 3,
+    "position": "ENERGY",
+    "role": "Support",
+    "elements": [
+      "Dark",
+      "Grass"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Prank",
+    "potentials": {
+      "hp": 6,
+      "atk": 3,
+      "pdef": 3,
+      "regen": 2,
+      "mdef": 4,
+      "break": 6
+    },
+    "stats": {
+      "hp": 10060,
+      "atk": 347,
+      "pdef": 225,
+      "regen": 274,
+      "mdef": 239,
+      "break": 220
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axN0iJM8Aoiaf-s5",
+    "uid": "axN0iJM8Aoiaf-s5",
+    "name": "Jeburst",
+    "level": 60,
+    "cp": 1471,
+    "rating": 3,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Water",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Turbo Boost",
+    "potentials": {
+      "hp": 6,
+      "atk": 4,
+      "pdef": 3,
+      "regen": 3,
+      "mdef": 2,
+      "break": 6
+    },
+    "stats": {
+      "hp": 9974,
+      "atk": 310,
+      "pdef": 240,
+      "regen": 196,
+      "mdef": 253,
+      "break": 469
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axIkAGTnOFS3wCW9",
+    "uid": "axIkAGTnOFS3wCW9",
+    "name": "Glameep",
+    "level": 57,
+    "cp": 1425,
+    "rating": 3,
+    "position": "HEAL",
+    "role": "Support",
+    "elements": [
+      "Grass",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Bubble Energy",
+    "potentials": {
+      "hp": 7,
+      "atk": 4,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 3,
+      "break": 3
+    },
+    "stats": {
+      "hp": 9727,
+      "atk": 344,
+      "pdef": 219,
+      "regen": 210,
+      "mdef": 205,
+      "break": 197
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awl6lR70zaQWxSFD",
+    "uid": "awl6lR70zaQWxSFD",
+    "name": "Glameep",
+    "level": 59,
+    "cp": 1398,
+    "rating": 2,
+    "position": "HEAL",
+    "role": "Support",
+    "elements": [
+      "Grass",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Bubble Energy",
+    "potentials": {
+      "hp": 4,
+      "atk": 3,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 1,
+      "break": 2
+    },
+    "stats": {
+      "hp": 9808,
+      "atk": 331,
+      "pdef": 226,
+      "regen": 223,
+      "mdef": 208,
+      "break": 197
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-av_kqLlum6Jenj9k",
+    "uid": "av_kqLlum6Jenj9k",
+    "name": "Magmarex",
+    "level": 58,
+    "cp": 1390,
+    "rating": 2,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Pyro Charge",
+    "potentials": {
+      "hp": 5,
+      "atk": 3,
+      "pdef": 2,
+      "regen": 2,
+      "mdef": 3,
+      "break": 5
+    },
+    "stats": {
+      "hp": 10397,
+      "atk": 297,
+      "pdef": 206,
+      "regen": 169,
+      "mdef": 270,
+      "break": 439
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awJSuFyhYYm_1eSg",
+    "uid": "awJSuFyhYYm_1eSg",
+    "name": "Cornet",
+    "level": 52,
+    "cp": 1340,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Wind",
+      "Electric"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Air Superiority",
+    "potentials": {
+      "hp": 4,
+      "atk": 7,
+      "pdef": 4,
+      "regen": 7,
+      "mdef": 4,
+      "break": 2
+    },
+    "stats": {
+      "hp": 7200,
+      "atk": 403,
+      "pdef": 172,
+      "regen": 201,
+      "mdef": 172,
+      "break": 194
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axjpAzOfw-Ih5rn8",
+    "uid": "axjpAzOfw-Ih5rn8",
+    "name": "Grizbo",
+    "level": 57,
+    "cp": 1335,
+    "rating": 2,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Rock",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Raging Rampage",
+    "potentials": {
+      "hp": 2,
+      "atk": 4,
+      "pdef": 2,
+      "regen": 4,
+      "mdef": 2,
+      "break": 2
+    },
+    "stats": {
+      "hp": 9228,
+      "atk": 435,
+      "pdef": 234,
+      "regen": 169,
+      "mdef": 216,
+      "break": 195
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-aysZi9fDFRcZUZGm",
+    "uid": "aysZi9fDFRcZUZGm",
+    "name": "sparkelf",
+    "level": 57,
+    "cp": 1317,
+    "rating": 1,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Reliable Fire Companion",
+    "potentials": {
+      "hp": 3,
+      "atk": 4,
+      "pdef": 2,
+      "regen": 2,
+      "mdef": 2,
+      "break": 1
+    },
+    "stats": {
+      "hp": 8498,
+      "atk": 396,
+      "pdef": 152,
+      "regen": 210,
+      "mdef": 210,
+      "break": 194
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-auScqJdv565gjOvk",
+    "uid": "auScqJdv565gjOvk",
+    "name": "Fenmane",
+    "level": 50,
+    "cp": 1255,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Thunderbond",
+    "potentials": {
+      "hp": 2,
+      "atk": 6,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 3,
+      "break": 4
+    },
+    "stats": {
+      "hp": 6807,
+      "atk": 387,
+      "pdef": 150,
+      "regen": 189,
+      "mdef": 159,
+      "break": 179
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avP1Dmn5Htak9Q9-",
+    "uid": "avP1Dmn5Htak9Q9-",
+    "name": "Royalby",
+    "level": 49,
+    "cp": 1171,
+    "rating": 2,
+    "position": "ENERGY",
+    "role": "Support",
+    "elements": [
+      "Wind",
+      "Holy"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Queen’s Protection",
+    "potentials": {
+      "hp": 2,
+      "atk": 4,
+      "pdef": 2,
+      "regen": 4,
+      "mdef": 2,
+      "break": 2
+    },
+    "stats": {
+      "hp": 6908,
+      "atk": 311,
+      "pdef": 152,
+      "regen": 238,
+      "mdef": 162,
+      "break": 177
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax75uSsUS6_IGfKc",
+    "uid": "ax75uSsUS6_IGfKc",
+    "name": "Inferlupa",
+    "level": 40,
+    "cp": 1099,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Dark",
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Full Energy",
+    "potentials": {
+      "hp": 4,
+      "atk": 4,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 8
+    },
+    "stats": {
+      "hp": 6641,
+      "atk": 219,
+      "pdef": 156,
+      "regen": 180,
+      "mdef": 185,
+      "break": 348
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayievdG3rOc_oE1i",
+    "uid": "ayievdG3rOc_oE1i",
+    "name": "Whirlbite",
+    "level": 39,
+    "cp": 1091,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Water",
+      "Dark"
+    ],
+    "sparkling": true,
+    "prismana": true,
+    "trait": "Surging Wave",
+    "potentials": {
+      "hp": 5,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 9,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 6062,
+      "atk": 319,
+      "pdef": 153,
+      "regen": 154,
+      "mdef": 201,
+      "break": 144
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axhiPCykTQmo4eHU",
+    "uid": "axhiPCykTQmo4eHU",
+    "name": "Hexxin",
+    "level": 8,
+    "cp": 375,
+    "rating": 3,
+    "position": "ENERGY",
+    "role": "Support",
+    "elements": [
+      "Dark",
+      "Grass"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Prank",
+    "potentials": {
+      "hp": 6,
+      "atk": 3,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 3,
+      "break": 3
+    },
+    "stats": {
+      "hp": 2036,
+      "atk": 72,
+      "pdef": 44,
+      "regen": 59,
+      "mdef": 50,
+      "break": 43
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avGBuaIqHsd83RNF",
+    "uid": "avGBuaIqHsd83RNF",
+    "name": "Magmarex",
+    "level": 6,
+    "cp": 355,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Pyro Charge",
+    "potentials": {
+      "hp": 8,
+      "atk": 5,
+      "pdef": 5,
+      "regen": 2,
+      "mdef": 4,
+      "break": 8
+    },
+    "stats": {
+      "hp": 2045,
+      "atk": 59,
+      "pdef": 41,
+      "regen": 30,
+      "mdef": 52,
+      "break": 88
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avMfJV8t3O9Q46BU",
+    "uid": "avMfJV8t3O9Q46BU",
+    "name": "Squashel",
+    "level": 1,
+    "cp": 262,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Blaze",
+    "potentials": {
+      "hp": 8,
+      "atk": 3,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 6,
+      "break": 9
+    },
+    "stats": {
+      "hp": 1149,
+      "atk": 28,
+      "pdef": 26,
+      "regen": 22,
+      "mdef": 26,
+      "break": 53
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-au4dQaIqHsd8u2EU",
+    "uid": "au4dQaIqHsd8u2EU",
+    "name": "Turbo",
+    "level": 1,
+    "cp": 260,
+    "rating": 4,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Wind"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Shrouded in Mist",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 8,
+      "break": 4
+    },
+    "stats": {
+      "hp": 875,
+      "atk": 44,
+      "pdef": 22,
+      "regen": 22,
+      "mdef": 30,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax5NzSsUS6_ICAPH",
+    "uid": "ax5NzSsUS6_ICAPH",
+    "name": "Ignitis",
+    "level": 1,
+    "cp": 256,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark",
+      "Fire"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Battle Fervor",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 917,
+      "atk": 50,
+      "pdef": 27,
+      "regen": 25,
+      "mdef": 23,
+      "break": 23
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axtcuhhLhW1JLBoi",
+    "uid": "axtcuhhLhW1JLBoi",
+    "name": "Jabster",
+    "level": 1,
+    "cp": 251,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Ice",
+      "Electric"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Knuckle Burst",
+    "potentials": {
+      "hp": 6,
+      "atk": 4,
+      "pdef": 8,
+      "regen": 3,
+      "mdef": 3,
+      "break": 8
+    },
+    "stats": {
+      "hp": 1036,
+      "atk": 33,
+      "pdef": 32,
+      "regen": 20,
+      "mdef": 24,
+      "break": 52
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayts_JcfhVzfW7CJ",
+    "uid": "ayts_JcfhVzfW7CJ",
+    "name": "Frostwingel",
+    "level": 1,
+    "cp": 250,
+    "rating": 4,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Ice"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Glacial Ward",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 8,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 860,
+      "atk": 52,
+      "pdef": 16,
+      "regen": 26,
+      "mdef": 26,
+      "break": 23
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awBME9IPJtq5zStI",
+    "uid": "awBME9IPJtq5zStI",
+    "name": "Thornblade",
+    "level": 1,
+    "cp": 249,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Grass",
+      "Water"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Sword Dance",
+    "potentials": {
+      "hp": 3,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 7,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 916,
+      "atk": 49,
+      "pdef": 24,
+      "regen": 24,
+      "mdef": 26,
+      "break": 24
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awmmrDVEgk9jLdKA",
+    "uid": "awmmrDVEgk9jLdKA",
+    "name": "Magmarex",
+    "level": 1,
+    "cp": 246,
+    "rating": 4,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire",
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Pyro Charge",
+    "potentials": {
+      "hp": 8,
+      "atk": 4,
+      "pdef": 5,
+      "regen": 4,
+      "mdef": 3,
+      "break": 8
+    },
+    "stats": {
+      "hp": 1181,
+      "atk": 34,
+      "pdef": 25,
+      "regen": 18,
+      "mdef": 27,
+      "break": 51
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awIFzoAj9qcyPau8",
+    "uid": "awIFzoAj9qcyPau8",
+    "name": "Pawney",
+    "level": 1,
+    "cp": 242,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Pursuit",
+    "potentials": {
+      "hp": 3,
+      "atk": 7,
+      "pdef": 3,
+      "regen": 7,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 874,
+      "atk": 50,
+      "pdef": 27,
+      "regen": 20,
+      "mdef": 23,
+      "break": 25
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayjF4DABk6Cbc9f0",
+    "uid": "ayjF4DABk6Cbc9f0",
+    "name": "Sugartini",
+    "level": 1,
+    "cp": 239,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Ice",
+      "Water"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Sugar Overload",
+    "potentials": {
+      "hp": 7,
+      "atk": 8,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 5,
+      "break": 2
+    },
+    "stats": {
+      "hp": 1013,
+      "atk": 46,
+      "pdef": 20,
+      "regen": 20,
+      "mdef": 22,
+      "break": 21
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axtc9RhLhW1JLCks",
+    "uid": "axtc9RhLhW1JLCks",
+    "name": "Panpanta",
+    "level": 1,
+    "cp": 237,
+    "rating": 3,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Water"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Appeal",
+    "potentials": {
+      "hp": 3,
+      "atk": 3,
+      "pdef": 3,
+      "regen": 5,
+      "mdef": 7,
+      "break": 7
+    },
+    "stats": {
+      "hp": 972,
+      "atk": 30,
+      "pdef": 24,
+      "regen": 19,
+      "mdef": 34,
+      "break": 47
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-auSMQtyDYSGqHW8v",
+    "uid": "auSMQtyDYSGqHW8v",
+    "name": "Bailite",
+    "level": 1,
+    "cp": 236,
+    "rating": 4,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Potent Erosion",
+    "potentials": {
+      "hp": 4,
+      "atk": 8,
+      "pdef": 8,
+      "regen": 4,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 806,
+      "atk": 46,
+      "pdef": 31,
+      "regen": 19,
+      "mdef": 22,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax5O2ysUS6_ICB_s",
+    "uid": "ax5O2ysUS6_ICB_s",
+    "name": "Ignitis",
+    "level": 1,
+    "cp": 236,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark",
+      "Fire"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Battle Fervor",
+    "potentials": {
+      "hp": 4,
+      "atk": 7,
+      "pdef": 4,
+      "regen": 6,
+      "mdef": 3,
+      "break": 2
+    },
+    "stats": {
+      "hp": 952,
+      "atk": 50,
+      "pdef": 27,
+      "regen": 23,
+      "mdef": 22,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axtdDxhLhW1JLDEN",
+    "uid": "axtdDxhLhW1JLDEN",
+    "name": "Thornblade",
+    "level": 1,
+    "cp": 236,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Grass",
+      "Water"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Sword Dance",
+    "potentials": {
+      "hp": 3,
+      "atk": 7,
+      "pdef": 4,
+      "regen": 6,
+      "mdef": 3,
+      "break": 3
+    },
+    "stats": {
+      "hp": 916,
+      "atk": 47,
+      "pdef": 24,
+      "regen": 23,
+      "mdef": 25,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awD61IAj9qcyJIDF",
+    "uid": "awD61IAj9qcyJIDF",
+    "name": "Pawney",
+    "level": 1,
+    "cp": 236,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Pursuit",
+    "potentials": {
+      "hp": 4,
+      "atk": 6,
+      "pdef": 4,
+      "regen": 7,
+      "mdef": 3,
+      "break": 2
+    },
+    "stats": {
+      "hp": 952,
+      "atk": 48,
+      "pdef": 28,
+      "regen": 21,
+      "mdef": 24,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axhiJSykTQmo4d4w",
+    "uid": "axhiJSykTQmo4d4w",
+    "name": "Turbo",
+    "level": 1,
+    "cp": 233,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Wind",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Shrouded in Mist",
+    "potentials": {
+      "hp": 3,
+      "atk": 6,
+      "pdef": 3,
+      "regen": 3,
+      "mdef": 6,
+      "break": 3
+    },
+    "stats": {
+      "hp": 837,
+      "atk": 43,
+      "pdef": 20,
+      "regen": 20,
+      "mdef": 28,
+      "break": 21
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axSs7GGPp2of35b5",
+    "uid": "axSs7GGPp2of35b5",
+    "name": "Turbo",
+    "level": 1,
+    "cp": 233,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Wind",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Shrouded in Mist",
+    "potentials": {
+      "hp": 3,
+      "atk": 6,
+      "pdef": 3,
+      "regen": 3,
+      "mdef": 6,
+      "break": 3
+    },
+    "stats": {
+      "hp": 837,
+      "atk": 43,
+      "pdef": 22,
+      "regen": 21,
+      "mdef": 27,
+      "break": 20
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-aydFjPf5yHKRIgrS",
+    "uid": "aydFjPf5yHKRIgrS",
+    "name": "Sugartini",
+    "level": 1,
+    "cp": 232,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Ice",
+      "Water"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Sugar Overload",
+    "potentials": {
+      "hp": 7,
+      "atk": 7,
+      "pdef": 4,
+      "regen": 2,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 1052,
+      "atk": 44,
+      "pdef": 20,
+      "regen": 20,
+      "mdef": 21,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axStCWGPp2of35sr",
+    "uid": "axStCWGPp2of35sr",
+    "name": "Stellarys",
+    "level": 1,
+    "cp": 231,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark",
+      "Ice"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Grand Sorcerer",
+    "potentials": {
+      "hp": 4,
+      "atk": 7,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 4,
+      "break": 2
+    },
+    "stats": {
+      "hp": 875,
+      "atk": 50,
+      "pdef": 19,
+      "regen": 23,
+      "mdef": 19,
+      "break": 23
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axStAGGPp2of35o5",
+    "uid": "axStAGGPp2of35o5",
+    "name": "Stellarys",
+    "level": 1,
+    "cp": 231,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Dark",
+      "Ice"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Grand Sorcerer",
+    "potentials": {
+      "hp": 4,
+      "atk": 7,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 3,
+      "break": 3
+    },
+    "stats": {
+      "hp": 843,
+      "atk": 50,
+      "pdef": 17,
+      "regen": 23,
+      "mdef": 20,
+      "break": 23
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awD4hv6qS-CcZTlJ",
+    "uid": "awD4hv6qS-CcZTlJ",
+    "name": "Cornet",
+    "level": 1,
+    "cp": 228,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Wind",
+      "Electric"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Air Superiority",
+    "potentials": {
+      "hp": 3,
+      "atk": 6,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 3,
+      "break": 3
+    },
+    "stats": {
+      "hp": 844,
+      "atk": 47,
+      "pdef": 19,
+      "regen": 24,
+      "mdef": 20,
+      "break": 22
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avVFx5dv565gLdNN",
+    "uid": "avVFx5dv565gLdNN",
+    "name": "Grizbo",
+    "level": 1,
+    "cp": 226,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Rock",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Raging Rampage",
+    "potentials": {
+      "hp": 4,
+      "atk": 6,
+      "pdef": 4,
+      "regen": 7,
+      "mdef": 3,
+      "break": 2
+    },
+    "stats": {
+      "hp": 1059,
+      "atk": 47,
+      "pdef": 26,
+      "regen": 20,
+      "mdef": 24,
+      "break": 20
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awtfZBco2wcoBm3T",
+    "uid": "awtfZBco2wcoBm3T",
+    "name": "Luminelle",
+    "level": 1,
+    "cp": 223,
+    "rating": 3,
+    "position": "SUP",
+    "role": "SupportAtk",
+    "elements": [
+      "Electric",
+      "Holy"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Arc Surge",
+    "potentials": {
+      "hp": 6,
+      "atk": 6,
+      "pdef": 4,
+      "regen": 4,
+      "mdef": 1,
+      "break": 3
+    },
+    "stats": {
+      "hp": 1005,
+      "atk": 44,
+      "pdef": 21,
+      "regen": 23,
+      "mdef": 19,
+      "break": 20
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axhiLyykTQmo4d98",
+    "uid": "axhiLyykTQmo4d98",
+    "name": "Magmarex",
+    "level": 1,
+    "cp": 218,
+    "rating": 3,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Pyro Charge",
+    "potentials": {
+      "hp": 6,
+      "atk": 3,
+      "pdef": 3,
+      "regen": 3,
+      "mdef": 3,
+      "break": 6
+    },
+    "stats": {
+      "hp": 1122,
+      "atk": 31,
+      "pdef": 24,
+      "regen": 18,
+      "mdef": 27,
+      "break": 47
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axtdRRhLhW1JLEHT",
+    "uid": "axtdRRhLhW1JLEHT",
+    "name": "Budclaw",
+    "level": 1,
+    "cp": 186,
+    "rating": 3,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Rock",
+      "Grass"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Stealth",
+    "potentials": {
+      "hp": 3,
+      "atk": 4,
+      "pdef": 8,
+      "regen": 4,
+      "mdef": 4,
+      "break": 7
+    },
+    "stats": {
+      "hp": 706,
+      "atk": 24,
+      "pdef": 29,
+      "regen": 17,
+      "mdef": 20,
+      "break": 39
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-axmS4TqaZlTA8TRs",
+    "uid": "axmS4TqaZlTA8TRs",
+    "name": "Eko",
+    "level": 1,
+    "cp": 180,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Wind"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Judgment Storm",
+    "potentials": {
+      "hp": 7,
+      "atk": 7,
+      "pdef": 2,
+      "regen": 4,
+      "mdef": 4,
+      "break": 4
+    },
+    "stats": {
+      "hp": 708,
+      "atk": 41,
+      "pdef": 18,
+      "regen": 19,
+      "mdef": 17,
+      "break": 19
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax0zf3Zlwiuxq6c9",
+    "uid": "ax0zf3Zlwiuxq6c9",
+    "name": "Bulbly",
+    "level": 1,
+    "cp": 160,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Arc Surge",
+    "potentials": {
+      "hp": 8,
+      "atk": 7,
+      "pdef": 3,
+      "regen": 4,
+      "mdef": 5,
+      "break": 3
+    },
+    "stats": {
+      "hp": 838,
+      "atk": 26,
+      "pdef": 16,
+      "regen": 22,
+      "mdef": 18,
+      "break": 16
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ayj0lTABk6CbePMq",
+    "uid": "ayj0lTABk6CbePMq",
+    "name": "Bonesky",
+    "level": 1,
+    "cp": 159,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Ice"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Biting Wind",
+    "potentials": {
+      "hp": 4,
+      "atk": 7,
+      "pdef": 4,
+      "regen": 7,
+      "mdef": 2,
+      "break": 4
+    },
+    "stats": {
+      "hp": 704,
+      "atk": 33,
+      "pdef": 17,
+      "regen": 18,
+      "mdef": 17,
+      "break": 17
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-ax0zkXZlwiuxq6tZ",
+    "uid": "ax0zkXZlwiuxq6tZ",
+    "name": "Bulbly",
+    "level": 1,
+    "cp": 156,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Electric"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Arc Surge",
+    "potentials": {
+      "hp": 7,
+      "atk": 7,
+      "pdef": 4,
+      "regen": 3,
+      "mdef": 4,
+      "break": 3
+    },
+    "stats": {
+      "hp": 803,
+      "atk": 26,
+      "pdef": 18,
+      "regen": 20,
+      "mdef": 17,
+      "break": 16
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awD5y4Aj9qcyJGSM",
+    "uid": "awD5y4Aj9qcyJGSM",
+    "name": "Shelly",
+    "level": 1,
+    "cp": 151,
+    "rating": 3,
+    "position": "DPS",
+    "role": "DPS",
+    "elements": [
+      "Water"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Tidal Heart",
+    "potentials": {
+      "hp": 3,
+      "atk": 7,
+      "pdef": 3,
+      "regen": 6,
+      "mdef": 3,
+      "break": 4
+    },
+    "stats": {
+      "hp": 727,
+      "atk": 34,
+      "pdef": 16,
+      "regen": 17,
+      "mdef": 17,
+      "break": 17
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-awBL-dIPJtq5zSZO",
+    "uid": "awBL-dIPJtq5zSZO",
+    "name": "Magmarex",
+    "level": 1,
+    "cp": 0,
+    "rating": 3,
+    "position": "BREAK",
+    "role": "Break",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Pyro Charge",
+    "potentials": {
+      "hp": 6,
+      "atk": 2,
+      "pdef": 4,
+      "regen": 3,
+      "mdef": 3,
+      "break": 6
+    },
+    "stats": {
+      "hp": 1080,
+      "atk": 32,
+      "pdef": 23,
+      "regen": 17,
+      "mdef": 29,
+      "break": 48
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avNjABCyXPZIT3sb",
+    "uid": "avNjABCyXPZIT3sb",
+    "name": "Cozite",
+    "level": 1,
+    "cp": 0,
+    "rating": 3,
+    "position": "SUP",
+    "role": "Support",
+    "elements": [
+      "Rock"
+    ],
+    "sparkling": true,
+    "prismana": false,
+    "trait": "Potent Erosion",
+    "potentials": {
+      "hp": 3,
+      "atk": 7,
+      "pdef": 6,
+      "regen": 4,
+      "mdef": 3,
+      "break": 3
+    },
+    "stats": {
+      "hp": 706,
+      "atk": 33,
+      "pdef": 18,
+      "regen": 25,
+      "mdef": 19,
+      "break": 20
+    },
+    "statsSource": "acquired_property"
+  },
+  {
+    "id": "vf-avkg0jY9ULvJtEr1",
+    "uid": "avkg0jY9ULvJtEr1",
+    "name": "Glacy",
+    "level": 60,
+    "cp": 0,
+    "rating": 2,
+    "position": "HEAL",
+    "role": "Support",
+    "elements": [
+      "Water",
+      "Holy"
+    ],
+    "sparkling": false,
+    "prismana": true,
+    "trait": "Water Spirit",
+    "potentials": {
+      "hp": 4,
+      "atk": 3,
+      "pdef": 2,
+      "regen": 2,
+      "mdef": 5,
+      "break": 2
+    },
+    "stats": {
+      "hp": 10177,
+      "atk": 327,
+      "pdef": 180,
+      "regen": 196,
+      "mdef": 314,
+      "break": 204
+    },
+    "statsSource": "acquired_property"
+  }
+];
+
+  const SYNCED_ROSTER = [
+  {
+    "id": "vf-auIKK69ONQJ0NoUI",
+    "group": "vilefox-box",
+    "name": "Scorchhowl Lv.70 (CP 4040 | Pris+Spark)",
+    "stage": "Stage 7",
+    "variant": "Prismana + Sparkling",
+    "element": "Fire",
+    "role": "DPS",
+    "level": 70,
+    "cp": 4040,
+    "atkPot": 20,
+    "regenPot": 20,
+    "breakPot": 15,
+    "pdefPot": 20,
+    "mdefPot": 15,
+    "baseAtk": 902,
+    "baseBreak": 375,
+    "baseRegen": 395,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 4040, Stage 7. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 20/20/20/20/15/15. Trait: Scorching Flames."
+  },
+  {
+    "id": "vf-au4nAwy6T4t04Mh7",
+    "group": "vilefox-box",
+    "name": "Blazen Lv.70 (CP 3886 | Pris+Spark)",
+    "stage": "Stage 6",
+    "variant": "Prismana + Sparkling",
+    "element": "Electric / Dark",
+    "role": "Break",
+    "level": 70,
+    "cp": 3886,
+    "atkPot": 20,
+    "regenPot": 20,
+    "breakPot": 20,
+    "pdefPot": 18,
+    "mdefPot": 10,
+    "baseAtk": 617,
+    "baseBreak": 962,
+    "baseRegen": 404,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3886, Stage 6. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 12/20/18/20/10/20. Trait: Power Sustain. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-awkz-FoXDd_3EBvB",
+    "group": "vilefox-box",
+    "name": "Hypnyto Lv.70 (CP 3735 | Pris+Spark)",
+    "stage": "Stage 6",
+    "variant": "Prismana + Sparkling",
+    "element": "Wind / Holy",
+    "role": "DPS",
+    "level": 70,
+    "cp": 3735,
+    "atkPot": 20,
+    "regenPot": 20,
+    "breakPot": 9,
+    "pdefPot": 7,
+    "mdefPot": 5,
+    "baseAtk": 846,
+    "baseBreak": 316,
+    "baseRegen": 414,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3735, Stage 6. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 10/20/7/20/5/9. Trait: 折光羽阵."
+  },
+  {
+    "id": "vf-avGHOPNF8LM5M1T4",
+    "group": "vilefox-box",
+    "name": "Irisalis Lv.70 (CP 3732 | Pris)",
+    "stage": "Stage 6",
+    "variant": "Prismana",
+    "element": "Grass",
+    "role": "DPS",
+    "level": 70,
+    "cp": 3732,
+    "atkPot": 20,
+    "regenPot": 17,
+    "breakPot": 6,
+    "pdefPot": 8,
+    "mdefPot": 6,
+    "baseAtk": 846,
+    "baseBreak": 349,
+    "baseRegen": 418,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3732, Stage 6. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/20/8/17/6/6. Trait: Bloom Cluster."
+  },
+  {
+    "id": "vf-avkqX0cnN_jJKbKI",
+    "group": "vilefox-box",
+    "name": "Ekrim Lv.69 (CP 3434 | Pris+Spark)",
+    "stage": "Stage 5",
+    "variant": "Prismana + Sparkling",
+    "element": "Dark / Fire",
+    "role": "Break",
+    "level": 69,
+    "cp": 3434,
+    "atkPot": 10,
+    "regenPot": 17,
+    "breakPot": 20,
+    "pdefPot": 10,
+    "mdefPot": 9,
+    "baseAtk": 482,
+    "baseBreak": 751,
+    "baseRegen": 387,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3434, Stage 5. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 14/10/10/17/9/20. Trait: Heart Spike. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayGMJZB0EO_8XHBc",
+    "group": "vilefox-box",
+    "name": "Malevsera Lv.70 (CP 3297 | Pris+Spark)",
+    "stage": "Stage 5",
+    "variant": "Prismana + Sparkling",
+    "element": "Ice / Holy",
+    "role": "Break",
+    "level": 70,
+    "cp": 3297,
+    "atkPot": 17,
+    "regenPot": 5,
+    "breakPot": 17,
+    "pdefPot": 5,
+    "mdefPot": 10,
+    "baseAtk": 526,
+    "baseBreak": 831,
+    "baseRegen": 275,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3297, Stage 5. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/17/5/5/10/17. Trait: Vicious Streak. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avDX1NyDYSGqf1I4",
+    "group": "vilefox-box",
+    "name": "Glameep Lv.66 (CP 3052 | Pris+Spark)",
+    "stage": "Stage 4",
+    "variant": "Prismana + Sparkling",
+    "element": "Grass / Dark",
+    "role": "Support",
+    "level": 66,
+    "cp": 3052,
+    "atkPot": 5,
+    "regenPot": 20,
+    "breakPot": 5,
+    "pdefPot": 7,
+    "mdefPot": 4,
+    "baseAtk": 446,
+    "baseBreak": 259,
+    "baseRegen": 342,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3052, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 20/5/7/20/4/5. Trait: Bubble Energy. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-au3st8wRa3xzkjw0",
+    "group": "vilefox-box",
+    "name": "Somniwing Lv.70 (CP 3046 | Pris)",
+    "stage": "Stage 4",
+    "variant": "Prismana",
+    "element": "Grass / Wind",
+    "role": "RegenScaler",
+    "level": 70,
+    "cp": 3046,
+    "atkPot": 4,
+    "regenPot": 16,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 439,
+    "baseBreak": 270,
+    "baseRegen": 544,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 3046, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 19/4/4/16/4/4. Trait: Energy Full. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-au-FmL8zQqZE2bYW",
+    "group": "vilefox-box",
+    "name": "Stellarys Lv.65 (CP 2996 | Pris+Spark)",
+    "stage": "Stage 5",
+    "variant": "Prismana + Sparkling",
+    "element": "Dark / Ice",
+    "role": "DPS",
+    "level": 65,
+    "cp": 2996,
+    "atkPot": 19,
+    "regenPot": 15,
+    "breakPot": 4,
+    "pdefPot": 5,
+    "mdefPot": 5,
+    "baseAtk": 726,
+    "baseBreak": 285,
+    "baseRegen": 324,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2996, Stage 5. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/19/5/15/5/4. Trait: Grand Sorcerer."
+  },
+  {
+    "id": "vf-avlOr9IbgfOfH5Oi",
+    "group": "vilefox-box",
+    "name": "Glacy Lv.70 (CP 2885 | Pris+Spark)",
+    "stage": "Stage 3",
+    "variant": "Prismana + Sparkling",
+    "element": "Water / Holy",
+    "role": "Support",
+    "level": 70,
+    "cp": 2885,
+    "atkPot": 4,
+    "regenPot": 20,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 8,
+    "baseAtk": 441,
+    "baseBreak": 264,
+    "baseRegen": 336,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2885, Stage 3. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 20/4/4/20/8/4. Trait: Water Spirit. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayCw9ZcfhVzfJdFP",
+    "group": "vilefox-box",
+    "name": "Frostwingel Lv.67 (CP 2871 | Pris+Spark)",
+    "stage": "Stage 4",
+    "variant": "Prismana + Sparkling",
+    "element": "Ice / Holy",
+    "role": "DPS",
+    "level": 67,
+    "cp": 2871,
+    "atkPot": 18,
+    "regenPot": 11,
+    "breakPot": 5,
+    "pdefPot": 5,
+    "mdefPot": 5,
+    "baseAtk": 800,
+    "baseBreak": 267,
+    "baseRegen": 308,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2871, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/18/5/11/5/5. Trait: Glacial Ward."
+  },
+  {
+    "id": "vf-avzPlVwiJ58pdqfw",
+    "group": "vilefox-box",
+    "name": "sparkelf Lv.66 (CP 2776 | Pris)",
+    "stage": "Stage 5",
+    "variant": "Prismana",
+    "element": "Fire",
+    "role": "Support",
+    "level": 66,
+    "cp": 2776,
+    "atkPot": 20,
+    "regenPot": 12,
+    "breakPot": 5,
+    "pdefPot": 6,
+    "mdefPot": 5,
+    "baseAtk": 674,
+    "baseBreak": 271,
+    "baseRegen": 337,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2776, Stage 5. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 20/20/6/12/5/5. Trait: Reliable Fire Companion. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayjEtB5ykeNH1a7v",
+    "group": "vilefox-box",
+    "name": "Tempestra Lv.70 (CP 2525 | Pris)",
+    "stage": "Stage 3",
+    "variant": "Prismana",
+    "element": "Water",
+    "role": "DPS",
+    "level": 70,
+    "cp": 2525,
+    "atkPot": 18,
+    "regenPot": 18,
+    "breakPot": 6,
+    "pdefPot": 6,
+    "mdefPot": 6,
+    "baseAtk": 740,
+    "baseBreak": 326,
+    "baseRegen": 360,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2525, Stage 3. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 9/18/6/18/6/6. Trait: Tidal Rhythm."
+  },
+  {
+    "id": "vf-ayjmcb0izwf0Mfyk",
+    "group": "vilefox-box",
+    "name": "Scorchhowl Lv.60 (CP 2367 | Spark)",
+    "stage": "Stage 4",
+    "variant": "Sparkling",
+    "element": "Fire / Electric",
+    "role": "DPS",
+    "level": 60,
+    "cp": 2367,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 4,
+    "pdefPot": 3,
+    "mdefPot": 4,
+    "baseAtk": 520,
+    "baseBreak": 245,
+    "baseRegen": 251,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2367, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/8/3/8/4/4. Trait: Scorching Flames."
+  },
+  {
+    "id": "vf-axSwbp0lnKeMj77j",
+    "group": "vilefox-box",
+    "name": "Pouchwisp Lv.68 (CP 2278 | Pris+Spark)",
+    "stage": "Stage 4",
+    "variant": "Prismana + Sparkling",
+    "element": "Dark",
+    "role": "Support",
+    "level": 68,
+    "cp": 2278,
+    "atkPot": 9,
+    "regenPot": 9,
+    "breakPot": 5,
+    "pdefPot": 5,
+    "mdefPot": 5,
+    "baseAtk": 551,
+    "baseBreak": 270,
+    "baseRegen": 340,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2278, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/9/5/9/5/5. Trait: The More, the Merrier. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-au4c2qIqHsd8u10Y",
+    "group": "vilefox-box",
+    "name": "Inferlupa Lv.60 (CP 2164 | Spark)",
+    "stage": "Stage 4",
+    "variant": "Sparkling",
+    "element": "Dark / Fire",
+    "role": "Break",
+    "level": 60,
+    "cp": 2164,
+    "atkPot": 5,
+    "regenPot": 17,
+    "breakPot": 16,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 372,
+    "baseBreak": 612,
+    "baseRegen": 300,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2164, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/5/4/17/4/16. Trait: Full Energy. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axyFFdG3rOc_aKyk",
+    "group": "vilefox-box",
+    "name": "Eklue Lv.70 (CP 2160 | Pris+Spark)",
+    "stage": "Stage 3",
+    "variant": "Prismana + Sparkling",
+    "element": "Wind / Dark",
+    "role": "SupportAtk",
+    "level": 70,
+    "cp": 2160,
+    "atkPot": 13,
+    "regenPot": 6,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 7,
+    "baseAtk": 645,
+    "baseBreak": 260,
+    "baseRegen": 256,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2160, Stage 3. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 13/13/4/6/7/4. Trait: Judgment Storm. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-augNyUPzG4GLBjD4",
+    "group": "vilefox-box",
+    "name": "Blazen Lv.60 (CP 2154 | Spark)",
+    "stage": "Stage 4",
+    "variant": "Sparkling",
+    "element": "Electric",
+    "role": "Break",
+    "level": 60,
+    "cp": 2154,
+    "atkPot": 3,
+    "regenPot": 8,
+    "breakPot": 8,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 357,
+    "baseBreak": 526,
+    "baseRegen": 269,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2154, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/3/4/8/4/8. Trait: Power Sustain. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-awIF3IAj9qcyPa1i",
+    "group": "vilefox-box",
+    "name": "Turbo Lv.64 (CP 2090 | Pris)",
+    "stage": "Stage 4",
+    "variant": "Prismana",
+    "element": "Wind / Dark",
+    "role": "Support",
+    "level": 64,
+    "cp": 2090,
+    "atkPot": 7,
+    "regenPot": 4,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 6,
+    "baseAtk": 496,
+    "baseBreak": 239,
+    "baseRegen": 247,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 2090, Stage 4. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/7/3/4/6/3. Trait: Shrouded in Mist. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axsQ7xte7i0NI7pL",
+    "group": "vilefox-box",
+    "name": "Stashix Lv.65 (CP 1894 | Spark)",
+    "stage": "Stage 2",
+    "variant": "Sparkling",
+    "element": "Rock",
+    "role": "Break",
+    "level": 65,
+    "cp": 1894,
+    "atkPot": 3,
+    "regenPot": 4,
+    "breakPot": 8,
+    "pdefPot": 5,
+    "mdefPot": 4,
+    "baseAtk": 346,
+    "baseBreak": 543,
+    "baseRegen": 216,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1894, Stage 2. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/3/5/4/4/8. Trait: Gold Rush. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-aveaEJirqD0RJpla",
+    "group": "vilefox-box",
+    "name": "Hoptail Lv.65 (CP 1894 | Spark)",
+    "stage": "Stage 2",
+    "variant": "Sparkling",
+    "element": "Wind / Electric",
+    "role": "DPS",
+    "level": 65,
+    "cp": 1894,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 3,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 558,
+    "baseBreak": 237,
+    "baseRegen": 231,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1894, Stage 2. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/8/4/8/4/3. Trait: Elastic Potential."
+  },
+  {
+    "id": "vf-awD4nf6qS-CcZT2m",
+    "group": "vilefox-box",
+    "name": "Fenmane Lv.65 (CP 1863 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Electric / Holy",
+    "role": "DPS",
+    "level": 65,
+    "cp": 1863,
+    "atkPot": 18,
+    "regenPot": 11,
+    "breakPot": 5,
+    "pdefPot": 5,
+    "mdefPot": 5,
+    "baseAtk": 628,
+    "baseBreak": 240,
+    "baseRegen": 250,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1863, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/18/5/11/5/5. Trait: Thunderbond."
+  },
+  {
+    "id": "vf-awwTxecvypScKc7y",
+    "group": "vilefox-box",
+    "name": "Bailite Lv.64 (CP 1845 | Spark)",
+    "stage": "Stage 3",
+    "variant": "Sparkling",
+    "element": "Rock",
+    "role": "Support",
+    "level": 64,
+    "cp": 1845,
+    "atkPot": 8,
+    "regenPot": 3,
+    "breakPot": 5,
+    "pdefPot": 8,
+    "mdefPot": 4,
+    "baseAtk": 510,
+    "baseBreak": 246,
+    "baseRegen": 182,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1845, Stage 3. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/8/3/4/5. Trait: Potent Erosion. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-autpYOHOfHSAIf-A",
+    "group": "vilefox-box",
+    "name": "Grizbo Lv.65 (CP 1744 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Rock",
+    "role": "DPS",
+    "level": 65,
+    "cp": 1744,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 522,
+    "baseBreak": 228,
+    "baseRegen": 211,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1744, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/4/8/4/4. Trait: Raging Rampage."
+  },
+  {
+    "id": "vf-awh70LPrUu96gUw9",
+    "group": "vilefox-box",
+    "name": "Panpanta Lv.61 (CP 1742 | Pris+Spark)",
+    "stage": "Stage 2",
+    "variant": "Prismana + Sparkling",
+    "element": "Water",
+    "role": "Break",
+    "level": 61,
+    "cp": 1742,
+    "atkPot": 4,
+    "regenPot": 4,
+    "breakPot": 8,
+    "pdefPot": 4,
+    "mdefPot": 9,
+    "baseAtk": 332,
+    "baseBreak": 493,
+    "baseRegen": 198,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1742, Stage 2. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/4/4/4/9/8. Trait: Appeal. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayMuQM4hAUxUc-8L",
+    "group": "vilefox-box",
+    "name": "Eklue Lv.66 (CP 1697 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Wind / Ice",
+    "role": "SupportAtk",
+    "level": 66,
+    "cp": 1697,
+    "atkPot": 8,
+    "regenPot": 5,
+    "breakPot": 4,
+    "pdefPot": 3,
+    "mdefPot": 5,
+    "baseAtk": 528,
+    "baseBreak": 231,
+    "baseRegen": 236,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1697, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 9/8/3/5/5/4. Trait: Judgment Storm. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-av91P3WSKzlDrPf4",
+    "group": "vilefox-box",
+    "name": "Magmarex Lv.60 (CP 1697 | Pris+Spark)",
+    "stage": "Stage 2",
+    "variant": "Prismana + Sparkling",
+    "element": "Fire / Dark",
+    "role": "Break",
+    "level": 60,
+    "cp": 1697,
+    "atkPot": 5,
+    "regenPot": 5,
+    "breakPot": 8,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 351,
+    "baseBreak": 501,
+    "baseRegen": 185,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1697, Stage 2. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/5/3/5/3/8. Trait: Pyro Charge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avCQdBuMsWsm8hdC",
+    "group": "vilefox-box",
+    "name": "Tubster Lv.62 (CP 1689 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Wind",
+    "role": "Break",
+    "level": 62,
+    "cp": 1689,
+    "atkPot": 5,
+    "regenPot": 4,
+    "breakPot": 17,
+    "pdefPot": 3,
+    "mdefPot": 8,
+    "baseAtk": 300,
+    "baseBreak": 588,
+    "baseRegen": 194,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1689, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/5/3/4/8/17. Trait: Victory Concerto. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-av1t8nohqc77nvW2",
+    "group": "vilefox-box",
+    "name": "Fragrancier Lv.57 (CP 1673 | Spark)",
+    "stage": "Stage 2",
+    "variant": "Sparkling",
+    "element": "Dark",
+    "role": "Support",
+    "level": 57,
+    "cp": 1673,
+    "atkPot": 10,
+    "regenPot": 5,
+    "breakPot": 5,
+    "pdefPot": 4,
+    "mdefPot": 5,
+    "baseAtk": 436,
+    "baseBreak": 347,
+    "baseRegen": 259,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1673, Stage 2. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 9/10/4/5/5/5. Trait: Dangerous Fragrance. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ax4PMhypqFALPHs6",
+    "group": "vilefox-box",
+    "name": "Squashel Lv.64 (CP 1641 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Fire",
+    "role": "Break",
+    "level": 64,
+    "cp": 1641,
+    "atkPot": 5,
+    "regenPot": 4,
+    "breakPot": 8,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 320,
+    "baseBreak": 544,
+    "baseRegen": 220,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1641, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/5/4/4/4/8. Trait: Blaze. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayCE2KZfDrMj-Jpk",
+    "group": "vilefox-box",
+    "name": "Scrubbit Lv.64 (CP 1630 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Water / Holy",
+    "role": "Break",
+    "level": 64,
+    "cp": 1630,
+    "atkPot": 5,
+    "regenPot": 5,
+    "breakPot": 8,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 336,
+    "baseBreak": 530,
+    "baseRegen": 222,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1630, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/5/3/5/3/8. Trait: Sludge Clearing. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ax3Jt6Twn5MZUrgQ",
+    "group": "vilefox-box",
+    "name": "Luminelle Lv.64 (CP 1630 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Electric / Holy",
+    "role": "SupportAtk",
+    "level": 64,
+    "cp": 1630,
+    "atkPot": 8,
+    "regenPot": 3,
+    "breakPot": 5,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 488,
+    "baseBreak": 231,
+    "baseRegen": 214,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1630, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/8/4/3/4/5. Trait: Arc Surge. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayd7_tojVJ_45Qfd",
+    "group": "vilefox-box",
+    "name": "Eklue Lv.64 (CP 1617 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Wind / Dark",
+    "role": "SupportAtk",
+    "level": 64,
+    "cp": 1617,
+    "atkPot": 8,
+    "regenPot": 4,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 500,
+    "baseBreak": 220,
+    "baseRegen": 236,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1617, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 7/8/4/4/3/4. Trait: Judgment Storm. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avB9cNyDYSGqfGsr",
+    "group": "vilefox-box",
+    "name": "Waleetle Lv.60 (CP 1607 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Rock / Ice",
+    "role": "DPS",
+    "level": 60,
+    "cp": 1607,
+    "atkPot": 9,
+    "regenPot": 8,
+    "breakPot": 5,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 481,
+    "baseBreak": 232,
+    "baseRegen": 252,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1607, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/9/4/8/3/5. Trait: Overloaded Engine."
+  },
+  {
+    "id": "vf-ax39W1GCMLxx_x0l",
+    "group": "vilefox-box",
+    "name": "Scorchhowl Lv.61 (CP 1574 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Fire",
+    "role": "DPS",
+    "level": 61,
+    "cp": 1574,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 2,
+    "pdefPot": 5,
+    "mdefPot": 4,
+    "baseAtk": 474,
+    "baseBreak": 211,
+    "baseRegen": 241,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1574, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/8/5/8/4/2. Trait: Scorching Flames."
+  },
+  {
+    "id": "vf-av_PaaNcxVWBOPsx",
+    "group": "vilefox-box",
+    "name": "Ignitis Lv.60 (CP 1565 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark / Fire",
+    "role": "DPS",
+    "level": 60,
+    "cp": 1565,
+    "atkPot": 8,
+    "regenPot": 9,
+    "breakPot": 4,
+    "pdefPot": 5,
+    "mdefPot": 4,
+    "baseAtk": 494,
+    "baseBreak": 224,
+    "baseRegen": 234,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1565, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/5/9/4/4. Trait: Battle Fervor."
+  },
+  {
+    "id": "vf-av5bS2SH_MZqEyrj",
+    "group": "vilefox-box",
+    "name": "Gachapus Lv.60 (CP 1561 | Pris)",
+    "stage": "Stage 2",
+    "variant": "Prismana",
+    "element": "Water / Dark",
+    "role": "DPS",
+    "level": 60,
+    "cp": 1561,
+    "atkPot": 4,
+    "regenPot": 4,
+    "breakPot": 2,
+    "pdefPot": 2,
+    "mdefPot": 2,
+    "baseAtk": 490,
+    "baseBreak": 223,
+    "baseRegen": 224,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1561, Stage 2. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 2/4/2/4/2/2. Trait: Bubble Gachapon."
+  },
+  {
+    "id": "vf-avEkrBd-keIRfBAy",
+    "group": "vilefox-box",
+    "name": "Waleetle Lv.60 (CP 1560 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Rock",
+    "role": "DPS",
+    "level": 60,
+    "cp": 1560,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 4,
+    "pdefPot": 5,
+    "mdefPot": 3,
+    "baseAtk": 458,
+    "baseBreak": 220,
+    "baseRegen": 261,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1560, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/5/8/3/4. Trait: Overloaded Engine."
+  },
+  {
+    "id": "vf-awo8jiykTQmoIgyv",
+    "group": "vilefox-box",
+    "name": "Pawney Lv.60 (CP 1547 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Dark",
+    "role": "DPS",
+    "level": 60,
+    "cp": 1547,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 5,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 494,
+    "baseBreak": 239,
+    "baseRegen": 207,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1547, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/4/8/3/5. Trait: Pursuit."
+  },
+  {
+    "id": "vf-aut19RuMsWsmwINQ",
+    "group": "vilefox-box",
+    "name": "Geoclaw Lv.60 (CP 1545 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Ice",
+    "role": "Break",
+    "level": 60,
+    "cp": 1545,
+    "atkPot": 4,
+    "regenPot": 5,
+    "breakPot": 9,
+    "pdefPot": 8,
+    "mdefPot": 4,
+    "baseAtk": 282,
+    "baseBreak": 471,
+    "baseRegen": 202,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1545, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/4/8/5/4/9. Trait: Frostbite Sunder. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axmQZDqaZlTA8RJY",
+    "group": "vilefox-box",
+    "name": "Sherro Lv.60 (CP 1542 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Water / Holy",
+    "role": "DPS",
+    "level": 60,
+    "cp": 1542,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 478,
+    "baseBreak": 216,
+    "baseRegen": 222,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1542, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/4/8/4/4. Trait: Tidal Heart."
+  },
+  {
+    "id": "vf-avP5jwtQGZHQFI8p",
+    "group": "vilefox-box",
+    "name": "Luminelle Lv.60 (CP 1542 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Electric / Holy",
+    "role": "SupportAtk",
+    "level": 60,
+    "cp": 1542,
+    "atkPot": 8,
+    "regenPot": 5,
+    "breakPot": 3,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 447,
+    "baseBreak": 202,
+    "baseRegen": 222,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1542, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/8/4/5/4/3. Trait: Arc Surge. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-aysmc3dE9MLWVwpI",
+    "group": "vilefox-box",
+    "name": "Jartillary Lv.65 (CP 1535 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Rock / Dark",
+    "role": "DPS",
+    "level": 65,
+    "cp": 1535,
+    "atkPot": 5,
+    "regenPot": 5,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 1,
+    "baseAtk": 480,
+    "baseBreak": 217,
+    "baseRegen": 239,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1535, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/5/3/5/1/3. Trait: Flexible Assembly."
+  },
+  {
+    "id": "vf-awwjoARN7arrLEel",
+    "group": "vilefox-box",
+    "name": "Jaguaraun Lv.60 (CP 1527 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Electric",
+    "role": "Break",
+    "level": 60,
+    "cp": 1527,
+    "atkPot": 5,
+    "regenPot": 4,
+    "breakPot": 8,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 327,
+    "baseBreak": 490,
+    "baseRegen": 200,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1527, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/5/4/4/3/8. Trait: Thundercloud Surge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axpNPpjNPnFS2kUV",
+    "group": "vilefox-box",
+    "name": "Sugartini Lv.59 (CP 1515 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Ice / Water",
+    "role": "Support",
+    "level": 59,
+    "cp": 1515,
+    "atkPot": 8,
+    "regenPot": 5,
+    "breakPot": 2,
+    "pdefPot": 5,
+    "mdefPot": 4,
+    "baseAtk": 436,
+    "baseBreak": 197,
+    "baseRegen": 207,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1515, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/8/5/5/4/2. Trait: Sugar Overload. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avMTn9yDYSGqj-iU",
+    "group": "vilefox-box",
+    "name": "Hexxin Lv.60 (CP 1495 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Dark / Grass",
+    "role": "Support",
+    "level": 60,
+    "cp": 1495,
+    "atkPot": 3,
+    "regenPot": 2,
+    "breakPot": 6,
+    "pdefPot": 3,
+    "mdefPot": 4,
+    "baseAtk": 347,
+    "baseBreak": 220,
+    "baseRegen": 274,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1495, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/3/3/2/4/6. Trait: Prank. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axN0iJM8Aoiaf-s5",
+    "group": "vilefox-box",
+    "name": "Jeburst Lv.60 (CP 1471 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Water / Dark",
+    "role": "Break",
+    "level": 60,
+    "cp": 1471,
+    "atkPot": 4,
+    "regenPot": 3,
+    "breakPot": 6,
+    "pdefPot": 3,
+    "mdefPot": 2,
+    "baseAtk": 310,
+    "baseBreak": 469,
+    "baseRegen": 196,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1471, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/4/3/3/2/6. Trait: Turbo Boost. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axIkAGTnOFS3wCW9",
+    "group": "vilefox-box",
+    "name": "Glameep Lv.57 (CP 1425 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Grass / Dark",
+    "role": "Support",
+    "level": 57,
+    "cp": 1425,
+    "atkPot": 4,
+    "regenPot": 6,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 344,
+    "baseBreak": 197,
+    "baseRegen": 210,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1425, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 7/4/3/6/3/3. Trait: Bubble Energy. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-awl6lR70zaQWxSFD",
+    "group": "vilefox-box",
+    "name": "Glameep Lv.59 (CP 1398 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Grass / Dark",
+    "role": "Support",
+    "level": 59,
+    "cp": 1398,
+    "atkPot": 3,
+    "regenPot": 5,
+    "breakPot": 2,
+    "pdefPot": 3,
+    "mdefPot": 1,
+    "baseAtk": 331,
+    "baseBreak": 197,
+    "baseRegen": 223,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1398, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/3/3/5/1/2. Trait: Bubble Energy. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-av_kqLlum6Jenj9k",
+    "group": "vilefox-box",
+    "name": "Magmarex Lv.58 (CP 1390 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Fire / Dark",
+    "role": "Break",
+    "level": 58,
+    "cp": 1390,
+    "atkPot": 3,
+    "regenPot": 2,
+    "breakPot": 5,
+    "pdefPot": 2,
+    "mdefPot": 3,
+    "baseAtk": 297,
+    "baseBreak": 439,
+    "baseRegen": 169,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1390, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/3/2/2/3/5. Trait: Pyro Charge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-awJSuFyhYYm_1eSg",
+    "group": "vilefox-box",
+    "name": "Cornet Lv.52 (CP 1340 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Wind / Electric",
+    "role": "DPS",
+    "level": 52,
+    "cp": 1340,
+    "atkPot": 7,
+    "regenPot": 7,
+    "breakPot": 2,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 403,
+    "baseBreak": 194,
+    "baseRegen": 201,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1340, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/7/4/7/4/2. Trait: Air Superiority."
+  },
+  {
+    "id": "vf-axjpAzOfw-Ih5rn8",
+    "group": "vilefox-box",
+    "name": "Grizbo Lv.57 (CP 1335 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Rock / Dark",
+    "role": "DPS",
+    "level": 57,
+    "cp": 1335,
+    "atkPot": 4,
+    "regenPot": 4,
+    "breakPot": 2,
+    "pdefPot": 2,
+    "mdefPot": 2,
+    "baseAtk": 435,
+    "baseBreak": 195,
+    "baseRegen": 169,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1335, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 2/4/2/4/2/2. Trait: Raging Rampage."
+  },
+  {
+    "id": "vf-aysZi9fDFRcZUZGm",
+    "group": "vilefox-box",
+    "name": "sparkelf Lv.57 (CP 1317 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Fire",
+    "role": "Support",
+    "level": 57,
+    "cp": 1317,
+    "atkPot": 4,
+    "regenPot": 2,
+    "breakPot": 1,
+    "pdefPot": 2,
+    "mdefPot": 2,
+    "baseAtk": 396,
+    "baseBreak": 194,
+    "baseRegen": 210,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1317, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/4/2/2/2/1. Trait: Reliable Fire Companion. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-auScqJdv565gjOvk",
+    "group": "vilefox-box",
+    "name": "Fenmane Lv.50 (CP 1255 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Electric",
+    "role": "DPS",
+    "level": 50,
+    "cp": 1255,
+    "atkPot": 6,
+    "regenPot": 6,
+    "breakPot": 4,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 387,
+    "baseBreak": 179,
+    "baseRegen": 189,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1255, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 2/6/3/6/3/4. Trait: Thunderbond."
+  },
+  {
+    "id": "vf-avP1Dmn5Htak9Q9-",
+    "group": "vilefox-box",
+    "name": "Royalby Lv.49 (CP 1171 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Wind / Holy",
+    "role": "Support",
+    "level": 49,
+    "cp": 1171,
+    "atkPot": 4,
+    "regenPot": 4,
+    "breakPot": 2,
+    "pdefPot": 2,
+    "mdefPot": 2,
+    "baseAtk": 311,
+    "baseBreak": 177,
+    "baseRegen": 238,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1171, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 2/4/2/4/2/2. Trait: Queen’s Protection. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ax75uSsUS6_IGfKc",
+    "group": "vilefox-box",
+    "name": "Inferlupa Lv.40 (CP 1099 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Dark / Fire",
+    "role": "Break",
+    "level": 40,
+    "cp": 1099,
+    "atkPot": 4,
+    "regenPot": 8,
+    "breakPot": 8,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 219,
+    "baseBreak": 348,
+    "baseRegen": 180,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1099, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/4/4/8/4/8. Trait: Full Energy. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayievdG3rOc_oE1i",
+    "group": "vilefox-box",
+    "name": "Whirlbite Lv.39 (CP 1091 | Pris+Spark)",
+    "stage": "Caught",
+    "variant": "Prismana + Sparkling",
+    "element": "Water / Dark",
+    "role": "DPS",
+    "level": 39,
+    "cp": 1091,
+    "atkPot": 8,
+    "regenPot": 9,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 319,
+    "baseBreak": 144,
+    "baseRegen": 154,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 1091, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 5/8/4/9/4/4. Trait: Surging Wave."
+  },
+  {
+    "id": "vf-axhiPCykTQmo4eHU",
+    "group": "vilefox-box",
+    "name": "Hexxin Lv.8 (CP 375 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark / Grass",
+    "role": "Support",
+    "level": 8,
+    "cp": 375,
+    "atkPot": 3,
+    "regenPot": 6,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 72,
+    "baseBreak": 43,
+    "baseRegen": 59,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 375, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/3/3/6/3/3. Trait: Prank. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avGBuaIqHsd83RNF",
+    "group": "vilefox-box",
+    "name": "Magmarex Lv.6 (CP 355 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Fire / Dark",
+    "role": "Break",
+    "level": 6,
+    "cp": 355,
+    "atkPot": 5,
+    "regenPot": 2,
+    "breakPot": 8,
+    "pdefPot": 5,
+    "mdefPot": 4,
+    "baseAtk": 59,
+    "baseBreak": 88,
+    "baseRegen": 30,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 355, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/5/5/2/4/8. Trait: Pyro Charge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avMfJV8t3O9Q46BU",
+    "group": "vilefox-box",
+    "name": "Squashel Lv.1 (CP 262 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Fire",
+    "role": "Break",
+    "level": 1,
+    "cp": 262,
+    "atkPot": 3,
+    "regenPot": 5,
+    "breakPot": 9,
+    "pdefPot": 3,
+    "mdefPot": 6,
+    "baseAtk": 28,
+    "baseBreak": 53,
+    "baseRegen": 22,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 262, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/3/3/5/6/9. Trait: Blaze. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-au4dQaIqHsd8u2EU",
+    "group": "vilefox-box",
+    "name": "Turbo Lv.1 (CP 260 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Wind",
+    "role": "Support",
+    "level": 1,
+    "cp": 260,
+    "atkPot": 8,
+    "regenPot": 4,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 8,
+    "baseAtk": 44,
+    "baseBreak": 22,
+    "baseRegen": 22,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 260, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/4/4/8/4. Trait: Shrouded in Mist. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ax5NzSsUS6_ICAPH",
+    "group": "vilefox-box",
+    "name": "Ignitis Lv.1 (CP 256 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark / Fire",
+    "role": "DPS",
+    "level": 1,
+    "cp": 256,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 50,
+    "baseBreak": 23,
+    "baseRegen": 25,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 256, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/4/8/4/4. Trait: Battle Fervor."
+  },
+  {
+    "id": "vf-axtcuhhLhW1JLBoi",
+    "group": "vilefox-box",
+    "name": "Jabster Lv.1 (CP 251 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Ice / Electric",
+    "role": "Break",
+    "level": 1,
+    "cp": 251,
+    "atkPot": 4,
+    "regenPot": 3,
+    "breakPot": 8,
+    "pdefPot": 8,
+    "mdefPot": 3,
+    "baseAtk": 33,
+    "baseBreak": 52,
+    "baseRegen": 20,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 251, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/4/8/3/3/8. Trait: Knuckle Burst. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayts_JcfhVzfW7CJ",
+    "group": "vilefox-box",
+    "name": "Frostwingel Lv.1 (CP 250 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Ice",
+    "role": "DPS",
+    "level": 1,
+    "cp": 250,
+    "atkPot": 8,
+    "regenPot": 8,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 52,
+    "baseBreak": 23,
+    "baseRegen": 26,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 250, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/4/8/4/4. Trait: Glacial Ward."
+  },
+  {
+    "id": "vf-awBME9IPJtq5zStI",
+    "group": "vilefox-box",
+    "name": "Thornblade Lv.1 (CP 249 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Grass / Water",
+    "role": "DPS",
+    "level": 1,
+    "cp": 249,
+    "atkPot": 8,
+    "regenPot": 7,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 49,
+    "baseBreak": 24,
+    "baseRegen": 24,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 249, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/8/4/7/4/4. Trait: Sword Dance."
+  },
+  {
+    "id": "vf-awmmrDVEgk9jLdKA",
+    "group": "vilefox-box",
+    "name": "Magmarex Lv.1 (CP 246 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Fire / Rock",
+    "role": "Break",
+    "level": 1,
+    "cp": 246,
+    "atkPot": 4,
+    "regenPot": 4,
+    "breakPot": 8,
+    "pdefPot": 5,
+    "mdefPot": 3,
+    "baseAtk": 34,
+    "baseBreak": 51,
+    "baseRegen": 18,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 246, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/4/5/4/3/8. Trait: Pyro Charge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-awIFzoAj9qcyPau8",
+    "group": "vilefox-box",
+    "name": "Pawney Lv.1 (CP 242 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark",
+    "role": "DPS",
+    "level": 1,
+    "cp": 242,
+    "atkPot": 7,
+    "regenPot": 7,
+    "breakPot": 4,
+    "pdefPot": 3,
+    "mdefPot": 4,
+    "baseAtk": 50,
+    "baseBreak": 25,
+    "baseRegen": 20,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 242, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/7/3/7/4/4. Trait: Pursuit."
+  },
+  {
+    "id": "vf-ayjF4DABk6Cbc9f0",
+    "group": "vilefox-box",
+    "name": "Sugartini Lv.1 (CP 239 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Ice / Water",
+    "role": "Support",
+    "level": 1,
+    "cp": 239,
+    "atkPot": 8,
+    "regenPot": 4,
+    "breakPot": 2,
+    "pdefPot": 4,
+    "mdefPot": 5,
+    "baseAtk": 46,
+    "baseBreak": 21,
+    "baseRegen": 20,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 239, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 7/8/4/4/5/2. Trait: Sugar Overload. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axtc9RhLhW1JLCks",
+    "group": "vilefox-box",
+    "name": "Panpanta Lv.1 (CP 237 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Water",
+    "role": "Break",
+    "level": 1,
+    "cp": 237,
+    "atkPot": 3,
+    "regenPot": 5,
+    "breakPot": 7,
+    "pdefPot": 3,
+    "mdefPot": 7,
+    "baseAtk": 30,
+    "baseBreak": 47,
+    "baseRegen": 19,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 237, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/3/3/5/7/7. Trait: Appeal. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-auSMQtyDYSGqHW8v",
+    "group": "vilefox-box",
+    "name": "Bailite Lv.1 (CP 236 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Rock",
+    "role": "Support",
+    "level": 1,
+    "cp": 236,
+    "atkPot": 8,
+    "regenPot": 4,
+    "breakPot": 4,
+    "pdefPot": 8,
+    "mdefPot": 4,
+    "baseAtk": 46,
+    "baseBreak": 22,
+    "baseRegen": 19,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 236, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/8/8/4/4/4. Trait: Potent Erosion. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ax5O2ysUS6_ICB_s",
+    "group": "vilefox-box",
+    "name": "Ignitis Lv.1 (CP 236 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark / Fire",
+    "role": "DPS",
+    "level": 1,
+    "cp": 236,
+    "atkPot": 7,
+    "regenPot": 6,
+    "breakPot": 2,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 50,
+    "baseBreak": 22,
+    "baseRegen": 23,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 236, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/7/4/6/3/2. Trait: Battle Fervor."
+  },
+  {
+    "id": "vf-axtdDxhLhW1JLDEN",
+    "group": "vilefox-box",
+    "name": "Thornblade Lv.1 (CP 236 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Grass / Water",
+    "role": "DPS",
+    "level": 1,
+    "cp": 236,
+    "atkPot": 7,
+    "regenPot": 6,
+    "breakPot": 3,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 47,
+    "baseBreak": 22,
+    "baseRegen": 23,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 236, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/7/4/6/3/3. Trait: Sword Dance."
+  },
+  {
+    "id": "vf-awD61IAj9qcyJIDF",
+    "group": "vilefox-box",
+    "name": "Pawney Lv.1 (CP 236 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark",
+    "role": "DPS",
+    "level": 1,
+    "cp": 236,
+    "atkPot": 6,
+    "regenPot": 7,
+    "breakPot": 2,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 48,
+    "baseBreak": 22,
+    "baseRegen": 21,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 236, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/6/4/7/3/2. Trait: Pursuit."
+  },
+  {
+    "id": "vf-axhiJSykTQmo4d4w",
+    "group": "vilefox-box",
+    "name": "Turbo Lv.1 (CP 233 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Wind / Dark",
+    "role": "Support",
+    "level": 1,
+    "cp": 233,
+    "atkPot": 6,
+    "regenPot": 3,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 6,
+    "baseAtk": 43,
+    "baseBreak": 21,
+    "baseRegen": 20,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 233, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/6/3/3/6/3. Trait: Shrouded in Mist. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axSs7GGPp2of35b5",
+    "group": "vilefox-box",
+    "name": "Turbo Lv.1 (CP 233 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Wind / Dark",
+    "role": "Support",
+    "level": 1,
+    "cp": 233,
+    "atkPot": 6,
+    "regenPot": 3,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 6,
+    "baseAtk": 43,
+    "baseBreak": 20,
+    "baseRegen": 21,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 233, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/6/3/3/6/3. Trait: Shrouded in Mist. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-aydFjPf5yHKRIgrS",
+    "group": "vilefox-box",
+    "name": "Sugartini Lv.1 (CP 232 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Ice / Water",
+    "role": "Support",
+    "level": 1,
+    "cp": 232,
+    "atkPot": 7,
+    "regenPot": 2,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 44,
+    "baseBreak": 22,
+    "baseRegen": 20,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 232, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 7/7/4/2/4/4. Trait: Sugar Overload. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axStCWGPp2of35sr",
+    "group": "vilefox-box",
+    "name": "Stellarys Lv.1 (CP 231 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark / Ice",
+    "role": "DPS",
+    "level": 1,
+    "cp": 231,
+    "atkPot": 7,
+    "regenPot": 6,
+    "breakPot": 2,
+    "pdefPot": 3,
+    "mdefPot": 4,
+    "baseAtk": 50,
+    "baseBreak": 23,
+    "baseRegen": 23,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 231, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/7/3/6/4/2. Trait: Grand Sorcerer."
+  },
+  {
+    "id": "vf-axStAGGPp2of35o5",
+    "group": "vilefox-box",
+    "name": "Stellarys Lv.1 (CP 231 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Dark / Ice",
+    "role": "DPS",
+    "level": 1,
+    "cp": 231,
+    "atkPot": 7,
+    "regenPot": 6,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 50,
+    "baseBreak": 23,
+    "baseRegen": 23,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 231, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/7/3/6/3/3. Trait: Grand Sorcerer."
+  },
+  {
+    "id": "vf-awD4hv6qS-CcZTlJ",
+    "group": "vilefox-box",
+    "name": "Cornet Lv.1 (CP 228 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Wind / Electric",
+    "role": "DPS",
+    "level": 1,
+    "cp": 228,
+    "atkPot": 6,
+    "regenPot": 6,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 47,
+    "baseBreak": 22,
+    "baseRegen": 24,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 228, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/6/3/6/3/3. Trait: Air Superiority."
+  },
+  {
+    "id": "vf-avVFx5dv565gLdNN",
+    "group": "vilefox-box",
+    "name": "Grizbo Lv.1 (CP 226 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Rock / Dark",
+    "role": "DPS",
+    "level": 1,
+    "cp": 226,
+    "atkPot": 6,
+    "regenPot": 7,
+    "breakPot": 2,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 47,
+    "baseBreak": 20,
+    "baseRegen": 20,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 226, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/6/4/7/3/2. Trait: Raging Rampage."
+  },
+  {
+    "id": "vf-awtfZBco2wcoBm3T",
+    "group": "vilefox-box",
+    "name": "Luminelle Lv.1 (CP 223 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Electric / Holy",
+    "role": "SupportAtk",
+    "level": 1,
+    "cp": 223,
+    "atkPot": 6,
+    "regenPot": 4,
+    "breakPot": 3,
+    "pdefPot": 4,
+    "mdefPot": 1,
+    "baseAtk": 44,
+    "baseBreak": 20,
+    "baseRegen": 23,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 223, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/6/4/4/1/3. Trait: Arc Surge. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axhiLyykTQmo4d98",
+    "group": "vilefox-box",
+    "name": "Magmarex Lv.1 (CP 218 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Fire / Dark",
+    "role": "Break",
+    "level": 1,
+    "cp": 218,
+    "atkPot": 3,
+    "regenPot": 3,
+    "breakPot": 6,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 31,
+    "baseBreak": 47,
+    "baseRegen": 18,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 218, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/3/3/3/3/6. Trait: Pyro Charge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axtdRRhLhW1JLEHT",
+    "group": "vilefox-box",
+    "name": "Budclaw Lv.1 (CP 186 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Rock / Grass",
+    "role": "Break",
+    "level": 1,
+    "cp": 186,
+    "atkPot": 4,
+    "regenPot": 4,
+    "breakPot": 7,
+    "pdefPot": 8,
+    "mdefPot": 4,
+    "baseAtk": 24,
+    "baseBreak": 39,
+    "baseRegen": 17,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 186, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/4/8/4/4/7. Trait: Stealth. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-axmS4TqaZlTA8TRs",
+    "group": "vilefox-box",
+    "name": "Eko Lv.1 (CP 180 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Wind",
+    "role": "Support",
+    "level": 1,
+    "cp": 180,
+    "atkPot": 7,
+    "regenPot": 4,
+    "breakPot": 4,
+    "pdefPot": 2,
+    "mdefPot": 4,
+    "baseAtk": 41,
+    "baseBreak": 19,
+    "baseRegen": 19,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 180, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 7/7/2/4/4/4. Trait: Judgment Storm. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ax0zf3Zlwiuxq6c9",
+    "group": "vilefox-box",
+    "name": "Bulbly Lv.1 (CP 160 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Electric",
+    "role": "Support",
+    "level": 1,
+    "cp": 160,
+    "atkPot": 7,
+    "regenPot": 4,
+    "breakPot": 3,
+    "pdefPot": 3,
+    "mdefPot": 5,
+    "baseAtk": 26,
+    "baseBreak": 16,
+    "baseRegen": 22,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 160, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 8/7/3/4/5/3. Trait: Arc Surge. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-ayj0lTABk6CbePMq",
+    "group": "vilefox-box",
+    "name": "Bonesky Lv.1 (CP 159 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Ice",
+    "role": "DPS",
+    "level": 1,
+    "cp": 159,
+    "atkPot": 7,
+    "regenPot": 7,
+    "breakPot": 4,
+    "pdefPot": 4,
+    "mdefPot": 2,
+    "baseAtk": 33,
+    "baseBreak": 17,
+    "baseRegen": 18,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 159, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/7/4/7/2/4. Trait: Biting Wind."
+  },
+  {
+    "id": "vf-ax0zkXZlwiuxq6tZ",
+    "group": "vilefox-box",
+    "name": "Bulbly Lv.1 (CP 156 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Electric",
+    "role": "Support",
+    "level": 1,
+    "cp": 156,
+    "atkPot": 7,
+    "regenPot": 3,
+    "breakPot": 3,
+    "pdefPot": 4,
+    "mdefPot": 4,
+    "baseAtk": 26,
+    "baseBreak": 16,
+    "baseRegen": 20,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 156, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 7/7/4/3/4/3. Trait: Arc Surge. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-awD5y4Aj9qcyJGSM",
+    "group": "vilefox-box",
+    "name": "Shelly Lv.1 (CP 151 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Water",
+    "role": "DPS",
+    "level": 1,
+    "cp": 151,
+    "atkPot": 7,
+    "regenPot": 6,
+    "breakPot": 4,
+    "pdefPot": 3,
+    "mdefPot": 3,
+    "baseAtk": 34,
+    "baseBreak": 17,
+    "baseRegen": 17,
+    "defaultItemId": "ferocious-fang",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 151, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/7/3/6/3/4. Trait: Tidal Heart."
+  },
+  {
+    "id": "vf-awBL-dIPJtq5zSZO",
+    "group": "vilefox-box",
+    "name": "Magmarex Lv.1 (CP 0 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Fire / Dark",
+    "role": "Break",
+    "level": 1,
+    "cp": 0,
+    "atkPot": 2,
+    "regenPot": 3,
+    "breakPot": 6,
+    "pdefPot": 4,
+    "mdefPot": 3,
+    "baseAtk": 32,
+    "baseBreak": 48,
+    "baseRegen": 17,
+    "defaultItemId": "gargantuan-horn",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 0, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 6/2/4/3/3/6. Trait: Pyro Charge. Uses Break formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avNjABCyXPZIT3sb",
+    "group": "vilefox-box",
+    "name": "Cozite Lv.1 (CP 0 | Spark)",
+    "stage": "Caught",
+    "variant": "Sparkling",
+    "element": "Rock",
+    "role": "Support",
+    "level": 1,
+    "cp": 0,
+    "atkPot": 7,
+    "regenPot": 4,
+    "breakPot": 3,
+    "pdefPot": 6,
+    "mdefPot": 3,
+    "baseAtk": 33,
+    "baseBreak": 20,
+    "baseRegen": 25,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 0, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 3/7/6/4/3/3. Trait: Potent Erosion. Uses Support formula (unconfirmed in game).*"
+  },
+  {
+    "id": "vf-avkg0jY9ULvJtEr1",
+    "group": "vilefox-box",
+    "name": "Glacy Lv.60 (CP 0 | Pris)",
+    "stage": "Caught",
+    "variant": "Prismana",
+    "element": "Water / Holy",
+    "role": "Support",
+    "level": 60,
+    "cp": 0,
+    "atkPot": 3,
+    "regenPot": 2,
+    "breakPot": 2,
+    "pdefPot": 2,
+    "mdefPot": 5,
+    "baseAtk": 327,
+    "baseBreak": 204,
+    "baseRegen": 196,
+    "defaultItemId": "spirited-feather",
+    "notes": "Synced from Aniimo Companion (acquired_property). CP 0, Stage n/a. Potentials [HP/ATK/PDEF/REGEN/MDEF/BREAK]: 4/3/2/2/5/2. Trait: Water Spirit. Uses Support formula (unconfirmed in game).*"
+  }
+];
+
+  const existingIds = new Set(DB.roster.map((r) => r.id));
+  for (const entry of SYNCED_ROSTER) {
+    if (!existingIds.has(entry.id)) {
+      DB.roster.push(entry);
+      existingIds.add(entry.id);
+    }
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
   <script>
@@ -2330,9 +7731,9 @@ tr:hover td {
     },
     {
       source: "RV Park Timer & Orders",
-      hardCap: "3 hr duration / 5 free refreshes/day",
+      hardCap: "3 hr duration / 5 free refreshes/day (RV Cap 25 in S2)",
       bucket: "Utility",
-      condition: "Requires 10s sit to claim; sitting on another chair overwrites (no cross-player stacking). 0.7% orange-order gem rate at RV 7."
+      condition: "Requires 10s sit to claim; sitting on another chair overwrites (no cross-player stacking). 0.7% orange-order gem rate at RV 7; Season 2 expands RV levels to 23-25 ahead of Starfrost Ode."
     },
     {
       source: "Held Item Enhancement",
@@ -2545,11 +7946,11 @@ tr:hover td {
       affectedUnits: "Tromber, Luminelle, Eklue, Melloblum, Panpiota"
     },
     {
-      term: "Break Effective ATK",
+      term: "Break Effective ATK & Live ATK -> BREAK Proof",
       category: "Hidden Comparison",
-      tooltipTrap: "Players assume ATK and BREAK blend together on Break-role Aniimo.",
-      realMechanic: "Break Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK. BREAK adds to ATK rather than replacing it (unconfirmed in game).*",
-      affectedUnits: "All Break-role Aniimo (Hexxin, Magmarex, Minespine, Helgon, Blazen, Pomawk, Shrubclaw)"
+      tooltipTrap: "Training UI only puts thumbs-up icons on BREAK and REGEN for Breakers, leading players to dump ATK.",
+      realMechanic: "Live Raid Proof (2026-12-20): Triple-Crown Lv.70 Blazen (617 ATK [20] / 962 BREAK [20] / 395 REGEN [20], CP 3856) hit 1,384,400 BREAK Value (#1 Best Strike) + 12,718 Avg DPS alongside 2P Prismana Malevsera (14,090 DPS / 963,371 BREAK Value), confirming ATK directly drives Break output & Breaker DPS. Modeled Break Effective ATK = ATK + 0.42 × (BREAK − ATK/2), BREAK counted up to 2.2×ATK (exact formula coefficients unconfirmed in game).*",
+      affectedUnits: "All Break-role Aniimo (Blazen, Malevsera, Inferlupa, Ekrim, Hexxin, Magmarex, Minespine, Helgon, Pomawk, Shrubclaw)"
     },
     {
       term: "Unlisted STAB (+10%)",
@@ -2576,7 +7977,7 @@ tr:hover td {
       term: "Basic-Attack Tag Inheritance & Clone Cancel",
       category: "Hidden Kit Quirk",
       tooltipTrap: "Active skills look unaffected by Basic Attack items, and fast casting looks like free DPS.",
-      realMechanic: "Bubble Barrage (Gachapus) and Overcharged Thunder Rush Claw (Jaguaraun) count as Basic Attack Damage (inheriting Fission Needles / Secret Fragrance Mark). Conversely, casting abilities too quickly on Stellarys deletes active clones.",
+      realMechanic: "Bubble Barrage (Gachapus — verified live in gahapustest.mp4: Fission Needles 2x spikes 620->1240/1860, 1002->2003/3004, 1416->2832 & EP orb recovery 4->7 during channel; Rigged Draw locked out mid-channel) and Overcharged Thunder Rush Claw (Jaguaraun — unverified live) count as Basic Attack Damage. Conversely, casting actives too fast on Stellarys deletes active clones.",
       affectedUnits: "Gachapus, Popapus, Jaguaraun, Stellarys"
     },
     {
@@ -2657,11 +8058,32 @@ tr:hover td {
       affectedUnits: "All Slots 2-4 Egg Heist & Holo-Battle Interlink Partners"
     },
     {
-      term: "BINI #9 0-Durability Rule, Lv.60 Normalization & 3 Dig Stances",
+      term: "BINI #9 0-Durability, S2 Core Attributes & Crystal Mine Cavern",
       category: "Egg Heist Gear & AI",
-      tooltipTrap: "Players burn Amplifier durability spamming skills or stack pure BREAK / flat ATK Held Items in Sanctum runs.",
-      realMechanic: "BINI #9 Purple Epic (Lv.3 Amp / -70% DR, 100 Dur) & Gold Legendary (Lv.4 Amp / -90% DR, 120 Dur) only lose Amplifier durability on active skills—Basic Attacks, Clones & Ultimates drain 0 durability. Lv.60 normalization turns off flat Held Item stats while auto-scaling unique passives to Legendary. Sanctum mobs have inflated Break resistance, and untwined egg-digging runs Command Mode (Attack/Kill, Catch, Defensive/Passive Follow).",
-      affectedUnits: "All Operation: Egg Heist loadouts & BINI #9 modules"
+      tooltipTrap: "Players burn Amplifier durability spamming skills, attack immune Umbral Malevsera guards, or manually hatch trash Ruins Eggs.",
+      realMechanic: "Basic Attacks, Clones & Ultimates drain 0 Amplifier durability; Lv.60 normalization disables flat Held Item stats while scaling passives to Legendary. S2 Epic/Legendary gear rolls random Core Attributes (DPS / BREAK / Heal) with Skill/DPS/Survival chips, Ruins Eggs instant-sell for Prismana Shell Shards, Crystal Mine Cavern starts flooded (recedes via timer or Tidal Pearls at Altars), Umbral Malevsera guard is damage-immune (halts only while kept on-screen in line-of-sight), and Umbral Turbo (<50% HP) spawns slowing Nimbi.",
+      affectedUnits: "All Operation: Egg Heist S2 loadouts, Crystal Mine Cavern & BINI #9 modules"
+    },
+    {
+      term: "[Season 2] Tempestra Fixed 20% Crit Rate Trap & Break-Timer Pause",
+      category: "Season 2 Hidden Trait",
+      tooltipTrap: "Players stack Auspicious Bell or Breathbinder Sash Crit Rate on Tempestra because she's a Water Keepsake DPS.",
+      realMechanic: "Tidal Rhythm fixes Tempestra's Crit Rate at 20% (+40% bonus Crit DMG), potentially wasting Crit Rate gear/buffs—only Slow the Tempo (4 Notes) and Hold the Note (200 Ult, 2s Time Stop + Break-state timer pause) bypass it with guaranteed crits while On the Record deals 35% True DMG.",
+      affectedUnits: "Tempestra (S2 Keepsake)"
+    },
+    {
+      term: "[Season 2] Explicit ATK/REGEN Support Caps & Self-Harm Shield Loop",
+      category: "Season 2 Scaling & Synergy",
+      tooltipTrap: "Season 2 supports list percentages like 20%-35% or 24%-36% without showing the stat math at a glance.",
+      realMechanic: "Conchkid (+1.88%/100 ATK up to 35% Amp), Jargoyle (+0.45%/100 ATK per shard up to +54.6% Earth), Streap (+0.12%/100 ATK per Fire stack), and Tempelody/Wavwal (+2.00%/2.40% per 100 REGEN) explicitly scale buff caps off ATK or REGEN. Malevsera's Unmasked 10% self-HP drain feeds Conchkid's Victory Cry (10 ally HP losses) & Vicious Streak (+50% BREAK).",
+      affectedUnits: "Conchkid, Jargoyle, Tempelody, Wavwal, Streap, Malevsera"
+    },
+    {
+      term: "[Dec 2026 Patches] v1.2.4168523, v1.2.4192295 & Egg Heist AMA",
+      category: "Mid-December Patch Notes",
+      tooltipTrap: "Pre-Dec 17 guides assume Tempestra's Cue the Waves 2nd shot still homes and Frostwingel/Malevsera use launch hitboxes.",
+      realMechanic: "v1.2.4168523 (Dec 12): Fixed Malevsera damage-immunity logic, enforced Omega Stromp attempt limits, buffed Ocean Resonance collectible values. v1.2.4192295 (Dec 17): Changed Tempestra Cue the Waves 2nd projectile from homing to free-flight, shrank Frostwingel (2.0m/1.0m -> 1.8m/0.4m) & Malevsera collision hitboxes, tweaked Pathfinder Plushie Pummel blueprint, fixed unintended Legendary Held Item pool drops. Dec 18: Tempestra Rift live (99 Echoes of the Sea), Starfrost Wishes (Shining Conchkid Egg), & Polaris AMA (upcoming shared boss drops, weekly loot recovery, crystal-wall removal; no solo self-revive).",
+      affectedUnits: "Tempestra, Frostwingel, Malevsera, Omega Stromp, Pathfinder (Plushie Pummel), Egg Heist S2"
     }
   ];
 
@@ -2693,6 +8115,15 @@ tr:hover td {
         "Umbral guarantees Perfect rating on its 2 recommended Potential stats, cannot form-change, and loses coat if evolved.",
         "Prismatic Chest hit rate in Chaos Egg Heist: 17.5% across 1,063 tracked openings.",
         "Season 2 rollover: Eggs, Collectibles, Relics, and Eggshell Coins carry over; retained Mysterious/Umbral/Ruins eggs gain S2 pool access."
+      ]
+    },
+    {
+      title: "4. Base Stat Growth Reference (aniimotools.dev / Aniimo Companion)",
+      formula: "Stat = (floor((base + add) * (1 + 0.008 * Pot) / div * (6 * Lv + 35 + 1.8 * levelBonus) * mult) + flat) * (1 + 0.04 * floor(Pot / 4) + pct)",
+      details: [
+        "levelBonus(Lv) = a * (3 * a + 20) / 50 where a = min(max(Lv - 60, 0), 10) for HP, ATK, P.DEF, M.DEF (0 for BREAK and REGEN).",
+        "Params (add, div, mult): HP (20, 120, 20), ATK (0, 120, 1), BREAK (0, 100, 1), P.DEF (0, 80, 0.5), M.DEF (0, 80, 0.5), REGEN (0, 90, 0.5).",
+        "Synced Vilefox Box pets in data/vilefox-box.js use FunPlus API acquired_property (live in-game stats including stage, personality, and research bonuses) instead of unbuffed base stats."
       ]
     }
   ];
@@ -2781,6 +8212,27 @@ tr:hover td {
       title: "Chaos EP-Drain Stack & Soft Pudding -50% Phys Reduction",
       setup: "Royalby (Puff Lightshot + Crown) + Dewple (Rapids Dewdrop) + Mesmerowl (Wind Blade Strikes) / Sugartini (Soft Pudding)",
       question: "Check how hard -60 EP drain + -36% EP recovery + -10 EP switch tax locks Chaos targets, and whether Soft Pudding halves Alpha Physical Ult damage."
+    },
+    {
+      id: "test-tempestra-crit-lock",
+      category: "Season 2 Trait",
+      title: "[S2] Tempestra Fixed 20% Crit Rate vs Breathbinder / Eklue",
+      setup: "Tempestra (Tidal Rhythm) wearing Breathbinder Sash / Auspicious Bell + Eklue Detect Weakness",
+      question: "Verify whether Tidal Rhythm hard-locks Tempestra at 20% Crit Rate (ignoring +99% Sash / +10% Bell) and whether Break-timer pause extends the 2.5x vulnerability window for teammates."
+    },
+    {
+      id: "test-malevsera-conchkid-hp-loss",
+      category: "Season 2 Loop",
+      title: "[S2] Malevsera Unmasked Self-Drain -> Conchkid Victory Cry",
+      setup: "Malevsera (Unmasked 10% HP/cast) + Conchkid (Victory Cry + Winter's Howl) + Wavwal (Cold Current)",
+      question: "Confirm whether Malevsera's self-inflicted 10% HP/shield loss per cast counts toward Conchkid's 10-HP-loss Victory Cry shield trigger."
+    },
+    {
+      id: "test-tempelody-gachapus-tidal-echo",
+      category: "Season 2 EP Loop",
+      title: "[S2] Gachapus Bubble Barrage Crits -> Tempelody Tidal Echo",
+      setup: "Gachapus (Fission Needles) + Tempelody (Tidal Echo + Breaking Wave Coraldune puddles)",
+      question: "Confirm if rapid Water crits from Bubble Barrage cap Tempelody's 6 Wavenotes almost instantly for +43.2 EP refunds per cast."
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);
@@ -3432,6 +8884,96 @@ tr:hover td {
       tags: ["Ice", "JumpBlocker", "EPOrbs"],
       teamBuffs: {},
       keyMechanic: "Sugary Gravity slows 50% and BLOCKS jumping for 2s before center pull; Sugary Downpour & Tackle drop Sweet Blobs (+5.6-8.4 EP)."
+    },
+    {
+      id: "tempestra",
+      name: "Tempestra (S2)",
+      element: "Water",
+      role: "DPS",
+      tags: ["Water", "TimeStop", "BreakPause", "TrueDmgBank", "FixedCrit20"],
+      teamBuffs: {},
+      keyMechanic: "Trait Tidal Rhythm fixes Crit Rate at 20% (+40% Crit DMG); Hold the Note Ult (200) stops time 2s, pauses Break timer & guaranteed-crits; On the Record deals 35% recorded skill/Ult DMG as True DMG."
+    },
+    {
+      id: "conchkid",
+      name: "Conchkid (S2)",
+      element: "Ice",
+      role: "SupportAtk",
+      tags: ["Ice", "ShieldBuffer", "Momentum"],
+      teamBuffs: { teamAmpPct: 35, elemBoostElement: "Ice", elemBoostPct: 42 },
+      keyMechanic: "0-EP Sound the Charge grants 20%-35% Team Amp (ATK-scaled) + 28% Ice w/ 2 Momentum; Winter's Howl Ult gives +28% Ice (+14% extra to shielded allies); Victory Cry shields on 10 ally HP losses."
+    },
+    {
+      id: "malevsera",
+      name: "Malevsera (S2)",
+      element: "Ice",
+      role: "Break",
+      tags: ["Ice", "SelfHPLoss", "AntiHeal", "Execute"],
+      teamBuffs: {},
+      keyMechanic: "Unmasked (+20% Ice) drains 10% current HP/cast >50% HP (shields first), maxing Vicious Streak (+50% BREAK Eff @ 50% HP) & feeding Conchkid Victory Cry; Fiend's Verdict executes <10% HP."
+    },
+    {
+      id: "wavwal",
+      name: "Wavwal (S2)",
+      element: "Ice",
+      role: "Support",
+      tags: ["Ice", "Shielder", "EPBattery"],
+      teamBuffs: { epRecoveryPct: 36 },
+      keyMechanic: "Weather the Storm grants 15% Max HP team shield + 16-24 EP; Cold Current grants +24%-36% Energy Regen to shielded Ice allies; Cold Snap adds 10% shield + 24 EP."
+    },
+    {
+      id: "frostwingel",
+      name: "Frostwingel (S2)",
+      element: "Ice",
+      role: "DPS",
+      tags: ["Ice", "DebuffStacker", "SelfShield"],
+      teamBuffs: {},
+      keyMechanic: "Glacial Ward stacks Frostmark on Basics (max 30) & detonates for 10% ATK shield (8s), triggering Conchkid Momentum; Icicle Barrage adds +25% Ice Boost."
+    },
+    {
+      id: "tempelody",
+      name: "Tempelody (S2)",
+      element: "Water",
+      role: "Support",
+      tags: ["Water", "PuddleMaker", "HealBounce", "EPBattery"],
+      teamBuffs: { epRecoveryPct: 30 },
+      keyMechanic: "Tidal Echo gains Wavenotes on Water crits -> spends 2/hit x 3 = +43.2 EP per cast! For Old Times' Sake adds +20%-30% Energy Recharge; Breaking Wave (Coraldune) drops puddles."
+    },
+    {
+      id: "jargoyle",
+      name: "Jargoyle (S2)",
+      element: "Earth",
+      role: "SupportAtk",
+      tags: ["Earth", "AlternatingSkill", "ProjectileWall"],
+      teamBuffs: { elemBoostElement: "Earth", elemBoostPct: 54.6 },
+      keyMechanic: "Shard by Shard gains Pottery Shards on alternating party skills (6 shards = up to +54.6% Earth Boost via 0-EP Every Piece Counts); Got You Covered destroys projectiles & adds +35% Earth."
+    },
+    {
+      id: "jartillary",
+      name: "Jartillary (S2)",
+      element: "Earth",
+      role: "DPS",
+      tags: ["Earth", "FormSwitch", "ResShred"],
+      teamBuffs: { resShredElement: "Earth", resShredPct: 15 },
+      keyMechanic: "Flexible Assembly grants +25% DMG Amp (10s) every [Suppression] <-> [Bombardment] switch; Shards of Fury shreds -15% Earth RES; Overcharged Pot Cannon (185 Might)."
+    },
+    {
+      id: "streap",
+      name: "Streap (S2)",
+      element: "Fire",
+      role: "DPS",
+      tags: ["Fire", "DebuffConsumer", "FireDoT"],
+      teamBuffs: { elemBoostElement: "Fire", elemBoostPct: 28 },
+      keyMechanic: "Steam Furnace gains Thermal Pressure from ANY teammate's Fire Debuff (max 20) -> 0-EP Flaming Trail converts 20 stacks into +44.8% party Fire DoT; Ult adds +28% Fire."
+    },
+    {
+      id: "stashix",
+      name: "Stashix (S2)",
+      element: "Earth",
+      role: "Break",
+      tags: ["Earth", "AlternatingSkill", "MinionSummon"],
+      teamBuffs: { breakEffPct: 40 },
+      keyMechanic: "Gold Rush drops Kim coins on alternating skills (+40% BREAK Eff @ 5); All Hands on Deck Ult summons 3 Tressix minions; You've Been Warned cuts enemy DMG dealt by 40%."
     }
   ];
 
@@ -3669,6 +9211,84 @@ tr:hover td {
         { unitId: "hexxin", itemId: "gargantuan-horn" },
         { unitId: "gracewing", itemId: "auspicious-bell" }
       ]
+    },
+    {
+      id: "team-s2-tempestra-break-pause",
+      name: "19. [S2] Tempestra Break-Pause & Tidal Echo EP",
+      subtitle: "Tempestra (2s Time Stop + 35% True DMG) + Tempelody (+43.2 EP/cast) + Gachapus + Eklue",
+      bustedReasoning: "Season 2 Keepsake exploit: Tempestra's Hold the Note (200 Ult) freezes time for 2s and PAUSES the 2.5x Break state timer while extending On the Record (35% of all skill/Ult damage dealt as True DMG). Avoid Crit-Rate items on Tempestra because Tidal Rhythm locks her Crit Rate at 20% (+40% Crit DMG), and pair her guaranteed-crit Slow the Tempo + Gachapus Bubble Barrage crits with Tempelody's Tidal Echo (+43.2 EP per skill cast) + Breaking Wave puddles!",
+      activeSlot: 0,
+      slots: [
+        { unitId: "tempestra", itemId: "omenbone-flute" },
+        { unitId: "tempelody", itemId: "marching-flask" },
+        { unitId: "gachapus", itemId: "fission-needles" },
+        { unitId: "eklue", itemId: "vanguards-whistle" }
+      ]
+    },
+    {
+      id: "team-s2-shielded-ice-self-harm",
+      name: "20. [S2] Self-Harm Shielded-Ice (Malevsera + Conchkid + Wavwal)",
+      subtitle: "Malevsera 10% HP Drain -> Conchkid Victory Cry & +42% Shielded Ice + Wavwal +36% EP",
+      bustedReasoning: "Cross-kit self-harm loop: Malevsera's Unmasked (+20% Ice) drains 10% current HP per skill cast above 50% HP—simultaneously maxing Vicious Streak (+50% BREAK Eff @ 50% HP) AND triggering Conchkid's Victory Cry (8% Shield + Fervor on 10 ally HP losses). Wavwal's Weather the Storm gives a 15% team shield so Conchkid's Winter's Howl grants the full +42% Ice Boost (shielded bonus) while Wavwal's Cold Current gives +36% Energy Regen to shielded Ice allies!",
+      activeSlot: 0,
+      slots: [
+        { unitId: "malevsera", itemId: "gargantuan-horn" },
+        { unitId: "conchkid", itemId: "ferocious-fang" },
+        { unitId: "wavwal", itemId: "spirited-feather" },
+        { unitId: "frostwingel", itemId: "omenbone-flute" }
+      ]
+    },
+    {
+      id: "team-s2-earth-alternating-factory",
+      name: "21. [S2] Alternating-Skill Earth & 3-Minion Factory",
+      subtitle: "Jargoyle (+54.6% Earth) + Jartillary (+25% Form Swap) + Stashix (+40% BREAK) + Coraliz",
+      bustedReasoning: "Double-dips on alternating skills: Every time you rotate different skills, Jargoyle's Shard by Shard gains Pottery Shards (+54.6% Earth Boost via 0-EP Every Piece Counts) AND Stashix's Gold Rush drops Kim coins (+40% BREAK Eff + 3 Tressix minions via Ult + -40% enemy DMG). Jartillary switches [Suppression] <-> [Bombardment] for +25% Amp & -15% Earth RES while Coraliz refunds up to 36 EP off Earth hits.",
+      activeSlot: 1,
+      slots: [
+        { unitId: "jargoyle", itemId: "ferocious-fang" },
+        { unitId: "jartillary", itemId: "omenbone-flute" },
+        { unitId: "stashix", itemId: "gargantuan-horn" },
+        { unitId: "coraliz", itemId: "auspicious-bell" }
+      ]
+    },
+    {
+      id: "team-s2-fire-furnace-dot",
+      name: "22. [S2] 20-Stack Steam Furnace Fire DoT Loop",
+      subtitle: "Streap (+44.8% Party Fire DoT) + Infergon (12 Fire) + Flamerion (REGEN) + Sparkelf",
+      bustedReasoning: "Streap's Steam Furnace gains Thermal Pressure whenever ANY teammate applies Fire Debuff (max 20 stacks). Infergon's +15 Pact (12 Fire stacks) and Flamerion's 12-stack Ult cap Streap's 20 stacks instantly so 0-EP Flaming Trail converts them into +44.8% party Fire DoT (20s) on top of Scorching Rush (+28% Fire) and Sparkelf (+48% Fire / +100% vs shields).",
+      activeSlot: 0,
+      slots: [
+        { unitId: "streap", itemId: "omenbone-flute" },
+        { unitId: "infergon", itemId: "ferocious-fang" },
+        { unitId: "flamerion", itemId: "spirited-feather" },
+        { unitId: "sparkelf", itemId: "auspicious-bell" }
+      ]
+    },
+    {
+      id: "team-box-eepy-laser-cage",
+      name: "23. [My Box] eepyKITTEH Laser Cage (Overworld)",
+      subtitle: "Prismana Hypnyto (Explosive Gloves) + Prismana Eklue + Somniwing + Panpanta",
+      bustedReasoning: "Built directly from your confirmed 30-slot box: every Hypnyto skill costs only 20 EP while eepyKITTEH carries a 414 REGEN Crown + 933 ATK Crown, letting Explosive Gloves +15 stay high-EP (beating Fang & Dice in calc.js). Gale Bind locks bosses for 12s inside Dazzling Prismglare's 0.3s beam edges while Eklue (-21% Crit RES / -35% Wind RES + Whistle), Somniwing (Sleep +25% DMG taken & +36% EP regen), and Panpanta (0.5s Splash Shield echo) multiply every tick.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "hypnyto", itemId: "explosive-gloves" },
+        { unitId: "eklue", itemId: "vanguards-whistle" },
+        { unitId: "somniwing", itemId: "auspicious-bell" },
+        { unitId: "panpanta", itemId: "gargantuan-horn" }
+      ]
+    },
+    {
+      id: "team-box-double-clone-loop",
+      name: "24. [My Box] Prismana Stellarys + Irisalis Clone Loop",
+      subtitle: "Irisalis (Floral Feather) + Prismana Stellarys + Somniwing (REGEN) + Prismana Eklue",
+      bustedReasoning: "Once evolution/alpha icons confirmed 2936 is Prismana Stellarys (#006) alongside Irisalis (3760), your box owns BOTH clone engines: Irisalis (+15 Pact extra clones + Floral Rainbow Feather +5 EP/Ult battery) swaps with Prismana Stellarys (+15% Shooting Stars + Shadow Magic clones) while Somniwing (+36% EP + Sleep) and Eklue (-21% Crit RES) amplify every clone crit.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "irisalis", itemId: "floral-rainbow-feather" },
+        { unitId: "stellarys", itemId: "supreme-elixir" },
+        { unitId: "somniwing", itemId: "spirited-feather" },
+        { unitId: "eklue", itemId: "vanguards-whistle" }
+      ]
     }
   ];
 
@@ -3880,6 +9500,54 @@ tr:hover td {
       blockedUlt: "Sugary Downpour is a 100-Ult — blocked in Slots 2-4.",
       isPartnerFit: true,
       isHealer: false
+    },
+    conchkid: {
+      coreSkill: "Sound the Charge (0 EP, 18s CD)",
+      coreEffect: "ATK-scaled +20%-35% Team Damage Amp (20s); consumes 2 Momentum for +16%-28% Ice Boost.",
+      partnerBuffs: { teamAmpPct: 35, elemBoostElement: "Ice", elemBoostPct: 28 },
+      blockedUlt: "Winter's Howl (+42% shielded Ice Boost) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    wavwal: {
+      coreSkill: "Cold Snap (15 EP) / Cold Current Trait",
+      coreEffect: "Wave Surge shield (10% HP) + 16-24 EP; Cold Current gives +24%-36% EP Regen to shielded Ice allies.",
+      partnerBuffs: { epRecoveryPct: 36 },
+      blockedUlt: "Weather the Storm (15% team shield) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    tempelody: {
+      coreSkill: "Call and Response (0 EP, 18s CD)",
+      coreEffect: "3-bounce 2% team heal (3 Marching Flask rolls) + Tidal Echo (+43.2 EP on Water crits).",
+      partnerBuffs: {},
+      blockedUlt: "For Old Times' Sake (Music Hall +30% Energy Recharge) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: true
+    },
+    jargoyle: {
+      coreSkill: "Every Piece Counts (0 EP, 30s CD)",
+      coreEffect: "Consumes up to 6 Pottery Shards for up to +54.6% Earth Boost (20s).",
+      partnerBuffs: { elemBoostElement: "Earth", elemBoostPct: 54.6 },
+      blockedUlt: "Got You Covered (+35% Earth + projectile destroy) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    streap: {
+      coreSkill: "Flaming Trail (0 EP, 20s CD)",
+      coreEffect: "Pulls enemies & consumes 20 Thermal Pressure for +44.8% party Fire DoT (20s).",
+      partnerBuffs: {},
+      blockedUlt: "Scorching Rush (+28% Fire) is a 100-Ult — blocked in Slots 2-4.",
+      isPartnerFit: true,
+      isHealer: false
+    },
+    hypnyto: {
+      coreSkill: "Slot 1 Main Carry Only (Refracted Feather Array + Dazzling Prismglare)",
+      coreEffect: "Needs Basic Attacks + Featherblade/Gleamwing Chase weaving on-field to form 0.3s Laser Arrays.",
+      partnerBuffs: {},
+      blockedUlt: "Keep eepyKITTEH in Slot 1; Slots 2-4 won't stay out to drop 3 Refracting Feathers.",
+      isPartnerFit: false,
+      isHealer: false
     }
   };
 
@@ -3960,6 +9628,45 @@ tr:hover td {
         { unitId: "turbo", itemId: "spirited-feather" },
         { unitId: "somniwing", itemId: "spirited-feather" },
         { unitId: "glacy", itemId: "miraculous-fleece" }
+      ]
+    },
+    {
+      id: "eh-s2-tempestra-conchkid",
+      name: "EH-7. [S2] Tempestra Break-Pause & 0-EP Core Squad",
+      subtitle: "Slot 1 Tempestra (Omenbone) + Conchkid (0-EP Amp+Ice) + Tempelody + Eklue",
+      bustedReasoning: "Egg Heist optimized for Season 2: Tempestra stays Slot 1 so Hold the Note (200 Ult, 0 BINI #9 durability) pauses Sanctum Break timers while On the Record banks 35% True DMG. Conchkid's Sound the Charge (+35% Team Amp + +28% Ice), Tempelody's Call and Response (0-EP 3-bounce heal), and Eklue's Detect Weakness (-21% Crit RES) are ALL 0-EP Gold-Border Core Skills cycling 20% faster with Spirited Feathers!",
+      activeSlot: 0,
+      slots: [
+        { unitId: "tempestra", itemId: "omenbone-flute" },
+        { unitId: "conchkid", itemId: "spirited-feather" },
+        { unitId: "tempelody", itemId: "spirited-feather" },
+        { unitId: "eklue", itemId: "spirited-feather" }
+      ]
+    },
+    {
+      id: "eh-s2-malevsera-ice-drain",
+      name: "EH-8. [S2] Malevsera Self-Drain & Shielded-Ice Heist",
+      subtitle: "Slot 1 Malevsera + Conchkid (0-EP Amp+Ice) + Wavwal (+36% EP) + Glacy",
+      bustedReasoning: "Malevsera weaves Unmasked HP drain (+20% Ice + +50% Vicious Streak BREAK Eff) and <10% executes on Sanctum mobs while Conchkid's 0-EP Sound the Charge (+35% Team Amp + +28% Ice) and Wavwal's Cold Current (+36% Energy Regen for shielded Ice allies) fire from Partner Slots 2 & 3 at 20% CDR.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "malevsera", itemId: "omenbone-flute" },
+        { unitId: "conchkid", itemId: "spirited-feather" },
+        { unitId: "wavwal", itemId: "spirited-feather" },
+        { unitId: "glacy", itemId: "miraculous-fleece" }
+      ]
+    },
+    {
+      id: "eh-box-eepy-heist",
+      name: "EH-9. [My Box] eepyKITTEH Sanctum Carry",
+      subtitle: "Slot 1 Prismana Hypnyto (Gloves/Feather) + Eklue + Panpanta + Somniwing Cores",
+      bustedReasoning: "Built for your Lv.70 eepyKITTEH + confirmed box partners: Slot 1 weaves 0-durability Basic Attacks to plant 3 Feathers (+18% Crit) before dropping 20-EP Dazzling Prismglare + Gale Bind (Explosive Gloves +15, or Spirited Feather +15 if REGEN Pot > 15 for 20% CDR + on-field EP). Slots 2-4 fire Eklue (-21% Crit RES Core), Panpanta (11% HP shield + 0.5s laser-tick echo), and Somniwing (+36% EP + projectile wall) at 20% faster cooldowns.",
+      activeSlot: 0,
+      slots: [
+        { unitId: "hypnyto", itemId: "explosive-gloves" },
+        { unitId: "eklue", itemId: "spirited-feather" },
+        { unitId: "panpanta", itemId: "spirited-feather" },
+        { unitId: "somniwing", itemId: "spirited-feather" }
       ]
     }
   ];
@@ -5742,6 +11449,18 @@ tr:hover td {
           date: "2026-12-10",
           title: "Anti-Meta: Somniwing REGEN Scaling vs Tag Hijacks",
           body: "Somniwing + Spirited Feather +15 boosts EffATK 960 -> 1005.5 + 20% CDR (while Omenbone Flute hits 2132.5). Also: Gachapus Bubble Barrage (140 Might) & Overcharged Jaguaraun Thunder Rush Claw count as Basic Attack Damage -> Fission Needles (+50% 2x) applies!"
+        },
+        {
+          id: "seed-note-6",
+          date: "2026-12-11",
+          title: "Live Video Confirmed: Gachapus Bubble Barrage + Fission Needles",
+          body: "Verified in gahapustest.mp4 vs Lv.64 Tressix: Bubble Barrage triggers Fission Needles 2x procs (620 -> 1240 / 1860 crit, 1002 -> 2003 / 3004 crit, 1416 -> 2832 broken) and refills EP orbs (4 -> 7) mid-channel without contracting the item. Rigged Draw is locked out while channeling Bubble Barrage; Jaguaraun Overcharged Thunder Rush Claw remains unverified live."
+        },
+        {
+          id: "seed-note-7",
+          date: "2026-12-11",
+          title: "Season 2 (Echoes of the Singing Sea): 17 Species & 55 Skills Live",
+          body: "AniimoTools (/db/skills/ & /creatures/) confirmed 69 S2 forms = 17 new species + regional/Prismana variants (55 unique skills). Key loops: Tempestra (fixed 20% Crit Rate + 2s Time Stop / Break-timer pause + 35% True DMG), Malevsera 10% self-HP drain feeding Conchkid Victory Cry + Wavwal Cold Current (+36% EP & +42% shielded Ice), Tempelody Tidal Echo (+43.2 EP/cast), and Jargoyle/Stashix alternating-skill factory."
         }
       ],
       buildA: defaultBuildState("umbral-glynsera", "ferocious-fang"),
@@ -6262,9 +11981,13 @@ tr:hover td {
           <div class="field" style="grid-column:span 2;">
             <label for="b-${key}-roster">Roster Quick-Fill</label>
             <select class="select b-roster" id="b-${key}-roster">
-              ${roster
-                .map((r) => `<option value="${escapeHtml(r.id)}" ${state.rosterId === r.id ? "selected" : ""}>${escapeHtml(r.name)}</option>`)
-                .join("")}
+              ${(() => {
+                const presets = roster.filter((r) => r.group !== "vilefox-box");
+                const synced = roster.filter((r) => r.group === "vilefox-box");
+                const opt = (r) => `<option value="${escapeHtml(r.id)}" ${state.rosterId === r.id ? "selected" : ""}>${escapeHtml(r.name)}</option>`;
+                if (!synced.length) return presets.map(opt).join("");
+                return `<optgroup label="Templates & Presets">${presets.map(opt).join("")}</optgroup><optgroup label="Vilefox Synced Box (Aniimo Companion)">${synced.map(opt).join("")}</optgroup>`;
+              })()}
             </select>
           </div>
           <div class="field">
@@ -6322,7 +12045,8 @@ tr:hover td {
           <label class="checkbox-row"><input type="checkbox" class="b-check" data-prop="rvParkActive" ${state.rvParkActive ? "checked" : ""} /> RV Park +7%</label>
           <label class="checkbox-row"><input type="checkbox" class="b-check" data-prop="hasStab" ${state.hasStab ? "checked" : ""} /> Unlisted STAB 1.1x</label>
           <label class="checkbox-row"><input type="checkbox" class="b-check" data-prop="targetBroken" ${state.targetBroken ? "checked" : ""} /> Target Broken (2.5x)</label>
-          <label class="checkbox-row"><input type="checkbox" class="b-check" data-prop="counterMarkActive" ${state.counterMarkActive ? "checked" : ""} /> Counter Mark active (Avenging Gear +30% BREAK)</label>
+          <label class="checkbox-row"><input type="checkbox" class="b-check" data-prop="counterMarkActive" ${state.counterMarkActive ? "checked" : ""} /> Counter Mark active (simulated +30% BREAK stat)</label>
+          <div class="field note" style="font-size:12px; color:var(--text-muted); margin-top:2px;">Simulation only: incoming-hit triggering, one-use mark consumption, and the +15 EP proc are not modeled. Actual game behavior is unverified.</div>
         </div>
 
         <div class="tier-box" style="margin-top:12px;">

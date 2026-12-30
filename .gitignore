@@ -2,3 +2,9 @@
 .env
 .env.*
 !.env.example
+
+# Large or personal files that must not be published
+*.mp4
+vilefox-roster.json
+vilefox-roster.csv
+data/vilefox-box.js
